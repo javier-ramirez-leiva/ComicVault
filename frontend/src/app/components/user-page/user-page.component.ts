@@ -25,13 +25,7 @@ import { FunnelButtonHistoryComponent } from '../funnel-button-history/funnel-bu
 
 @Component({
   selector: 'app-user-me',
-  imports: [
-    HistoryTableComponent,
-    CommonModule,
-    RouterModule,
-    NoResultsComponent,
-    FunnelButtonHistoryComponent,
-  ],
+  imports: [HistoryTableComponent, CommonModule, RouterModule, FunnelButtonHistoryComponent],
   templateUrl: './user-page.component.html',
 })
 @UntilDestroy()
