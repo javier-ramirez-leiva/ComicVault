@@ -2828,6 +2828,26 @@ app-no-results > h1 {
   }
 }
 
+/* Comic and series shelves match the fluid grid tracks without changing the grid. */
+app-carousel-series-comics .cv-shelf-track {
+  container-type: inline-size;
+  width: 100%;
+}
+@supports (width: calc(1px * (1px / 1px))) and (width: round(down, 2px, 1px)) {
+  app-carousel-series-comics .cv-shelf-item {
+    --cv-shelf-column-count: max(
+      1,
+      round(
+        down,
+        calc((100cqw + var(--cv-collection-gap)) / (var(--cv-collection-cover-min) + var(--cv-collection-gap))),
+        1
+      )
+    );
+    width: calc((100cqw + var(--cv-collection-gap)) / var(--cv-shelf-column-count) - var(--cv-collection-gap));
+    flex: 0 0 auto;
+  }
+}
+
 /* Shared component defaults. Parents own placement, not appearance. */
 .cv-action-button.cv-action-compact {
   padding: 0.35rem;
