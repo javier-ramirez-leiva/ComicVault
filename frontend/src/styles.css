@@ -2588,7 +2588,7 @@ app-cover-card {
 }
 .cv-cover-overlay h1 {
   color: var(--cv-cover-card-title);
-  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 5;
@@ -2597,7 +2597,7 @@ app-cover-card {
 }
 .cv-cover-overlay p {
   color: var(--cv-cover-card-text);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   line-height: 1.5;
 }
 .cv-collection-table-scroll {
@@ -2839,11 +2839,16 @@ app-carousel-series-comics .cv-shelf-track {
       1,
       round(
         down,
-        calc((100cqw + var(--cv-collection-gap)) / (var(--cv-collection-cover-min) + var(--cv-collection-gap))),
+        calc(
+          (100cqw + var(--cv-collection-gap)) /
+            (var(--cv-collection-cover-min) + var(--cv-collection-gap))
+        ),
         1
       )
     );
-    width: calc((100cqw + var(--cv-collection-gap)) / var(--cv-shelf-column-count) - var(--cv-collection-gap));
+    width: calc(
+      (100cqw + var(--cv-collection-gap)) / var(--cv-shelf-column-count) - var(--cv-collection-gap)
+    );
     flex: 0 0 auto;
   }
 }
