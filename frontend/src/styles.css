@@ -28,8 +28,9 @@
   --ui-success: #166534;
   --ui-danger: #b42332;
   --ui-warning: #92400e;
-  --ui-overlay: rgb(10 17 28 / 55%);
-  --ui-cover-overlay: rgb(15 23 35 / 94%);
+  --ui-cover-overlay: rgb(248 250 252 / 94%);
+  --ui-cover-text: #192333;
+  --ui-cover-link: #526174;
   --ui-on-action: #ffffff;
 }
 
@@ -49,7 +50,7 @@ html.dark {
   --ui-success: #86efac;
   --ui-danger: #fda4af;
   --ui-warning: #fcd34d;
-  --ui-overlay: rgb(0 0 0 / 72%);
+  --ui-cover-overlay: rgb(15 23 35 / 94%);
 }
 
 /* Named palettes: change hue and chroma here. Mode and palette are independent. */
@@ -2574,9 +2575,11 @@ app-cover-card {
   display: none;
 }
 .cv-cover-overlay {
+  color: var(--cv-cover-card-title);
   overflow: hidden;
 }
 .cv-cover-overlay h1 {
+  color: var(--cv-cover-card-title);
   font-size: clamp(0.75rem, 1vw, 0.95rem);
   line-height: 1.35;
   display: -webkit-box;
