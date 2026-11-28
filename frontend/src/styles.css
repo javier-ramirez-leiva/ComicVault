@@ -2588,8 +2588,8 @@ app-cover-card {
 }
 .cv-cover-overlay h1 {
   color: var(--cv-cover-card-title);
-  font-size: clamp(0.75rem, 1vw, 0.95rem);
-  line-height: 1.35;
+  font-size: clamp(0.8rem, 1.1vw, 1rem);
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 5;
   -webkit-box-orient: vertical;
@@ -2597,8 +2597,8 @@ app-cover-card {
 }
 .cv-cover-overlay p {
   color: var(--cv-cover-card-text);
-  font-size: 0.75rem;
-  line-height: 1.35;
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 .cv-collection-table-scroll {
   width: 100%;
