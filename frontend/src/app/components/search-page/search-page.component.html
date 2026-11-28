@@ -1,9 +1,8 @@
 @if (errorMessage$ | async; as errorMessage) {
   <app-error-page [message]="errorMessage.message"></app-error-page>
 } @else {
-  <div class="flex min-h-screen flex-col">
+  <div class="whole-page-container cv-collection-page">
     @if (comics$ | async; as comics) {
-      <div class="whole-page-container">
         @if (comics.length) {
           @if (gridService.gridOptionActivePage$ | async) {
             <app-comics-search-grid [comics]="comics"></app-comics-search-grid>
@@ -15,19 +14,18 @@
         }
         @if (!errorOrEmpty()) {
           <app-page-navigator
-            class="mt-auto pb-4 md:pb-0"
+            class="cv-collection-pagination"
             [page]="page"
             (pageChange)="onPageChange($event)"
           ></app-page-navigator>
         } @else if (page > 1) {
           <app-page-navigator
-            class="mt-auto pb-4 md:pb-0"
+            class="cv-collection-pagination"
             [page]="page"
             (pageChange)="onPageChange($event)"
             [onlyBack]="true"
           ></app-page-navigator>
         }
-      </div>
     } @else {
       <app-loading-spinner-page></app-loading-spinner-page>
     }

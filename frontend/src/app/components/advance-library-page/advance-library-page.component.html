@@ -1,4 +1,4 @@
-<div class="whole-page-container">
+<div class="whole-page-container cv-collection-page">
   @if (!contentSeries) {
     @if (filteredComics$ | async; as filteredComics) {
       @if (filteredComics.length === 0) {
@@ -7,18 +7,16 @@
         @if (gridService.gridOptionActivePage$ | async) {
           <app-comics-database-grid
             [comics]="filteredComics"
-            class="mb-4"
           ></app-comics-database-grid>
         } @else {
           <app-comic-database-table
             [comics]="filteredComics"
-            class="mb-4"
           ></app-comic-database-table>
         }
       }
     } @else {
       <app-loading-spinner-page
-        class="absolute top-0 right-0 left-0 bottom-0 min-h-screen"
+        class="cv-collection-loading"
       ></app-loading-spinner-page>
     }
   } @else {
@@ -27,14 +25,14 @@
         <app-no-results></app-no-results>
       } @else {
         @if (gridService.gridOptionActivePage$ | async) {
-          <app-series-grid [series]="filteredSeries" class="mb-4"></app-series-grid>
+          <app-series-grid [series]="filteredSeries" ></app-series-grid>
         } @else {
-          <app-series-table [series]="filteredSeries" class="mb-4"></app-series-table>
+          <app-series-table [series]="filteredSeries" ></app-series-table>
         }
       }
     } @else {
       <app-loading-spinner-page
-        class="absolute top-0 right-0 left-0 bottom-0 min-h-screen"
+        class="cv-collection-loading"
       ></app-loading-spinner-page>
     }
   }

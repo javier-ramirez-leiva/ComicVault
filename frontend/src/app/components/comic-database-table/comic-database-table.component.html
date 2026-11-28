@@ -1,22 +1,22 @@
-<div class="relative overflow-x-auto shadow-md rounded-lg">
-  <table class="table-container-full" cdkDropList (cdkDropListDropped)="drop($event)">
+<div class="cv-collection-table-scroll relative overflow-x-auto rounded-lg" tabindex="0" role="region" aria-label="Comics table">
+  <table class="table-container-full cv-collection-table" cdkDropList (cdkDropListDropped)="drop($event)">
     <thead class="table-head">
       <tr>
-        @if (editStatus) {
-          <th class="px-6 py-3"></th>
-        }
         @if (coverCardClickCollector.getMultiSelect()) {
-          <th class="px-6 py-3">Select</th>
+          <th scope="col" class="px-6 py-3">Select</th>
         }
-        <th class="px-6 py-3">Cover</th>
-        <th class="px-6 py-3">Comic</th>
-        <th class="px-6 py-3">Series</th>
-        <th class="px-6 py-3">Issue</th>
-        <th class="px-6 py-3">Status</th>
-        <th class="px-6 py-3">Publisher</th>
-        <th class="px-6 py-3">Year</th>
-        <th class="px-6 py-3">Added</th>
-        <th class="px-6 py-3">Size</th>
+        @if (editStatus) {
+          <th scope="col" class="px-6 py-3"><span class="sr-only">Reorder</span></th>
+        }
+        <th scope="col" class="px-6 py-3">Cover</th>
+        <th scope="col" class="px-6 py-3">Comic</th>
+        <th scope="col" class="px-6 py-3">Series</th>
+        <th scope="col" class="px-6 py-3">Issue</th>
+        <th scope="col" class="px-6 py-3">Status</th>
+        <th scope="col" class="px-6 py-3">Publisher</th>
+        <th scope="col" class="px-6 py-3">Year</th>
+        <th scope="col" class="px-6 py-3">Added</th>
+        <th scope="col" class="px-6 py-3">Size</th>
       </tr>
     </thead>
     <tbody>
@@ -35,7 +35,7 @@
             <td class="py-4 px-2">
               <div class="flex items-center justify-center">
                 <app-boolean-checkbox
-                  class="lg:mr-10"
+                  class="shrink-0"
                   [value]="rowComic.hovered"
                   (valueChange)="onClickRowCheckbox(rowComic, $event)"
                 ></app-boolean-checkbox>
@@ -64,6 +64,8 @@
           }
           <td class="py-4 px-6">
             <img
+                loading="lazy"
+                [alt]="rowComic.comic.title"
               [routerLink]="'/comics/' + rowComic.comic.id + '/details'"
               (click)="coverCardClickCollector.getMultiSelect() ? $event.preventDefault() : null"
               [class.pointer-events-none]="coverCardClickCollector.getMultiSelect()"
@@ -75,28 +77,28 @@
                 rowComic.comic.id +
                 '/cover/small'
               "
-              class="m-4 w-24 md:w-24 max-w-full max-h-full rounded-md border-1 border-cover-card-border cursor-pointer"
+              class="w-24 md:w-24 max-w-full max-h-full rounded-md border-1 border-cover-card-border cursor-pointer"
             />
           </td>
           <td class="py-4 px-6">
-            <span
+            <a
               class="font-semibold text-table-link hover:underline cursor-pointer"
               [routerLink]="'/comics/' + rowComic.comic.id + '/details'"
               (click)="coverCardClickCollector.getMultiSelect() ? $event.preventDefault() : null"
               [class.pointer-events-none]="coverCardClickCollector.getMultiSelect()"
             >
               {{ rowComic.comic.title }}
-            </span>
+            </a>
           </td>
           <td class="py-4 px-6">
-            <span
+            <a
               class="font-semibold text-table-link hover:underline cursor-pointer"
               [routerLink]="'/series/' + rowComic.comic.seriesID + '/details'"
               (click)="coverCardClickCollector.getMultiSelect() ? $event.preventDefault() : null"
               [class.pointer-events-none]="coverCardClickCollector.getMultiSelect()"
             >
               {{ rowComic.comic.seriesTitle }}
-            </span>
+            </a>
           </td>
           <td class="py-4 px-6 font-semibold text-generic-text">{{ rowComic.comic.issue }}</td>
           <td class="py-4 px-6 font-semibold text-generic-text">

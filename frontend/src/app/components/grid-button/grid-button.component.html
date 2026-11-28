@@ -1,4 +1,5 @@
-<button type="button" aria-label="Change view layout" class="cv-icon-control" (click)="toggleGrid()">
+<button type="button" [attr.aria-label]="(gridService.gridOptionActivePage$ | async) ? 'Switch to table view' : 'Switch to grid view'"
+  [attr.title]="(gridService.gridOptionActivePage$ | async) ? 'Switch to table view' : 'Switch to grid view'" class="cv-icon-control" (click)="toggleGrid()">
   @if (gridService.gridOptionActivePage$ | async) {
     <svg
       class="w-6 h-6 text-generic-text"

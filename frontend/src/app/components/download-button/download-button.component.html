@@ -1,6 +1,7 @@
 <button type="button" aria-label="Download"
   (click)="downloadDialog($event)"
-  class="button-icon button-download"
+  class="button-icon button-download cv-action-button"
+  [class.cv-action-compact]="mini"
   [ngClass]="{
     'border-2': mini,
     'border-0': !mini,
@@ -30,5 +31,5 @@
   >
     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
   </svg>
-  <span class="cv-detail-action-label">Download</span>
+  @if (!mini) { <span class="cv-action-label">Download</span> }
 </button>

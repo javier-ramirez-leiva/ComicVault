@@ -1,11 +1,11 @@
 <div
-  class="transform scale-105 transition-transform duration-300 cursor-pointer"
+  class="cv-cover-interaction cursor-pointer"
   (click)="onCardClick($event)"
   (mouseleave)="onHover(false)"
   (mouseenter)="onHover(true)"
   appOutsideClick
   (outsideClick)="hoverFalse()"
-  [class.scale-105]="isHovered"
+  [class.cv-cover-active]="isHovered"
 >
   <div class="flex relative">
     @if (!imageLoaded) {
@@ -20,15 +20,14 @@
         'border-4 border-cover-card-active-border': highlight === true,
         'border-1 border-cover-card-border': !highlight,
       }"
-      class="relative inset-0 w-full h-full object-cover object-center rounded-md"
+      class="relative inset-0 w-full h-auto object-contain object-center rounded-md"
       [class.hidden]="!imageLoaded"
       alt="{{ title }}"
       [src]="imageURL"
       (load)="imageLoaded = true"
     />
     <div
-      id="details"
-      class="inset-0 absolute z-10 w-full h-full rounded-md bg-opacity-0 flex flex-col p-2"
+      class="cv-cover-overlay inset-0 absolute z-10 w-full h-full rounded-md bg-opacity-0 flex flex-col p-2"
       [ngClass]="{ 'bg-cover-card-background': isHovered || draggableStatus }"
     >
       <!-- Title Section -->

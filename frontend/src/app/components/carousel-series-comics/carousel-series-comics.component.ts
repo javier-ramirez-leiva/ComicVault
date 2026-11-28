@@ -65,7 +65,8 @@ export class CarouselSeriesComicsComponent implements OnInit {
   }
 
   ngAfterViewInit(): void {
-    const scrollEl = this.scrollContainer.nativeElement;
+    const scrollEl = this.scrollContainer?.nativeElement;
+    if (!scrollEl) return;
 
     const scroll$ = fromEvent(scrollEl, 'scroll');
     const resize$ = fromEvent(window, 'resize');
@@ -73,8 +74,8 @@ export class CarouselSeriesComicsComponent implements OnInit {
     const update$ = merge(scroll$, resize$).pipe(
       startWith(null),
       map(() => ({
-        left: scrollEl.scrollLeft > 0,
-        right: scrollEl.scrollLeft + scrollEl.clientWidth < scrollEl.scrollWidth,
+        left: scrollEl.scrollLeft > 1,
+        right: scrollEl.scrollLeft + scrollEl.clientWidth < scrollEl.scrollWidth - 1,
       })),
     );
 
@@ -89,10 +90,11 @@ export class CarouselSeriesComicsComponent implements OnInit {
   }
 
   private scrollToComic(index: number) {
-    const container = this.scrollContainer.nativeElement;
+    const container = this.scrollContainer?.nativeElement;
+    if (!container) return;
     const comicElements = this.comicItems.toArray();
 
-    if (index === 0 || index > comicElements.length) {
+    if (index < 0 || index >= comicElements.length) {
       return;
     }
 
@@ -100,16 +102,17 @@ export class CarouselSeriesComicsComponent implements OnInit {
 
     const containerWidth = container.offsetWidth;
     const comicWidth = comicElement.offsetWidth;
-    const scrollLeft = comicElement.offsetLeft - containerWidth / 2 + comicWidth / 2;
+    const scrollLeft = comicElement.getBoundingClientRect().left - container.getBoundingClientRect().left + container.scrollLeft - containerWidth / 2 + comicWidth / 2;
 
     container.scrollTo({
       left: scrollLeft,
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     });
   }
 
   protected scrollFullScreen(direction: 'right' | 'left') {
-    const container = this.scrollContainer.nativeElement;
+    const container = this.scrollContainer?.nativeElement;
+    if (!container) return;
     const containerWidth = container.offsetWidth;
     let scrollPosition: number;
     if (direction === 'right') {
@@ -120,7 +123,7 @@ export class CarouselSeriesComicsComponent implements OnInit {
 
     container.scrollTo({
       left: scrollPosition,
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     });
   }
 }

@@ -1,14 +1,14 @@
 @if (title) {
-  <p class="block mb-2 text-sm font-medium text-generic-text">
+  <label [attr.for]="id" class="block mb-2 text-sm font-medium text-generic-text">
     {{ title }}
-  </p>
+  </label>
 }
 @if (!multiLine) {
   <input
     #input
     type="text"
     [id]="id"
-    class="bg-input-background border border-input-border text-generic-text text-sm rounded-lg focus:ring-input-field-focus-ring focus:border-input-button-focus-ring block w-full p-2.5"
+    class="cv-text-input bg-input-background border border-input-border text-generic-text text-sm rounded-lg focus:ring-input-field-focus-ring focus:border-input-button-focus-ring block w-full p-2.5"
     (change)="onInput($event)"
     (blur)="onTouched()"
     [disabled]="isDisabled"
@@ -20,7 +20,7 @@
     #input
     rows="5"
     [id]="id"
-    class="bg-input-background border border-input-border text-generic-text text-sm rounded-lg focus:ring-input-field-focus-ring focus:border-input-button-focus-ring block w-full p-2.5"
+    class="cv-text-input bg-input-background border border-input-border text-generic-text text-sm rounded-lg focus:ring-input-field-focus-ring focus:border-input-button-focus-ring block w-full p-2.5"
     (input)="onInput($event)"
     (blur)="onTouched()"
     [disabled]="isDisabled"

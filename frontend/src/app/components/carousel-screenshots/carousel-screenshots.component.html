@@ -1,12 +1,12 @@
-<div class="pl-4 flex flex-row justify-between gap-8 items-center w-full text-generic-text">
-  <h3 class="text-2xl font-bold">Screenshots</h3>
-  <div class="flex flex-row gap-2">
-    <div class="size-10">
+<div class="cv-shelf-heading flex flex-row justify-between items-center w-full text-generic-text">
+  <h3 class="cv-shelf-title">Screenshots</h3>
+  <div class="cv-shelf-controls flex flex-row gap-2">
+    <div class="cv-shelf-control-slot">
       @if (canScrollLeft$ | async) {
         <button
           type="button"
-          (click)="scrollFullScreen('left')"
-          class="flex items-center justify-center h-10 w-10 rounded-full focus:outline-hidden group"
+          (click)="scrollFullScreen('left')" aria-label="Previous screenshots"
+          class="cv-shelf-arrow"
         >
           <svg
             class="w-4 h-4"
@@ -26,12 +26,12 @@
         </button>
       }
     </div>
-    <div class="size-10">
+    <div class="cv-shelf-control-slot">
       @if (canScrollRight$ | async) {
         <button
           type="button"
-          (click)="scrollFullScreen('right')"
-          class="flex items-center justify-center h-10 w-10 rounded-full focus:outline-hidden group"
+          (click)="scrollFullScreen('right')" aria-label="Next screenshots"
+          class="cv-shelf-arrow"
         >
           <svg
             class="w-4 h-4"
@@ -56,14 +56,14 @@
 @if (coverUrls.length > 0) {
   <div
     #scrollContainer
-    class="flex flex-nowrap overflow-x-auto overflow-y-hidden overflow-section no-scrollbar"
+    class="flex flex-nowrap overflow-x-auto overflow-y-hidden overflow-section no-scrollbar cv-shelf-track"
   >
     @for (coverUrl of coverUrls; track $index) {
-      <div class="p-4 shrink-0" style="width: 200px" #comicItem>
+      <div class="cv-shelf-item shrink-0" #comicItem>
         <a href="{{ coverUrl }}" target="_blank" rel="noopener noreferrer">
           <img
-            class="relative inset-0 w-full h-full object-cover object-center rounded-md"
-            [src]="coverUrl"
+            class="relative inset-0 w-full h-auto object-contain object-center rounded-md"
+            [src]="coverUrl" alt="Comic screenshot"
             route
           />
         </a>

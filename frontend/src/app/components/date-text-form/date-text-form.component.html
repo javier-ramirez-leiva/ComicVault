@@ -1,12 +1,12 @@
 <div class="relative max-w-sm">
   <div class="space-y-2">
     @if (title) {
-      <p class="block mb-2 text-sm font-medium text-generic-text">
+      <label [attr.for]="id" class="block mb-2 text-sm font-medium text-generic-text">
         {{ title }}
-      </p>
+      </label>
     }
 
-    <div class="absolute inset-y-0 top-9 flex items-center align-middle ps-3.5 pointer-events-none">
+    <div class="hidden inset-y-0 top-9 flex items-center align-middle ps-3.5 pointer-events-none">
       <svg
         class="w-4 h-4 text-input-icon"
         aria-hidden="true"
@@ -24,7 +24,7 @@
       #input
       [id]="id"
       type="date"
-      class="text-sm rounded-lg block w-full ps-10 p-2.5 bg-input-background border-input-border text-generic-text focus:ring-input-field-focus-ring focus:border-input-button-focus-ring"
+      class="cv-text-input border text-sm rounded-lg block w-full p-2.5 bg-input-background border-input-border text-generic-text focus:ring-input-field-focus-ring focus:border-input-button-focus-ring"
       (input)="onInput($event)"
       (blur)="onTouched()"
       [disabled]="isDisabled"
