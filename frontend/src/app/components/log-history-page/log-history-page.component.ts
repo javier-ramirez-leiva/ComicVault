@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { filter, Observable, switchMap, tap } from 'rxjs';
+import { Observable, switchMap } from 'rxjs';
 import { Log, LogFilter } from 'interfaces';
 import { PageNavigatorComponent } from '../page-navigator/page-navigator.component';
 import { CommonModule } from '@angular/common';
@@ -27,7 +27,6 @@ export class LogHistoryPageComponent implements OnInit {
 
   constructor() {
     this.logs$ = this.route.queryParams.pipe(
-      filter((params) => !!params['page'] || !!params['filter']),
       switchMap((params) => {
         this.page = params['page'] ? params['page'] : 1;
         this.filter = params['filter'] ? JSON.parse(params['filter']) : undefined;

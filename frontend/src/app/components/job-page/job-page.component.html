@@ -1,14 +1,18 @@
-<div class="whole-page-container">
+<div class="whole-page-container cv-collection-page cv-monitoring-layout">
+  <header class="cv-settings-heading">
+    <h1>Job details</h1>
+    <p>Review task information and associated execution logs.</p>
+  </header>
   @if (job$ | async; as job) {
-    <div class="px-4 pb-4 overflow-x-auto">
-      <h3 class="text-2xl font-bold text-generic-text pb-4">Job</h3>
+    <section class="cv-monitoring-section" aria-labelledby="job-summary-heading">
+      <h2 id="job-summary-heading">Overview</h2>
       <app-jobs-table [jobs]="[job]" [displayDetails]="false"></app-jobs-table>
-    </div>
+    </section>
   }
   @if (logs$ | async; as logs) {
-    <div class="px-4 pt-8 pb-4 overflow-x-auto">
-      <h3 class="text-2xl font-bold text-generic-text pb-4">Logs</h3>
+    <section class="cv-monitoring-section" aria-labelledby="job-logs-heading">
+      <h2 id="job-logs-heading">Logs</h2>
       <app-log-history-table [logs]="logs" [displayJobId]="false"></app-log-history-table>
-    </div>
+    </section>
   }
 </div>

@@ -1,13 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { combineLatest, Observable, startWith, Subject, switchMap } from 'rxjs';
+import { combineLatest, filter, Observable, startWith, Subject, switchMap } from 'rxjs';
 import { Exception } from 'src/app/interfaces/exception';
 import { ExceptionService } from 'src/app/services/exception.service';
 import { PageNavigatorComponent } from '../page-navigator/page-navigator.component';
 import { ExceptionsTableComponent } from '../exceptions-table/exceptions-table.component';
 import { CommonModule } from '@angular/common';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { S } from 'node_modules/@angular/cdk/scrolling-module.d-ud2XrbF8';
+import { ModalService } from 'services';
+import { ModalMessageComponent } from '../modal-message/modal-message.component';
 
 @UntilDestroy()
 @Component({
@@ -16,6 +17,7 @@ import { S } from 'node_modules/@angular/cdk/scrolling-module.d-ud2XrbF8';
   templateUrl: './exceptions-page.component.html',
 })
 export class ExceptionsPageComponent {
+  private readonly modalService = inject(ModalService);
   private readonly exceptionService = inject(ExceptionService);
   private readonly route: ActivatedRoute = inject(ActivatedRoute);
   private readonly router: Router = inject(Router);
@@ -42,9 +44,15 @@ export class ExceptionsPageComponent {
   }
 
   deleteAllExceptions() {
-    this.exceptionService
-      .deleteAll()
-      .pipe(untilDestroyed(this))
+    this.modalService
+      .open<boolean, { message: string | undefined }>(ModalMessageComponent, {
+        message: 'Delete all recorded exceptions? This action cannot be undone.',
+      })
+      .pipe(
+        filter((response) => response === true),
+        switchMap(() => this.exceptionService.deleteAll()),
+        untilDestroyed(this),
+      )
       .subscribe(() => {
         this.triggerReload$.next();
       });

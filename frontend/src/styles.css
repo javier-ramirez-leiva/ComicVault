@@ -12,14 +12,17 @@
   color-scheme: light;
   --accent-hue: 245;
   --accent-chroma: 0.15;
-  --ui-canvas: #f3f5f7;
+  /* Tinted neutrals follow the palette; set tint to 0 for grayscale surfaces. */
+  --surface-tint: 1;
+  --surface-hue: var(--accent-hue);
+  --ui-canvas: oklch(96.92% calc(0.0034 * var(--surface-tint)) var(--surface-hue));
   --ui-surface: #ffffff;
-  --ui-raised: #f8fafc;
-  --ui-hover: #e9edf2;
-  --ui-border: #d5dce5;
-  --ui-control-border: #8492a5;
-  --ui-text: #192333;
-  --ui-muted: #526174;
+  --ui-raised: oklch(98.42% calc(0.0034 * var(--surface-tint)) var(--surface-hue));
+  --ui-hover: oklch(94.45% calc(0.008 * var(--surface-tint)) var(--surface-hue));
+  --ui-border: oklch(89.18% calc(0.0145 * var(--surface-tint)) var(--surface-hue));
+  --ui-control-border: oklch(65.52% calc(0.0327 * var(--surface-tint)) var(--surface-hue));
+  --ui-text: oklch(25.47% calc(0.0337 * var(--surface-tint)) var(--surface-hue));
+  --ui-muted: oklch(48.73% calc(0.0358 * var(--surface-tint)) var(--surface-hue));
   --ui-accent: oklch(48% var(--accent-chroma) var(--accent-hue));
   --ui-action: oklch(48% var(--accent-chroma) var(--accent-hue));
   --ui-action-hover: oklch(41% var(--accent-chroma) var(--accent-hue));
@@ -28,29 +31,33 @@
   --ui-success: #166534;
   --ui-danger: #b42332;
   --ui-warning: #92400e;
-  --ui-cover-overlay: rgb(248 250 252 / 94%);
-  --ui-cover-text: #192333;
-  --ui-cover-link: #526174;
+  --ui-overlay: oklch(20.3% calc(0.027 * var(--surface-tint)) var(--surface-hue) / 45%);
+  --ui-cover-overlay: oklch(98.42% calc(0.0034 * var(--surface-tint)) var(--surface-hue) / 94%);
+  --ui-cover-text: oklch(25.47% calc(0.0337 * var(--surface-tint)) var(--surface-hue));
+  --ui-cover-link: oklch(48.73% calc(0.0358 * var(--surface-tint)) var(--surface-hue));
   --ui-on-action: #ffffff;
 }
 
 html.dark {
   color-scheme: dark;
-  --ui-canvas: #10151e;
-  --ui-surface: #171e29;
-  --ui-raised: #202936;
-  --ui-hover: #293545;
-  --ui-border: #334154;
-  --ui-control-border: #718198;
-  --ui-text: #edf2f8;
-  --ui-muted: #a7b5c7;
+  --ui-canvas: oklch(19.5% calc(0.0199 * var(--surface-tint)) var(--surface-hue));
+  --ui-surface: oklch(23.34% calc(0.0237 * var(--surface-tint)) var(--surface-hue));
+  --ui-raised: oklch(27.84% calc(0.0273 * var(--surface-tint)) var(--surface-hue));
+  --ui-hover: oklch(32.52% calc(0.0329 * var(--surface-tint)) var(--surface-hue));
+  --ui-border: oklch(37.12% calc(0.0376 * var(--surface-tint)) var(--surface-hue));
+  --ui-control-border: oklch(59.86% calc(0.0399 * var(--surface-tint)) var(--surface-hue));
+  --ui-text: oklch(95.91% calc(0.0097 * var(--surface-tint)) var(--surface-hue));
+  --ui-muted: oklch(76.8% calc(0.0301 * var(--surface-tint)) var(--surface-hue));
   --ui-accent: oklch(79% min(0.12, var(--accent-chroma)) var(--accent-hue));
   --ui-action: oklch(48% var(--accent-chroma) var(--accent-hue));
   --ui-action-hover: oklch(42% var(--accent-chroma) var(--accent-hue));
   --ui-success: #86efac;
   --ui-danger: #fda4af;
   --ui-warning: #fcd34d;
-  --ui-cover-overlay: rgb(15 23 35 / 94%);
+  --ui-overlay: rgb(0 0 0 / 65%);
+  --ui-cover-overlay: oklch(20.3% calc(0.027 * var(--surface-tint)) var(--surface-hue) / 94%);
+  --ui-cover-text: oklch(98.42% calc(0.0034 * var(--surface-tint)) var(--surface-hue));
+  --ui-cover-link: oklch(87.89% calc(0.063 * var(--surface-tint)) var(--surface-hue));
 }
 
 /* Named palettes: change hue and chroma here. Mode and palette are independent. */
@@ -87,8 +94,6 @@ html.dark {
   --ui-success-soft: color-mix(in srgb, var(--ui-success) 13%, var(--ui-surface));
   --ui-danger-soft: color-mix(in srgb, var(--ui-danger) 13%, var(--ui-surface));
   --ui-warning-soft: color-mix(in srgb, var(--ui-warning) 13%, var(--ui-surface));
-  --ui-cover-text: #f8fafc;
-  --ui-cover-link: #b6dcff;
 }
 
 /* Component aliases — declared at runtime so all modes resolve correctly.
@@ -2578,6 +2583,9 @@ app-cover-card {
   color: var(--cv-cover-card-title);
   overflow: hidden;
 }
+.cv-cover-overlay.bg-cover-card-background {
+  background-color: var(--cv-cover-card-background);
+}
 .cv-cover-overlay h1 {
   color: var(--cv-cover-card-title);
   font-size: clamp(0.75rem, 1vw, 0.95rem);
@@ -2588,6 +2596,7 @@ app-cover-card {
   overflow: hidden;
 }
 .cv-cover-overlay p {
+  color: var(--cv-cover-card-text);
   font-size: 0.75rem;
   line-height: 1.35;
 }
@@ -2880,5 +2889,80 @@ app-no-results {
   .cv-text-input,
   .cv-stepper input {
     font-size: 16px;
+  }
+}
+
+/* Monitoring pages: layout only; tables and controls share component styles. */
+.cv-monitoring-layout {
+  color: var(--ui-text);
+  gap: 1.25rem;
+}
+.cv-monitoring-layout .cv-settings-heading {
+  margin: 0;
+}
+.cv-monitoring-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.cv-monitoring-section {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.cv-monitoring-section h2 {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+/* Shared diagnostic table variant, used in list and detail views alike. */
+.cv-diagnostic-table {
+  min-width: 42rem;
+}
+.cv-diagnostic-table :is(th, td) {
+  overflow-wrap: anywhere;
+}
+.cv-diagnostic-table tbody th {
+  color: var(--ui-text);
+  white-space: normal;
+  text-transform: none;
+  font-size: 0.875rem;
+}
+.cv-diagnostic-table .chip {
+  display: inline-block;
+  margin: 0;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.cv-diagnostic-action-cell {
+  width: 7rem;
+}
+.cv-diagnostic-action {
+  white-space: nowrap;
+}
+.cv-diagnostic-table td.cv-diagnostic-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--ui-muted);
+}
+.cv-diagnostic-text {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--cv-navigation-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767.98px) {
+  .cv-monitoring-heading > button {
+    width: 100%;
   }
 }

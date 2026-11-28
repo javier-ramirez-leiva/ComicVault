@@ -1,17 +1,16 @@
-<div class="whole-page-container">
+<div class="whole-page-container cv-collection-page cv-monitoring-layout">
+  <header class="cv-settings-heading">
+    <h1>Exception details</h1>
+    <p>Review error information and diagnostic details.</p>
+  </header>
   @if (exception$ | async; as exception) {
-    <div class="px-4 pb-4 overflow-x-auto">
-      <h3 class="text-2xl font-bold text-generic-text pb-4">Exception</h3>
-      <app-exceptions-table
-        [exceptions]="[exception]"
-        [displayDetails]="false"
-      ></app-exceptions-table>
-      <h4 class="mt-4 ml-4 text-xl font-bold text-generic-text pb-4">Details</h4>
-      <div class="pb-4">
-        <div class="text-box">
-          <p class="text-box-p">{{ exception.details.join('\n') }}</p>
-        </div>
-      </div>
-    </div>
+    <section class="cv-monitoring-section" aria-labelledby="exception-summary-heading">
+      <h2 id="exception-summary-heading">Overview</h2>
+      <app-exceptions-table [exceptions]="[exception]" [displayDetails]="false"></app-exceptions-table>
+    </section>
+    <section class="cv-monitoring-section" aria-labelledby="exception-details-heading">
+      <h2 id="exception-details-heading">Details</h2>
+      <pre class="cv-diagnostic-text" tabindex="0">{{ exception.details.join('\n') }}</pre>
+    </section>
   }
 </div>

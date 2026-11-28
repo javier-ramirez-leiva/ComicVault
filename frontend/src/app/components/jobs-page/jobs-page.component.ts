@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Job, JobFilter } from 'interfaces';
-import { filter, Observable, switchMap } from 'rxjs';
+import { Observable, switchMap } from 'rxjs';
 import { JobsService, TopBarService } from 'services';
 import { PageNavigatorComponent } from '../page-navigator/page-navigator.component';
 import { CommonModule } from '@angular/common';
@@ -26,7 +26,6 @@ export class JobsPageComponent implements OnInit {
 
   constructor() {
     this.jobs$ = this.route.queryParams.pipe(
-      filter((params) => !!params['page'] || !!params['filter']),
       switchMap((params) => {
         this.page = params['page'] ? params['page'] : 1;
         this.filter = params['filter'] ? JSON.parse(params['filter']) : undefined;
