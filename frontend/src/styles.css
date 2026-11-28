@@ -2672,19 +2672,21 @@ app-cover-card {
   min-height: 12rem;
 }
 app-loading-spinner-page > div {
+  display: grid;
+  place-items: center;
+  flex: 1;
   min-height: 0;
-  height: auto;
 }
 app-loading-spinner-page svg {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 4rem;
+  height: 4rem;
 }
 app-no-results > h1 {
   position: static;
   transform: none;
   translate: none;
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1.75rem;
   font-weight: 600;
   color: var(--ui-muted);
 }

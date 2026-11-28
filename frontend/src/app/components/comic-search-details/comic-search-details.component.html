@@ -8,104 +8,102 @@
         <h1>{{ comicSearchDetailsLinks.title }}</h1>
       </header>
       <div class="cv-detail-hero">
-      <div
-        class="cv-detail-cover"
-      >
-        <div class="relative w-full">
-          @if (!imageLoaded) {
-            <div
-              class="relative w-full rounded-md animate-pulse bg-cover-card-pulsing"
-              style="padding-bottom: 153.8%"
-            ></div>
-          }
-          <img
-            [src]="comicSearchDetailsLinks.image"
-            [alt]="comicSearchDetailsLinks.title"
-            class="relative inset-0 w-full h-full object-contain object-center rounded-xl block border-2 border-cover-card-border"
-            [class.hidden]="!imageLoaded"
-            (load)="imageLoaded = true"
-          />
-          @if (comicSearchDetailsLinks.downloadingStatus == 'downloading') {
-            <div class="relative w-full mt-2 bg-cover-card-progress-background rounded-full h-4">
-              <div class="bg-cover-card-download h-4 rounded-full" [style]="widthStyle"></div>
-            </div>
-          }
-          @if (remainingComics) {
-            <div
-              class="cover-card-badge-large bg-cover-card-number-download text-cover-card-badge-text text-2xl"
-            >
-              {{ remainingComics }}
-            </div>
-          }
+        <div class="cv-detail-cover">
+          <div class="relative w-full">
+            @if (!imageLoaded) {
+              <div
+                class="relative w-full rounded-md animate-pulse bg-cover-card-pulsing"
+                style="padding-bottom: 153.8%"
+              ></div>
+            }
+            <img
+              [src]="comicSearchDetailsLinks.image"
+              [alt]="comicSearchDetailsLinks.title"
+              class="relative inset-0 w-full h-full object-contain object-center rounded-xl block border-2 border-cover-card-border"
+              [class.hidden]="!imageLoaded"
+              (load)="imageLoaded = true"
+            />
+            @if (comicSearchDetailsLinks.downloadingStatus == 'downloading') {
+              <div class="relative w-full mt-2 bg-cover-card-progress-background rounded-full h-4">
+                <div class="bg-cover-card-download h-4 rounded-full" [style]="widthStyle"></div>
+              </div>
+            }
+            @if (remainingComics) {
+              <div
+                class="cover-card-badge-large bg-cover-card-number-download text-cover-card-badge-text text-2xl"
+              >
+                {{ remainingComics }}
+              </div>
+            }
+          </div>
         </div>
-      </div>
-      @if (rows$ | async; as rows) {
-        <div
-          class="cv-detail-information"
-        >
-          
-          @if (
-            comicSearchDetailsLinks.downloadingStatus == 'not-downloaded' ||
-            comicSearchDetailsLinks.downloadingStatus == 'downloaded'
-          ) {
-            <div class="cv-detail-actions cv-detail-primary-actions">
-              @if (comicSearchDetailsLinks.downloadingStatus == 'not-downloaded') {
-                <app-download-button
-                  appHideRoles
-                  [appHideForRoles]="[Role.Requester, Role.Viewer]"
-                  class="cv-detail-action"
-                  [comic]="comicSearchDetailsLinks"
-                  [comicSearchDetailsLinks]="comicSearchDetailsLinks"
-                ></app-download-button>
-              }
-              @if (comicSearchDetailsLinks.downloadingStatus == 'downloaded') {
-                <app-go-to-comic-button
-                  class="cv-detail-action"
-                  [comicSearchDetailsLinks]="comicSearchDetailsLinks"
-                ></app-go-to-comic-button>
-              }
-            </div>
-          }
-          <section class="cv-detail-panel cv-detail-metadata"><h2>Metadata</h2><app-two-columns-table class="w-full" [rows]="rows"></app-two-columns-table></section>
-        </div>
-      }
-    </div>
-    @if (comicSearchDetailsLinks.tags.length > 0) {
-      <div class="cv-detail-tags">
-        @for (tag of comicSearchDetailsLinks.tags; track tag) {
-          <app-tag-chip [tag]="tag"></app-tag-chip>
+        @if (rows$ | async; as rows) {
+          <div class="cv-detail-information">
+            @if (
+              comicSearchDetailsLinks.downloadingStatus == 'not-downloaded' ||
+              comicSearchDetailsLinks.downloadingStatus == 'downloaded'
+            ) {
+              <div class="cv-detail-actions cv-detail-primary-actions">
+                @if (comicSearchDetailsLinks.downloadingStatus == 'not-downloaded') {
+                  <app-download-button
+                    appHideRoles
+                    [appHideForRoles]="[Role.Requester, Role.Viewer]"
+                    class="cv-detail-action"
+                    [comic]="comicSearchDetailsLinks"
+                    [comicSearchDetailsLinks]="comicSearchDetailsLinks"
+                  ></app-download-button>
+                }
+                @if (comicSearchDetailsLinks.downloadingStatus == 'downloaded') {
+                  <app-go-to-comic-button
+                    class="cv-detail-action"
+                    [comicSearchDetailsLinks]="comicSearchDetailsLinks"
+                  ></app-go-to-comic-button>
+                }
+              </div>
+            }
+            <section class="cv-detail-panel cv-detail-metadata">
+              <h2>Metadata</h2>
+              <app-two-columns-table class="w-full" [rows]="rows"></app-two-columns-table>
+            </section>
+          </div>
         }
       </div>
-    }
-    <div class="cv-detail-panel cv-detail-description">
-      <h2>Description</h2>
-      <div class="cv-detail-description-content">
-        <p class="cv-detail-prose">{{ comicSearchDetailsLinks.description }}</p>
-      </div>
-    </div>
-    @if (comicSearchDetailsLinks.screenshots.length > 0) {
-      <div class="cv-detail-related h-[22rem] md:h-80">
-        <app-carousel-screenshots
-          [coverUrls]="comicSearchDetailsLinks.screenshots"
-        ></app-carousel-screenshots>
-      </div>
-    }
-    <div class="cv-detail-related min-h-[24rem]">
-      @if (comicsCarousel$ | async; as comicsCarousel) {
-        <div>
-          <app-carousel-series-comics
-            [tag]="tag"
-            [header]="tag?.name"
-            [scrollToIndex$]="scrollToIndex$"
-            [comicSearchs]="comicsCarousel"
-          ></app-carousel-series-comics>
-        </div>
-      } @else {
-        <div class="flex items-center justify-center w-full h-full px-4">
-          <app-mini-spinner class="w-full"></app-mini-spinner>
+      @if (comicSearchDetailsLinks.tags.length > 0) {
+        <div class="cv-detail-tags">
+          @for (tag of comicSearchDetailsLinks.tags; track tag) {
+            <app-tag-chip [tag]="tag"></app-tag-chip>
+          }
         </div>
       }
-    </div>
+      <div class="cv-detail-panel cv-detail-description">
+        <h2>Description</h2>
+        <div class="cv-detail-description-content">
+          <p class="cv-detail-prose">{{ comicSearchDetailsLinks.description }}</p>
+        </div>
+      </div>
+      @if (comicSearchDetailsLinks.screenshots.length > 0) {
+        <div class="cv-detail-related h-[22rem] md:h-80">
+          <app-carousel-screenshots
+            [coverUrls]="comicSearchDetailsLinks.screenshots"
+          ></app-carousel-screenshots>
+        </div>
+      }
+      <div class="cv-detail-related min-h-[24rem]">
+        @if (comicsCarousel$ | async; as comicsCarousel) {
+          <div>
+            <app-carousel-series-comics
+              [tag]="tag"
+              [header]="tag?.name"
+              [scrollToIndex$]="scrollToIndex$"
+              [comicSearchs]="comicsCarousel"
+            ></app-carousel-series-comics>
+          </div>
+        } @else {
+          <div class="flex items-center justify-center w-full h-full px-4">
+            <app-mini-spinner class="w-full"></app-mini-spinner>
+          </div>
+        }
+      </div>
     </div>
   }
 }
