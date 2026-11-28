@@ -1,0 +1,98 @@
+/* Shared collections styles. Theme values are defined in ../styles.css. */
+
+.cv-collection-page {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-inline: var(--cv-collection-gutter);
+  padding-top: calc(4rem + var(--cv-collection-gutter));
+  gap: var(--cv-collection-gap);
+}
+
+.cv-collection-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--ui-border);
+  border-radius: 0.75rem;
+  background: var(--ui-surface);
+  box-shadow: none;
+  overscroll-behavior-inline: contain;
+}
+
+.cv-collection-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.cv-collection-table :is(th, td) {
+  padding: 0.65rem 0.85rem;
+  vertical-align: middle;
+  text-align: start;
+}
+
+.cv-collection-table th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.cv-collection-table td {
+  font-weight: 400;
+  color: var(--ui-muted);
+  overflow-wrap: anywhere;
+}
+
+.cv-collection-table td a {
+  font-weight: 600;
+}
+
+.cv-collection-table td > img {
+  width: 3.75rem;
+  min-width: 3rem;
+  height: auto;
+  margin: 0;
+  object-fit: contain;
+}
+
+.cv-collection-table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+@media (hover: hover) {
+  .cv-collection-table tbody tr:not(.is-selected):hover {
+    background: var(--ui-hover);
+  }
+}
+.cv-collection-pagination {
+  display: block;
+  margin-top: auto;
+}
+
+.cv-collection-page app-no-results,
+.cv-collection-page app-loading-spinner-page {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 12rem;
+}
+
+@media (max-width: 767.98px) {
+  .cv-collection-page {
+    padding-bottom: calc(var(--cv-dock-height) + 1rem);
+  }
+
+  .cv-collection-table {
+    min-width: 38rem;
+  }
+
+  .cv-collection-table :is(th, td) {
+    padding: 0.55rem 0.65rem;
+  }
+}
+.cv-collection-table-scroll:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}

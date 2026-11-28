@@ -1,0 +1,116 @@
+/* expander button component. Shared primitives and theme tokens live in src/styles. */
+
+.icon {
+  height: 0.75rem;
+  width: 0.75rem;
+  flex-shrink: 0;
+  rotate: 180deg;
+}
+
+.label {
+  margin-left: 2rem;
+  display: flex;
+  align-items: center;
+}
+
+.action-button {
+  display: flex;
+  width: 100%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-border);
+  background-color: var(--ui-surface);
+  padding: 1.25rem;
+  font-weight: 500;
+  color: var(--ui-text);
+}
+
+.action-button:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+  text-align: right;
+}
+
+.has-rounded-top {
+  border-top-left-radius: var(--cv-radius-lg);
+  border-top-right-radius: var(--cv-radius-lg);
+}
+
+.has-rounded-bottom {
+  border-bottom-right-radius: var(--cv-radius-lg);
+  border-bottom-left-radius: var(--cv-radius-lg);
+}
+
+@media (hover: hover) {
+  .action-button:hover {
+    background-color: var(--ui-selected);
+  }
+}
+
+.cv-settings-expander {
+  width: 100%;
+  min-height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.15rem;
+  text-align: start;
+  color: var(--ui-text);
+  border-radius: var(--cv-navigation-radius);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.cv-settings-expander:hover {
+  background: var(--ui-hover);
+}
+
+.cv-settings-expander[aria-expanded='true'] {
+  background: var(--ui-selected);
+  color: var(--ui-accent);
+  box-shadow: inset 3px 0 var(--ui-accent);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.cv-settings-expander-copy {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  font-size: 0.975rem;
+  font-weight: 600;
+}
+
+.cv-settings-description {
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.cv-settings-chevron {
+  flex-shrink: 0;
+  color: var(--ui-muted);
+  transition: transform 140ms ease;
+}
+
+.cv-settings-expander[aria-expanded='true'] .cv-settings-chevron {
+  transform: rotate(90deg);
+  color: var(--ui-accent);
+}
+
+@media (max-width: 767.98px) {
+  .cv-settings-expander {
+    padding: 0.8rem 0.85rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-settings-expander,
+  .cv-settings-chevron {
+    transition: none;
+  }
+}

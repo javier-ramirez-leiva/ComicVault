@@ -1,0 +1,78 @@
+/* multi select component. Shared primitives and theme tokens live in src/styles. */
+
+.icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.button-icon-circle-layout {
+  width: 4rem;
+  height: 4rem;
+  justify-content: center;
+}
+
+:where(.container > :not(:last-child)) {
+  border-bottom-style: solid;
+  border-top-style: solid;
+  border-top-width: 0;
+  border-bottom-width: 1px;
+  border-color: var(--ui-border);
+}
+
+.container-2 {
+  padding-block: 0.25rem;
+}
+
+.label {
+  display: block;
+  cursor: pointer;
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+}
+
+.label-2 {
+  display: block;
+  cursor: pointer;
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+}
+
+.list {
+  padding-block: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+}
+
+.label-3 {
+  font-size: 1.5rem;
+  line-height: 1.333333;
+  font-weight: 800;
+  color: var(--ui-on-action);
+}
+
+.container {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 4rem;
+  z-index: 10;
+  width: 11rem;
+  border-radius: var(--cv-radius-lg);
+  border-style: solid;
+  border-width: 2px;
+  border-color: var(--ui-border);
+  background-color: var(--ui-surface);
+  color: var(--ui-text);
+  box-shadow: var(--cv-shadow-xs);
+}
+
+@media (hover: hover) {
+  .label:hover {
+    background-color: var(--ui-selected);
+  }
+
+  .label-2:hover {
+    background-color: var(--ui-selected);
+  }
+}

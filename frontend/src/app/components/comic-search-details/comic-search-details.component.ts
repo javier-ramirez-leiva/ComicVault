@@ -58,6 +58,7 @@ import { CarouselScreenshotsComponent } from '../carousel-screenshots/carousel-s
     CarouselScreenshotsComponent,
   ],
   templateUrl: './comic-search-details.component.html',
+  styleUrl: './comic-search-details.component.less',
 })
 @UntilDestroy()
 export class ComicSearchDetailsComponent implements OnInit {

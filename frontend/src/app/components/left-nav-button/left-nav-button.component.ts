@@ -10,6 +10,7 @@ import { ActivePageService } from 'services';
   selector: 'app-left-nav-button',
   imports: [CommonModule, RouterModule],
   templateUrl: './left-nav-button.component.html',
+  styleUrl: './left-nav-button.component.less',
 })
 export class LeftNavButtonComponent {
   @Input({ required: true }) label!: string;

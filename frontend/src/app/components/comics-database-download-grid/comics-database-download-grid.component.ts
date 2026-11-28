@@ -9,6 +9,7 @@ import { ComicsDatabaseWithDownload } from 'services';
   selector: 'app-comics-database-download-grid',
   imports: [CommonModule, ComicsDatabaseWithDownloadComponent],
   templateUrl: './comics-database-download-grid.component.html',
+  styleUrl: './comics-database-download-grid.component.less',
 })
 export class ComicsDatabaseDownloadGridComponent {
   @Input() public localDownloads$!: Observable<ComicsDatabaseWithDownload[]>;

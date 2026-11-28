@@ -18,6 +18,7 @@ import { range } from 'src/app/utils/number';
   selector: 'app-minipages-carousel',
   imports: [],
   templateUrl: './minipages-carousel.component.html',
+  styleUrl: './minipages-carousel.component.less',
 })
 export class MinipagesCarouselComponent implements OnInit {
   @Input({ required: true }) comic!: ComicsDatabase;

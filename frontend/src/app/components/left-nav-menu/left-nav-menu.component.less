@@ -1,0 +1,89 @@
+/* left nav menu component. Shared primitives and theme tokens live in src/styles. */
+
+.comicvault-logo-placement {
+  margin-inline-end: 0.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.left-nav-button-placement {
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-layout {
+  display: flex;
+  align-items: center;
+}
+
+.row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sidebar-layout {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: var(--ui-surface);
+}
+
+.logo-typo-layout {
+  align-self: center;
+  font-size: 1.125rem;
+  line-height: 1.555556;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ui-text);
+}
+
+.list {
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  color: var(--ui-text);
+}
+
+.cv-sidebar {
+  padding: 1rem 0.75rem;
+  border-inline-end: 1px solid var(--ui-border);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.cv-brand {
+  min-height: 3rem;
+  padding: 0.25rem;
+  margin-bottom: 1.15rem;
+}
+
+.cv-nav-group {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.cv-nav-section {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--ui-border);
+}
+
+.cv-library-submenu {
+  margin: 0.3rem 0 0.4rem 0.8rem;
+  padding-inline-start: 0.4rem;
+  border-inline-start: 1px solid var(--ui-border);
+}
+
+.cv-submenu-surface {
+  background: var(--ui-raised);
+  padding: 0.25rem;
+  border-radius: var(--cv-navigation-radius);
+}

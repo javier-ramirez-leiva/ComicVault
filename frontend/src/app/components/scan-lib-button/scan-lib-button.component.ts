@@ -7,6 +7,7 @@ import { RouterService } from 'src/app/services/router.service';
   selector: 'app-scan-lib-button',
   imports: [],
   templateUrl: './scan-lib-button.component.html',
+  styleUrl: './scan-lib-button.component.less',
 })
 export class ScanLibButtonComponent {
   @Input({ required: true }) mini: boolean = false;

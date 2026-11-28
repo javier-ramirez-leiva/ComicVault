@@ -1,7 +1,7 @@
 <div class="cv-dialog" role="dialog" aria-label="Download comics">
 <header class="cv-dialog-header"><h2>Download comics</h2><app-cross-modal (onCloseClick)="cancel()"></app-cross-modal></header>
 <div class="cv-dialog-body">
-<p class="cv-dialog-message font-medium">{{ data?.comicTitle }}</p>
+<p class="cv-dialog-message dialog-message-layout">{{ data?.comicTitle }}</p>
     @for (link of data?.options; track link) {
       <div class="cv-dialog-option">
         <app-radio-button-input

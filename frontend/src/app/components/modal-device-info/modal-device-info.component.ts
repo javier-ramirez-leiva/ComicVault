@@ -11,6 +11,7 @@ import { formatDate } from 'src/app/utils/dates';
   selector: 'app-modal-device-info',
   imports: [TwoColumnsTableComponent, ModalDetailsTopComponent, ModalDetailsBottomComponent],
   templateUrl: './modal-device-info.component.html',
+  styleUrl: './modal-device-info.component.less',
 })
 export class ModalDeviceInfoComponent
   implements ModalComponent<null, { device: DeviceInfo | undefined }>, OnInit

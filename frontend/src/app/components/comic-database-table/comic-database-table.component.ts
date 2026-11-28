@@ -29,6 +29,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
     BooleanCheckboxComponent,
   ],
   templateUrl: './comic-database-table.component.html',
+  styleUrl: './comic-database-table.component.less',
 })
 export class ComicDatabaseTableComponent implements OnInit {
   @Input({ required: false }) editStatus = false;

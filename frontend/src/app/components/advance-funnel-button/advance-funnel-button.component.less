@@ -1,0 +1,98 @@
+/* advance funnel button component. Shared primitives and theme tokens live in src/styles. */
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.container-2 {
+  width: 100%;
+}
+
+.container-3 {
+  min-width: 0;
+}
+
+.username {
+  width: 100%;
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.row-2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+:where(.container > :not(:last-child)) {
+  margin-block-start: 0;
+  margin-block-end: 0.5rem;
+}
+
+:where(.container-4 > :not(:last-child)) {
+  margin-block-start: 0;
+  margin-block-end: 0.75rem;
+}
+
+.container-4 {
+  border-radius: var(--cv-radius-lg);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-control-border);
+  padding: 1rem;
+}
+
+.comicsortattribute {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+.row-3 {
+  margin-block: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  vertical-align: middle;
+}
+
+.heading {
+  line-height: 1.5;
+}
+
+.description {
+  margin-bottom: 0.5rem;
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+  color: var(--ui-text);
+}
+
+.description-2 {
+  display: block;
+  font-weight: 500;
+  color: var(--ui-text);
+}
+
+.filter-fields-layout {
+  color: var(--ui-text);
+}
+
+.is-hidden {
+  display: none;
+}
+
+.is-drawer-open {
+  translate: 0;
+}
+
+.is-drawer-closed {
+  translate: 100%;
+}

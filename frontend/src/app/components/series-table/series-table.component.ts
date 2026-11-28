@@ -9,6 +9,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-series-table',
   imports: [RouterLink, PublisherCellComponent, CommonModule],
   templateUrl: './series-table.component.html',
+  styleUrl: './series-table.component.less',
 })
 export class SeriesTableComponent {
   @Input({ required: true }) series!: Series[];

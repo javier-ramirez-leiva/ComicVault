@@ -1,0 +1,42 @@
+/* boolean checkbox component. Shared primitives and theme tokens live in src/styles. */
+
+.field-label {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+}
+
+.row {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--cv-radius-sm);
+  border-color: var(--ui-control-border);
+  color: var(--ui-on-action);
+}
+
+.field-label-2 {
+  margin-inline-start: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+  color: var(--ui-text);
+}
+
+.checkbox:focus {
+  box-shadow: 0 0 0 2px var(--ui-focus);
+}
+
+.is-checked {
+  background-color: var(--ui-action);
+}
+
+.is-unchecked {
+  background-color: var(--ui-surface);
+}

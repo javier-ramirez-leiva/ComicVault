@@ -19,6 +19,7 @@ import { ModalMessageListComponent } from '../modal-message-list/modal-message-l
   selector: 'app-multi-select',
   imports: [CommonModule, HideRolesDirective],
   templateUrl: './multi-select.component.html',
+  styleUrl: './multi-select.component.less',
 })
 @UntilDestroy()
 export class MultiSelectComponent implements OnInit {

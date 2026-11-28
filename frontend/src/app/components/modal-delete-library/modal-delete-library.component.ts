@@ -7,6 +7,7 @@ import { DeleteReadOptions, ModalComponent } from 'interfaces';
   selector: 'app-modal-delete-library',
   imports: [CrossModalComponent, RadioButtonInputComponent],
   templateUrl: './modal-delete-library.component.html',
+  styleUrl: './modal-delete-library.component.less',
 })
 export class ModalDeleteLibraryComponent implements ModalComponent<DeleteReadOptions, {}> {
   private deleteReadOptions: DeleteReadOptions = 'READ_BY_ALL';

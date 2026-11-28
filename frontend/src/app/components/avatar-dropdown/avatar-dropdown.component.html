@@ -12,8 +12,8 @@
 
     >
       <div class="cv-popover-header">
-        <div class="font-semibold truncate">{{ user.username }}</div>
-        <div class="text-xs text-nav-menu-bottom-icon truncate">{{ user.role }}</div>
+        <div class="username">{{ user.username }}</div>
+        <div class="user-role">{{ user.role }}</div>
       </div>
       <ul class="cv-popover-items">
         <li>
@@ -33,7 +33,7 @@
           </a>
         </li>
       </ul>
-      <div class="py-1">
+      <div class="popover-footer">
         <a
           [routerLink]="['/login']"
           class="cv-menu-item cv-danger-item"

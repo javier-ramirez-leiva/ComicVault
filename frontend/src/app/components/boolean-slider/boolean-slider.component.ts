@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-boolean-slider',
   imports: [FormsModule],
   templateUrl: './boolean-slider.component.html',
+  styleUrl: './boolean-slider.component.less',
 })
 export class BooleanSliderComponent {
   @Input({ required: true }) value!: boolean;

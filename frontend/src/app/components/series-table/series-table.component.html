@@ -1,45 +1,45 @@
-<div class="cv-collection-table-scroll relative overflow-x-auto rounded-lg" tabindex="0" role="region" aria-label="Series table">
+<div class="cv-collection-table-scroll series-table" tabindex="0" role="region" aria-label="Series table">
   <table class="table-container-full cv-collection-table">
     <thead class="table-head">
       <tr>
-        <th scope="col" class="px-6 py-3">Cover</th>
-        <th scope="col" class="px-6 py-3">Series</th>
-        <th scope="col" class="px-6 py-3">Issues</th>
-        <th scope="col" class="px-6 py-3">Publisher</th>
-        <th scope="col" class="px-6 py-3">Year</th>
-        <th scope="col" class="px-6 py-3">Latest addition</th>
+        <th scope="col" class="table-heading">Cover</th>
+        <th scope="col" class="table-heading">Series</th>
+        <th scope="col" class="table-heading">Issues</th>
+        <th scope="col" class="table-heading">Publisher</th>
+        <th scope="col" class="table-heading">Year</th>
+        <th scope="col" class="table-heading">Latest addition</th>
       </tr>
     </thead>
     <tbody>
       @for (serie of series; track serie) {
-        <tr class="bg-table-row-not-selected-background border-b border-table-border">
-          <td class="py-4 px-6">
+        <tr class="table-line">
+          <td class="table-cell">
             <img
                 loading="lazy"
                 [alt]="serie.title"
               [routerLink]="'/series/' + serie.id + '/details'"
               [src]="getSeriesImgUrl(serie)"
-              class="w-24 md:w-24 max-w-full max-h-full rounded-md border-1 border-cover-card-border cursor-pointer"
+              class="image"
             />
           </td>
-          <td class="px-6 py-4">
+          <td class="table-cell">
             <a
-              class="font-semibold text-table-link hover:underline cursor-pointer"
+              class="link"
               [routerLink]="'/series/' + serie.id + '/details'"
             >
               {{ serie.title }}
             </a>
           </td>
-          <td class="px-6 py-4 font-semibold text-generic-text">
+          <td class="table-cell-2">
             {{ serie.readIssues }} / {{ serie.totalIssues }}
           </td>
-          <td class="px-6 py-4 font-semibold text-generic-text">
+          <td class="table-cell-2">
             <app-publisher-cell [category]="serie.category"></app-publisher-cell>
           </td>
-          <td class="px-6 py-4 font-semibold text-generic-text">
+          <td class="table-cell-2">
             {{ serie.year.trim().length > 0 ? serie.year : 'N/A' }}
           </td>
-          <td class="py-4 px-6 font-semibold text-generic-text">
+          <td class="table-cell-2">
             {{ serie.modifiedAt | date: 'mediumDate' }}
           </td>
         </tr>

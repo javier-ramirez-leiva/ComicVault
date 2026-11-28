@@ -7,6 +7,7 @@ import { RouterModule } from '@angular/router';
   selector: 'app-bottom-drawer-button',
   imports: [CommonModule, RouterModule],
   templateUrl: './bottom-drawer-button.component.html',
+  styleUrl: './bottom-drawer-button.component.less',
 })
 export class BottomDrawerButtonComponent {
   @Input({ required: true }) label!: string;

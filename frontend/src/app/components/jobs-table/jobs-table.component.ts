@@ -8,6 +8,7 @@ import { DurationPipe } from 'src/app/pipes/duration.pipe';
   selector: 'app-jobs-table',
   imports: [CommonModule, DurationPipe],
   templateUrl: './jobs-table.component.html',
+  styleUrl: './jobs-table.component.less',
 })
 export class JobsTableComponent {
   @Input({ required: true }) jobs!: Job[];

@@ -5,6 +5,7 @@ import { ControlValueAccessor, FormsModule, NG_VALUE_ACCESSOR } from '@angular/f
   selector: 'app-digit-input-form',
   imports: [FormsModule],
   templateUrl: './digit-input-form.component.html',
+  styleUrl: './digit-input-form.component.less',
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

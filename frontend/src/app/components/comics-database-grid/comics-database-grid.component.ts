@@ -16,7 +16,7 @@ import { ConfigURLService, CoverCardClickCollectorService } from 'services';
 @Component({
   selector: 'app-comics-database-grid',
   imports: [ComicDatabaseComponent, CdkDropList, CdkDrag, CdkDragHandle, CdkDragPreview],
-  styleUrls: ['./comics-database-grid.component.css'],
+  styleUrls: ['./comics-database-grid.component.less'],
   templateUrl: './comics-database-grid.component.html',
 })
 @UntilDestroy()

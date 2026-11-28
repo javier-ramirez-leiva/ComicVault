@@ -1,12 +1,12 @@
-<div class="relative inline-block w-fit cv-category-control">
+<div class="cv-category-control category-control-layout">
   <div
     [ngClass]="{
       'button-search': category === null,
       'button-trending': category === 'all',
-      'bg-white': category === 'marvel' || category === 'dc',
+      'has-white-background': category === 'marvel' || category === 'dc',
       'button-other-comics': category === 'other-comics',
     }"
-    class="w-fit font-medium rounded-lg text-sm p-2.5 text-center inline-flex items-center"
+    class="container"
   >
     @if (category === null) {
       <svg
@@ -15,7 +15,7 @@
         viewBox="0 0 24 24"
         stroke-width="1.5"
         stroke="currentColor"
-        class="size-6"
+        class="icon"
       >
         <path
           stroke-linecap="round"
@@ -31,7 +31,7 @@
         viewBox="0 0 24 24"
         stroke-width="1.5"
         stroke="currentColor"
-        class="size-6"
+        class="icon"
       >
         <path
           stroke-linecap="round"
@@ -46,10 +46,10 @@
       </svg>
     }
     @if (category === 'marvel') {
-      <img src="assets/mini-marvel.png" alt="Marvel Comics Logo" class="size-6" />
+      <img src="assets/mini-marvel.png" alt="Marvel Comics Logo" class="icon" />
     }
     @if (category === 'dc') {
-      <img src="assets/mini-dc.png" alt="DC Comics Logo" class="size-6" />
+      <img src="assets/mini-dc.png" alt="DC Comics Logo" class="icon" />
     }
     @if (category === 'other-comics') {
       <svg
@@ -58,7 +58,7 @@
         viewBox="0 0 24 24"
         stroke-width="1.5"
         stroke="currentColor"
-        class="size-6"
+        class="icon"
       >
         <path
           stroke-linecap="round"
@@ -71,7 +71,7 @@
     <select
       aria-label="Comic category"
       [formControl]="categoryControl"
-      class="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer"
+      class="comic-category"
     >
       <option value="all">All Trending</option>
       <option value="marvel">Marvel</option>

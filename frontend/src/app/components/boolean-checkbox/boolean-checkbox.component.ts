@@ -5,6 +5,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   selector: 'app-boolean-checkbox',
   imports: [CommonModule],
   templateUrl: './boolean-checkbox.component.html',
+  styleUrl: './boolean-checkbox.component.less',
 })
 export class BooleanCheckboxComponent {
   @Input({ required: true }) value!: boolean;

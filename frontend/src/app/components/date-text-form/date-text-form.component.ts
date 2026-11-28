@@ -5,6 +5,7 @@ import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
   selector: 'app-date-text-form',
   imports: [FormsModule],
   templateUrl: './date-text-form.component.html',
+  styleUrl: './date-text-form.component.less',
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

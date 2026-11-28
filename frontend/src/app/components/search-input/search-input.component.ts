@@ -10,6 +10,7 @@ import { Observable } from 'rxjs';
   selector: 'app-search-input',
   imports: [FormsModule],
   templateUrl: './search-input.component.html',
+  styleUrl: './search-input.component.less',
 })
 export class SearchInputComponent implements OnInit {
   @Input({ required: false }) searchButton: boolean = true;

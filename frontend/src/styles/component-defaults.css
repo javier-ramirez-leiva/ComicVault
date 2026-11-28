@@ -1,0 +1,22 @@
+/* Shared component defaults styles. Theme values are defined in ../styles.css. */
+
+.cv-action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cv-text-input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cv-action-label {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+  .cv-text-input {
+    font-size: 16px;
+  }
+}

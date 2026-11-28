@@ -5,6 +5,7 @@ import { FormsModule, NG_VALUE_ACCESSOR } from '@angular/forms';
   selector: 'app-input-text-form',
   imports: [FormsModule],
   templateUrl: './input-text-form.component.html',
+  styleUrl: './input-text-form.component.less',
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

@@ -30,6 +30,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
     BlurMaskComponent,
   ],
   templateUrl: './side-nav-menu.component.html',
+  styleUrl: './side-nav-menu.component.less',
 })
 @UntilDestroy()
 export class SideNavMenuComponent {

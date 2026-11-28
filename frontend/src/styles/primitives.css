@@ -1,0 +1,293 @@
+/* Shared primitives: page shells, table defaults, status chips and button variants. */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.whole-page-container {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 5rem 1rem 1rem;
+}
+
+@media (max-width: 767.98px) {
+  .whole-page-container {
+    padding-inline: 0.75rem;
+    padding-bottom: calc(var(--cv-dock-height) + 1rem);
+  }
+}
+
+.table-container-full,
+.table-large {
+  width: 100%;
+  max-width: 100%;
+  table-layout: auto;
+  text-align: start;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  color: var(--ui-muted);
+}
+
+.table-head {
+  background-color: var(--ui-raised);
+  font-size: 0.75rem;
+  line-height: 1.333333;
+  color: var(--ui-text);
+  text-transform: uppercase;
+}
+
+.table-row {
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.table-row:nth-child(odd) { background-color: var(--ui-surface); }
+.table-row:nth-child(even) { background-color: var(--ui-raised); }
+
+.chip,
+.chip-tall {
+  margin-inline-end: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+}
+
+.chip-tall {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chip-success, .chip-yes, .chip-admin {
+  background-color: var(--ui-success-soft);
+  color: var(--ui-success);
+}
+
+.chip-error, .chip-owner, .chip-no {
+  background-color: var(--ui-danger-soft);
+  color: var(--ui-danger);
+}
+
+.chip-warning, .chip-contributor {
+  background-color: var(--ui-warning-soft);
+  color: var(--ui-warning);
+}
+
+.chip-info, .chip-requester {
+  background-color: var(--ui-selected);
+  color: var(--ui-accent);
+}
+
+.chip-viewer {
+  background-color: var(--ui-raised);
+  color: var(--ui-muted);
+}
+
+.button-text, .button-icon, .button-text-icon,
+.button-icon-circle, .button-icon-circle-small {
+  cursor: pointer;
+}
+
+.button-text, .button-text-icon, .button-icon-circle, .button-icon-circle-small {
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+}
+
+.button-text, .button-icon, .button-text-icon {
+  border-radius: var(--cv-radius-lg);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.button-text {
+  padding: 0.625rem 1.25rem;
+  min-height: var(--cv-control-size);
+  white-space: normal;
+}
+
+.button-icon, .button-text-icon {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-icon {
+  padding-block: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.button-text-icon {
+  padding: 0.75rem;
+  gap: 0.5rem;
+}
+
+.button-icon-circle, .button-icon-circle-small {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+}
+
+.button-icon-circle {
+  margin-inline-end: 0.5rem;
+  padding: 0.625rem;
+}
+
+.button-icon-circle-small {
+  margin-inline-end: 0.25rem;
+  padding: 0.25rem;
+}
+
+.button-text:focus, .button-icon:focus, .button-text-icon:focus, .button-icon-circle:focus {
+  outline-style: none;
+  box-shadow: 0 0 0 4px var(--ui-focus);
+}
+
+.button-icon-circle-small:focus {
+  outline-style: none;
+  box-shadow: 0 0 0 2px var(--ui-focus);
+}
+
+@media (forced-colors: active) {
+  .button-text:focus, .button-icon:focus, .button-text-icon:focus,
+  .button-icon-circle:focus, .button-icon-circle-small:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+}
+
+.button-text:disabled, .button-text-icon:disabled, .button-icon:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Semantic action variants. All colors are inherited from the active theme. */
+.button-primary, .button-search, .button-download, .button-play, .button-read,
+.button-next-issue, .button-trending, .button-set-cover, .button-go-To, .button-edit {
+  background-color: var(--ui-action);
+  color: var(--ui-on-action);
+}
+
+.button-download { border-color: var(--ui-focus); }
+
+.button-success, .button-add, .button-seen, .button-edit-ok {
+  background-color: var(--ui-success-action);
+  color: var(--ui-on-action);
+}
+
+.button-error, .button-delete, .button-edit-cancel {
+  background-color: var(--ui-danger-action);
+  color: var(--ui-on-action);
+}
+
+.button-deactivated, .button-not-seen, .button-other-comics, .button-help, .button-multiselect {
+  background-color: var(--ui-raised);
+  color: var(--ui-text);
+}
+
+.button-help { cursor: pointer; }
+
+@media (hover: hover) {
+  .button-primary:hover, .button-search:hover, .button-download:hover, .button-play:hover, .button-read:hover,
+  .button-next-issue:hover, .button-trending:hover, .button-set-cover:hover, .button-go-To:hover, .button-edit:hover {
+    background-color: var(--ui-action-hover);
+  }
+  .button-success:hover, .button-add:hover, .button-seen:hover, .button-edit-ok:hover {
+    background-color: var(--ui-success-hover);
+  }
+  .button-error:hover, .button-delete:hover, .button-edit-cancel:hover {
+    background-color: var(--ui-danger-hover);
+  }
+  .button-deactivated:hover, .button-not-seen:hover, .button-other-comics:hover, .button-help:hover, .button-multiselect:hover {
+    background-color: var(--ui-hover);
+  }
+}
+
+.tag-chip {
+  margin-inline-end: 0.5rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  border-radius: 9999px;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-accent);
+  background-color: var(--ui-selected);
+  padding-inline: 0.75rem;
+  padding-block: 0.375rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+  color: var(--ui-accent);
+}
+
+@media (hover: hover) {
+  .tag-chip:hover {
+    box-shadow: 0 0 0 4px var(--ui-focus);
+  }
+}
+.logo-typo {
+  font-family: var(--cv-brand-font-family);
+}
+
+.cdk-drag-preview {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  background-color: var(--ui-selected);
+  border-color: var(--ui-border);
+}
+
+/* Shared action-button appearance, including explicit variants. */
+.cv-action-button {
+  min-height: var(--cv-control-size);
+  height: 100%;
+  padding: 0.6rem 0.75rem;
+  gap: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 550;
+  letter-spacing: normal;
+  line-height: 1.3;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--cv-navigation-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.cv-action-button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex-shrink: 0;
+}
+
+.cv-action-button:hover {
+  background: var(--ui-hover);
+}
+
+.cv-action-button:is(.button-read, .button-download, .button-go-To, .button-edit-ok) {
+  color: var(--ui-on-action);
+  background: var(--ui-action);
+  border-color: transparent;
+}
+
+.cv-action-button:is(.button-read, .button-download, .button-go-To, .button-edit-ok):hover {
+  background: var(--ui-action-hover);
+}
+
+.cv-action-button.button-delete {
+  color: var(--ui-danger);
+}
+
+.cv-action-button.button-delete:hover {
+  background: var(--ui-danger-soft);
+}

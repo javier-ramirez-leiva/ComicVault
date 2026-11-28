@@ -1,0 +1,154 @@
+/* Shared details styles. Theme values are defined in ../styles.css. */
+
+.cv-detail-page {
+  width: 100%;
+  max-width: 90rem;
+  min-width: 0;
+  margin-inline: auto;
+  padding: 5rem clamp(0.75rem, 2vw, 2rem) 2rem;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  color: var(--ui-text);
+}
+
+.cv-detail-page > .cv-detail-heading {
+  margin: 0;
+  min-width: 0;
+}
+
+.cv-detail-heading h1 {
+  overflow-wrap: anywhere;
+}
+
+.cv-detail-hero {
+  display: grid;
+  grid-template-columns: minmax(0, min(30%, 22rem)) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: start;
+}
+
+.cv-detail-cover {
+  width: 100%;
+  max-width: 22rem;
+  min-width: 0;
+  margin-inline: 0;
+}
+
+.cv-detail-cover img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ui-border);
+}
+
+.cv-detail-information {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  align-content: start;
+}
+
+.cv-detail-series-controls .cv-detail-next button {
+  width: 100%;
+  justify-content: center;
+}
+
+.cv-detail-panel {
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: 0.85rem;
+  min-width: 0;
+}
+
+.cv-detail-panel > h2 {
+  font-size: 1rem;
+  font-weight: 650;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.cv-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.cv-detail-actions:empty {
+  display: none;
+}
+
+.cv-detail-action {
+  display: block;
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+
+.cv-detail-actions .cv-detail-editing {
+  flex-basis: 100%;
+}
+
+.cv-detail-next button {
+  margin: 0;
+  min-height: var(--cv-control-size);
+}
+
+.cv-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.cv-detail-description-content {
+  padding: 1rem;
+  min-width: 0;
+}
+
+.cv-detail-prose {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+
+.cv-detail-related {
+  min-width: 0;
+  width: 100%;
+}
+
+@media (max-width: 1023.98px) {
+  .cv-detail-hero {
+    grid-template-columns: minmax(0, min(34%, 22rem)) minmax(0, 1fr);
+  }
+}
+@media (max-width: 767.98px) {
+  .cv-detail-page {
+    gap: 1rem;
+    padding-bottom: calc(var(--cv-dock-height) + 1rem);
+  }
+
+  .cv-detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .cv-detail-cover {
+    max-width: 15rem;
+    margin-inline: auto;
+  }
+
+  .cv-detail-action {
+    flex-basis: calc(50% - 0.5rem);
+  }
+
+  .cv-detail-description textarea {
+    font-size: 16px;
+  }
+
+  .cv-detail-next button {
+    width: 100%;
+    justify-content: center;
+  }
+}

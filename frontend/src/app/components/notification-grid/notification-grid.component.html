@@ -1,5 +1,5 @@
 @for (notification of notifications$ | async; track notification) {
-  <div class="flex flex-col gap-8">
+  <div class="column">
     <app-notification [notification]="notification"></app-notification>
   </div>
 }

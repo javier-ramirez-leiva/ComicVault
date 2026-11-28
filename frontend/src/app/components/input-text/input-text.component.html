@@ -1,7 +1,7 @@
 @if (helpMessage) {
-  <div class="cv-field-heading flex gap-2 items-center">
+  <div class="cv-field-heading field-heading-layout">
     @if (title) {
-      <label [attr.for]="id" class="block text-sm font-medium text-generic-text">
+      <label [attr.for]="id" class="field-label">
         {{ title }}
       </label>
     }
@@ -9,7 +9,7 @@
   </div>
 } @else {
   @if (title) {
-    <label [attr.for]="id" class="block mb-2 text-sm font-medium text-generic-text">
+    <label [attr.for]="id" class="field-label-2">
       {{ title }}
     </label>
   }
@@ -20,7 +20,7 @@
   (ngModelChange)="onValueChange($event)"
   [id]="id"
   [autocomplete]="'off'"
-  class="cv-text-input bg-input-background border border-input-border text-generic-text text-sm rounded-lg focus:ring-input-field-focus-ring focus:border-input-button-focus-ring block w-full p-2.5"
+  class="cv-text-input text-input-layout"
   required
   [disabled]="disabled"
   [readOnly]="disabled"

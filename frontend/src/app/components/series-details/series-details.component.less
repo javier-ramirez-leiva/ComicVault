@@ -1,0 +1,49 @@
+/* series details component. Shared primitives and theme tokens live in src/styles. */
+
+.icon {
+  margin-inline-start: 0.5rem;
+  height: 0.875rem;
+  width: 0.875rem;
+}
+
+.button-next-issue-layout {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.icon:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+  rotate: 180deg;
+}
+
+.cv-detail-series-controls {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  align-content: start;
+}
+
+.cv-detail-series {
+  width: 100%;
+}
+
+.cv-detail-series-controls .cv-detail-action {
+  flex-basis: 100%;
+}
+
+.cv-detail-next {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.cv-detail-section-title {
+  font-size: 1.125rem;
+  font-weight: 650;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 767.98px) {
+  .cv-detail-series-controls .cv-detail-action {
+    flex-basis: calc(50% - 0.5rem);
+  }
+}

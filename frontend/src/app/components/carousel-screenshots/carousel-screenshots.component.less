@@ -1,0 +1,44 @@
+@import "../../../styles/shared/carousel.less";
+
+/* carousel screenshots component. Shared primitives and theme tokens live in src/styles. */
+
+.icon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.shelf-item-layout {
+  flex-shrink: 0;
+}
+
+.shelf-controls-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+.shelf-track-layout {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.image {
+  position: relative;
+  inset: 0;
+  height: auto;
+  width: 100%;
+  border-radius: var(--cv-radius-md);
+  object-fit: contain;
+  object-position: center;
+}
+
+.shelf-heading-layout {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ui-text);
+}

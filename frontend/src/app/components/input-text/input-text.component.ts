@@ -6,6 +6,7 @@ import { HelpButtonComponent } from '../help-button/help-button.component';
   selector: 'app-input-text',
   imports: [FormsModule, HelpButtonComponent],
   templateUrl: './input-text.component.html',
+  styleUrl: './input-text.component.less',
 })
 export class InputTextComponent {
   @Input({ required: false }) title: string = '';

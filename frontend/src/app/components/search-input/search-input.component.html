@@ -1,9 +1,9 @@
-<form class="mx-auto" (ngSubmit)="onSearch()">
+<form class="form-layout" (ngSubmit)="onSearch()">
   
-  <div class="relative">
-    <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+  <div class="container">
+    <div class="row">
       <svg
-        class="w-4 h-4 text-input-icon"
+        class="icon"
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
@@ -22,7 +22,7 @@
       type="search"
       (ngModelChange)="onTextChange($event)"
       [attr.aria-label]="placeholder"
-      class="cv-search-field block w-full min-w-0 ps-10 text-sm text-generic-text border border-input-border rounded-lg bg-input-background focus:ring-input-field-focus-ring placeholder-input-placeholder"
+      class="cv-search-field search-field-layout"
       [placeholder]="placeholder"
       required
       [(ngModel)]="query"

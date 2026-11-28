@@ -1,0 +1,15 @@
+/* Shared fluid cover grid. The minimum width and gap are global design tokens. */
+ul.grid-covers {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--cv-collection-cover-min)), 1fr));
+  gap: var(--cv-collection-gap);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul.grid-covers > li {
+  min-width: 0;
+}

@@ -10,6 +10,7 @@ import { SearchInputComponent } from '../search-input/search-input.component';
   selector: 'app-search-and-category',
   imports: [TrendingButtonComponent, CommonModule, SearchInputComponent],
   templateUrl: './search-and-category.component.html',
+  styleUrl: './search-and-category.component.less',
 })
 export class SearchAndCategoryComponent {
   private readonly router = inject(Router);

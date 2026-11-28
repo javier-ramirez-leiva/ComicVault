@@ -5,6 +5,7 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-input-color',
   imports: [FormsModule],
   templateUrl: './input-color.component.html',
+  styleUrl: './input-color.component.less',
 })
 export class InputColorComponent {
   @Input({ required: true }) value: string = '';

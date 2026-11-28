@@ -36,6 +36,7 @@ import { LogFunnelButtonComponent } from '../log-funnel-button/log-funnel-button
     LogFunnelButtonComponent,
   ],
   templateUrl: './top-bar.component.html',
+  styleUrl: './top-bar.component.less',
 })
 export class TopBarComponent implements OnInit {
   protected displaySettings: DisplaySettings = {

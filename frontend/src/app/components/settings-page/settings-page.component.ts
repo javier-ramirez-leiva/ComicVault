@@ -47,7 +47,7 @@ import { ModalServerInfoComponent } from '../modal-server-info/modal-server-info
     HelpButtonComponent,
   ],
   templateUrl: './settings-page.component.html',
-  styleUrl: './settings-page.component.css',
+  styleUrl: './settings-page.component.less',
 })
 export class SettingsPageComponent {
   showServer: boolean = false;

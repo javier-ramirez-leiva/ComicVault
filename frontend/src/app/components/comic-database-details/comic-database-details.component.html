@@ -11,33 +11,33 @@
           class="cv-detail-cover"
         >
           <div
-            class="relative w-full max-w-full max-h-full rounded-md overflow-hidden h-full flex flex-col items-center justify-center"
+            class="column"
           >
-            <div class="relative w-full">
+            <div class="container">
               @if (!imageLoaded) {
                 <div
-                  class="relative w-full rounded-md animate-pulse bg-cover-card-pulsing"
+                  class="loading-placeholder"
                   style="padding-bottom: 153.8%"
                 ></div>
               }
-              <div class="relative">
+              <div class="container-2">
                 @if (imageURL$ | async; as imageURL) {
                   <img
                     [src]="imageURL"
                     [alt]="comic.title"
                     (click)="read()"
-                    class="relative inset-0 w-full h-full object-contain object-center rounded-xl block border-2 border-cover-card-border"
-                    [class.hidden]="!imageLoaded"
+                    class="image"
+                    [class.is-hidden]="!imageLoaded"
                     (load)="imageLoaded = true"
                   />
                 }
                 @if (editStatus) {
                   <button
                     (click)="displayMiniCardModal()"
-                    class="cover-card-button-large bg-cover-card-edit-button text-cover-card-badge-text"
+                    class="cover-card-button-large cover-card-button-large-layout"
                   >
                     <svg
-                      class="w-6 h-6"
+                      class="icon"
                       aria-hidden="true"
                       xmlns="http://www.w3.org/2000/svg"
                       width="24"
@@ -58,9 +58,9 @@
               </div>
             </div>
             @if (!comic.readStatus && comic.pageStatus > 0) {
-              <div class="relative w-full mt-2 bg-cover-card-progress-background rounded-full h-4">
+              <div class="container-3">
                 @if (widthStyle$ | async; as widthStyle) {
-                  <div class="bg-cover-card-read h-4 rounded-full" [style]="widthStyle"></div>
+                  <div class="container-4" [style]="widthStyle"></div>
                 }
               </div>
             }
@@ -110,9 +110,9 @@
                 ></app-delete-button>
               }
             </div>
-          <section class="cv-detail-panel cv-detail-metadata"><h2>Metadata</h2><app-two-columns-table
+          <section class="cv-detail-panel"><h2>Metadata</h2><app-two-columns-table
               [formTable]="table"
-              class="w-full"
+              class="two-columns-table-placement"
               [rows]="rows"
               [editMode]="editStatus"
             ></app-two-columns-table></section>
@@ -129,7 +129,7 @@
       <div
         appHideRoles
         [appHideForRoles]="[Role.Owner, Role.Contributor, Role.Requester, Role.Viewer]"
-        class="w-full flex flex-col justify-start text-generic-text"
+        class="column-2"
       >
         <app-expander-button
           appHideRoles
@@ -138,10 +138,10 @@
           [upperBorder]="true"
           [bottomBorder]="true"
           (buttonClicked)="toggleDisplayProgressDetails()"
-          class="w-full"
+          class="two-columns-table-placement"
         ></app-expander-button>
         @if (displayProgressDetails()) {
-          <div class="py-4 px-4 border border-t-0 border-settings-menu-border rounded-b-lg">
+          <div class="container-5">
             @if (comicProgressDetails$ | async; as progressDetails) {
               <app-history-table
                 [histories]="progressDetails"

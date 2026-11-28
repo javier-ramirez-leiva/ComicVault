@@ -6,6 +6,7 @@ let nextLogoId = 0;
   selector: 'app-comicvault-logo',
   standalone: true,
   templateUrl: './comicvault-logo.component.html',
+  styleUrl: './comicvault-logo.component.less',
   host: { class: 'cv-logo', 'aria-hidden': 'true' },
 })
 export class ComicvaultLogoComponent {

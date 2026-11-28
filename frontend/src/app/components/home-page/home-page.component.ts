@@ -17,6 +17,7 @@ import { CarouselSeriesComicsComponent } from '../carousel-series-comics/carouse
     CarouselSeriesComicsComponent,
   ],
   templateUrl: './home-page.component.html',
+  styleUrl: './home-page.component.less',
 })
 @UntilDestroy()
 export class HomePageComponent {

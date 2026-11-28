@@ -10,6 +10,7 @@ import { ExceptionsTableComponent } from '../exceptions-table/exceptions-table.c
   selector: 'app-exception-page',
   imports: [CommonModule, ExceptionsTableComponent],
   templateUrl: './exception-page.component.html',
+  styleUrl: './exception-page.component.less',
 })
 export class ExceptionPageComponent {
   private readonly route = inject(ActivatedRoute);

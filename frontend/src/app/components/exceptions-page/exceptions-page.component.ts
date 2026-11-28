@@ -15,6 +15,7 @@ import { ModalMessageComponent } from '../modal-message/modal-message.component'
   selector: 'app-exceptions-page',
   imports: [PageNavigatorComponent, ExceptionsTableComponent, CommonModule],
   templateUrl: './exceptions-page.component.html',
+  styleUrl: './exceptions-page.component.less',
 })
 export class ExceptionsPageComponent {
   private readonly modalService = inject(ModalService);

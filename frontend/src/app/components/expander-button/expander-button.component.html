@@ -14,16 +14,16 @@
   <button
     (click)="onButtonClick()"
     type="button"
-    class="flex items-center justify-between w-full p-5 font-medium rtl:text-right bg-settings-menu-background text-settings-menu-button-text border border-settings-menu-border hover:bg-settings-menu-button-active gap-3 cursor-pointer"
+    class="action-button"
     [ngClass]="{
-      'rounded-t-lg': upperBorder,
-      'rounded-b-lg': bottomBorder && !isExpanded(),
+      'has-rounded-top': upperBorder,
+      'has-rounded-bottom': bottomBorder && !isExpanded(),
     }"
     [attr.aria-expanded]="isExpanded()"
   >
-    <span class="flex items-center ml-8">{{ title }}</span>
+    <span class="label">{{ title }}</span>
     <svg
-      class="w-3 h-3 rotate-180 shrink-0"
+      class="icon"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       fill="none"

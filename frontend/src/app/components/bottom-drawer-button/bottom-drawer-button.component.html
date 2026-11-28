@@ -1,17 +1,17 @@
 <button
   type="button"
-  class="cv-dock-item w-full h-full"
+  class="cv-dock-item dock-item-layout"
   [routerLink]="route"
   [attr.aria-current]="(activePageService.activePage$ | async) === activeRoute ? 'page' : null"
   [queryParams]="queryParams"
 >
   <svg
-    class="size-5"
+    class="icon"
     aria-hidden="true"
     xmlns="http://www.w3.org/2000/svg"
     fill="currentColor"
     viewBox="0 0 20 20"
-    [class.text-nav-menu-bottom-icon-active]="
+    [class.is-active-icon]="
       (activePageService.activePage$ | async) === activeRoute
     "
   >

@@ -5,6 +5,7 @@ import { Component, EventEmitter, Input, Output, signal } from '@angular/core';
   selector: 'app-expander-button',
   imports: [CommonModule],
   templateUrl: './expander-button.component.html',
+  styleUrl: './expander-button.component.less',
 })
 export class ExpanderButtonComponent {
   @Input({ required: true }) title!: string;

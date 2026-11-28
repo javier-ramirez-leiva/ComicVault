@@ -27,6 +27,7 @@ import { FunnelButtonHistoryComponent } from '../funnel-button-history/funnel-bu
   selector: 'app-user-me',
   imports: [HistoryTableComponent, CommonModule, RouterModule, FunnelButtonHistoryComponent],
   templateUrl: './user-page.component.html',
+  styleUrl: './user-page.component.less',
 })
 @UntilDestroy()
 export class UserPageComponent implements OnInit {

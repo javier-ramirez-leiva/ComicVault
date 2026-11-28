@@ -1,5 +1,5 @@
-<div class="w-full min-w-0">
-  <div class="cv-collection-table-scroll overflow-x-auto" tabindex="0" role="region" aria-label="Exceptions table">
+<div class="container">
+  <div class="cv-collection-table-scroll exceptions-table" tabindex="0" role="region" aria-label="Exceptions table">
     <table class="table-large cv-collection-table cv-diagnostic-table">
       <thead class="table-head">
         <tr>
@@ -16,33 +16,33 @@
       <tbody>
         @for (exception of exceptions; track trackExceptions($index, exception)) {
           <tr class="table-row">
-            <th scope="row" class="font-medium">
-              <div class="min-w-0">
-                <span class="font-medium">
+            <th scope="row" class="table-heading">
+              <div class="container-2">
+                <span class="table-heading">
                   {{ exception.type }}
                 </span>
               </div>
             </th>
             <td>
-              <div class="min-w-0">
-                <span class="font-medium">
+              <div class="container-2">
+                <span class="table-heading">
                   {{ exception.timeStamp | date: 'MMM d, y, h:mm a' }}
                 </span>
               </div>
             </td>
             <td>
-              <div class="min-w-0">
-                <span class="font-medium">{{ exception.username }}</span>
+              <div class="container-2">
+                <span class="table-heading">{{ exception.username }}</span>
               </div>
             </td>
             <td>
-              <div class="min-w-0">
-                <span class="font-medium">{{ exception.endpoint }}</span>
+              <div class="container-2">
+                <span class="table-heading">{{ exception.endpoint }}</span>
               </div>
             </td>
             <td>
-              <div class="min-w-0">
-                <span class="font-medium">{{ exception.message }}</span>
+              <div class="container-2">
+                <span class="table-heading">{{ exception.message }}</span>
               </div>
             </td>
             @if (displayDetails) {
@@ -58,7 +58,7 @@
                     viewBox="0 0 24 24"
                     stroke-width="1.5"
                     stroke="currentColor"
-                    class="size-5" aria-hidden="true"
+                    class="icon" aria-hidden="true"
                   >
                     <path
                       stroke-linecap="round"

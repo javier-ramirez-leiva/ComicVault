@@ -24,6 +24,7 @@ import { ActivatedRoute } from '@angular/router';
     CommonModule,
   ],
   templateUrl: './advance-library-page.component.html',
+  styleUrl: './advance-library-page.component.less',
 })
 export class AdvanceLibraryPageComponent {
   filteredSeries$: Observable<Series[]>;

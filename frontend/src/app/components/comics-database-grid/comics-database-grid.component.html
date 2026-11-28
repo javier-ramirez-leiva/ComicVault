@@ -1,4 +1,4 @@
-<section class="body-font">
+<section>
   <ul
     class="grid-covers"
     cdkDropList
@@ -11,10 +11,10 @@
         [cdkDragDisabled]="!editStatus"
         (cdkDragStarted)="dragStart()"
         (cdkDragEnded)="dradgEnd()"
-        class="relative"
+        class="list-item"
       >
         <app-comic-database
-          [class.pointer-events-none]="editStatus"
+          [class.is-interaction-disabled]="editStatus"
           [comic]="comicAndHover.comic"
           [draggableStatus]="editStatus"
           [isHovered]="comicAndHover.isHovered"
@@ -22,11 +22,11 @@
         @if (editStatus) {
           <div
             cdkDragHandle
-            class="absolute top-0 left-0 flex flex-col gap-1 cursor-grab bg-cover-card-dragger-background p-2 rounded-br-lg z-20"
-            [class.hidden]="dragging"
+            class="column"
+            [class.is-hidden]="dragging"
           >
             <svg
-              class="w-6 h-6 text-white-text"
+              class="icon"
               aria-hidden="true"
               xmlns="http://www.w3.org/2000/svg"
               width="24"

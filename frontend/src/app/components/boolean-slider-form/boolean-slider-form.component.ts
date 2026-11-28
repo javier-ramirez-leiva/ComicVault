@@ -5,6 +5,7 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
   selector: 'app-boolean-slider-form',
   imports: [],
   templateUrl: './boolean-slider-form.component.html',
+  styleUrl: './boolean-slider-form.component.less',
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

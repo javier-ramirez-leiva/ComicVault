@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-digit-input',
   imports: [FormsModule, CommonModule],
   templateUrl: './digit-input.component.html',
+  styleUrl: './digit-input.component.less',
 })
 export class DigitInputComponent {
   @Input({ required: true }) value: number = 0;

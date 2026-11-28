@@ -1,0 +1,75 @@
+/* notification component. Shared primitives and theme tokens live in src/styles. */
+
+.accessible-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.icon {
+  margin-inline-end: 0.75rem;
+  display: inline;
+  height: 1rem;
+  width: 1rem;
+  flex-shrink: 0;
+}
+
+.label {
+  font-weight: 500;
+}
+
+.notification {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  border-radius: var(--cv-radius-lg);
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+}
+
+.notification-success {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-border);
+  background-color: var(--ui-success-soft);
+  color: var(--ui-success);
+}
+
+.notification-error {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-border);
+  background-color: var(--ui-danger-soft);
+  color: var(--ui-danger);
+}
+
+.notification-info {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-border);
+  background-color: var(--ui-selected);
+  color: var(--ui-accent);
+}
+
+.notification-warning {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-border);
+  background-color: var(--ui-warning-soft);
+  color: var(--ui-warning);
+}
+
+.notification-debug {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-border);
+  background-color: var(--ui-raised);
+  color: var(--ui-muted);
+}

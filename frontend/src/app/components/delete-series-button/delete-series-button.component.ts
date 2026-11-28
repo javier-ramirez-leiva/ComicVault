@@ -14,6 +14,7 @@ import { resetRouteCache } from 'src/app/strategy_providers/custom-reuse-strateg
   selector: 'app-delete-series-button',
   imports: [],
   templateUrl: './delete-series-button.component.html',
+  styleUrl: './delete-series-button.component.less',
 })
 @UntilDestroy()
 export class DeleteSeriesButtonComponent {

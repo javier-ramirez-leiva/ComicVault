@@ -25,6 +25,7 @@ import { DarkModeButtonComponent } from '../dark-mode-button/dark-mode-button.co
     DarkModeButtonComponent,
   ],
   templateUrl: './left-nav-menu.component.html',
+  styleUrl: './left-nav-menu.component.less',
 })
 export class LeftNavMenuComponent {
   protected readonly activePageService = inject(ActivePageService);

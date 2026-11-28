@@ -1,0 +1,44 @@
+/* date text form component. Shared primitives and theme tokens live in src/styles. */
+
+.container {
+  position: relative;
+  max-width: 24rem;
+}
+
+:where(.container-2 > :not(:last-child)) {
+  margin-block-start: 0;
+  margin-block-end: 0.5rem;
+}
+
+.row {
+  pointer-events: none;
+  inset-block: 0;
+  top: 2.25rem;
+  display: none;
+  align-items: center;
+  padding-inline-start: 0.875rem;
+  vertical-align: middle;
+}
+
+.field-label {
+  margin-bottom: 0.5rem;
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+  color: var(--ui-text);
+}
+
+.text-input-layout {
+  display: block;
+  font-size: var(--cv-field-font-size);
+  line-height: 1.428571;
+  border-style: solid;
+  border-width: 1px;
+}
+
+.icon {
+  height: 1rem;
+  width: 1rem;
+  color: var(--ui-muted);
+}

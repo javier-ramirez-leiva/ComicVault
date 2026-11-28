@@ -1,0 +1,158 @@
+/* side nav menu component. Shared primitives and theme tokens live in src/styles. */
+
+.accessible-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.floating-actions-layout {
+  position: fixed;
+  right: 0.5rem;
+  z-index: 40;
+}
+
+.close-sidebar {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  display: none;
+}
+
+.container-2 {
+  position: relative;
+  height: 100%;
+  min-height: 100vh;
+  align-items: center;
+  background-color: var(--ui-canvas);
+}
+
+.notification-grid-placement {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  translate: calc(50% * -1);
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 0.5rem;
+}
+
+.processing-notification-grid-placement {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 50;
+  padding-top: 0.5rem;
+  padding-right: 2.5rem;
+}
+
+.container {
+  position: fixed;
+  top: 0;
+  z-index: 40;
+  display: none;
+  height: 4rem;
+  align-items: center;
+  padding-left: 0.5rem;
+}
+
+.icon {
+  height: 1.5rem;
+  width: 1.5rem;
+  color: var(--ui-muted);
+}
+
+.separator-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  display: none;
+  width: 14rem;
+  translate: -100%;
+  transition-property: transform, translate, scale, rotate;
+  transition-timing-function: var(--cv-transition-easing);
+  transition-duration: var(--cv-transition-duration);
+}
+
+.is-sidebar-open {
+  translate: 0;
+}
+
+@media (min-width: 48rem) {
+
+  .close-sidebar {
+    display: block;
+  }
+
+  .separator-sidebar {
+    display: block;
+  }
+
+  .container {
+    display: flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .container-2 {
+    margin-left: 14rem;
+  }
+
+  .container {
+    display: none;
+  }
+
+  .close-sidebar {
+    display: none;
+  }
+
+  .separator-sidebar {
+    translate: 0;
+  }
+}
+
+.cv-sidebar-shell {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.cv-tablet-backdrop {
+  background: var(--ui-overlay);
+}
+
+.cv-floating-actions {
+  bottom: calc(var(--cv-dock-height) + 1rem);
+}
+
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .cv-sidebar-shell.cv-sidebar-closed {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .cv-sidebar-shell {
+    box-shadow: var(--cv-menu-shadow);
+  }
+}
+@media (min-width: 768px) {
+  .cv-floating-actions {
+    bottom: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-sidebar-shell {
+    transition: none;
+  }
+}
+:host:has(.cv-tablet-backdrop) .cv-floating-actions {
+  visibility: hidden;
+}

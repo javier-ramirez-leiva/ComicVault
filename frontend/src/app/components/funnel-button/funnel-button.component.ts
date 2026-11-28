@@ -28,6 +28,7 @@ import { DateTextFormComponent } from '../date-text-form/date-text-form.componen
     DateTextFormComponent,
   ],
   templateUrl: './funnel-button.component.html',
+  styleUrl: './funnel-button.component.less',
 })
 export class FunnelButtonComponent {
   isDrawerOpen$ = new BehaviorSubject<boolean>(false);

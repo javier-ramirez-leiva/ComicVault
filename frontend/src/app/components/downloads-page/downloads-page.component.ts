@@ -17,6 +17,7 @@ import { ComicSearchTableComponent } from '../comic-search-table/comic-search-ta
     ComicSearchTableComponent,
   ],
   templateUrl: './downloads-page.component.html',
+  styleUrl: './downloads-page.component.less',
 })
 export class DownloadsPageComponent {
   public comics$: Observable<ComicsSearch[]>;

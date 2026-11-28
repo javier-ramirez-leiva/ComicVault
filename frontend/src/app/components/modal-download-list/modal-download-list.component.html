@@ -1,17 +1,17 @@
 <div class="cv-dialog" role="dialog" aria-label="Download comics">
 <header class="cv-dialog-header"><h2>Download comics</h2><app-cross-modal (onCloseClick)="cancel()"></app-cross-modal></header>
 <div class="cv-dialog-body">
-<p class="cv-dialog-message font-medium">{{ data?.comicTitle }}</p>
+<p class="cv-dialog-message dialog-message-layout">{{ data?.comicTitle }}</p>
     @for (downloadIssue of data?.options; track downloadIssue) {
       <div class="cv-dialog-field">
-        <form class="w-full">
-          <label [attr.for]="'download-options-' + downloadIssue.idGcIssue" class="block mb-2 text-sm font-medium text-generic-text">{{
+        <form class="form-layout">
+          <label [attr.for]="'download-options-' + downloadIssue.idGcIssue" class="field-label">{{
             downloadIssue.description
           }}</label>
           <select
             (change)="onPlatformChange($event, downloadIssue.idGcIssue)"
             [id]="'download-options-' + downloadIssue.idGcIssue"
-            class="bg-input-select-background border border-input-select-border text-input-select-text text-sm rounded-lg focus:ring-input-select-focus-ring block w-full p-2.5 cursor-pointer"
+            class="select-field"
           >
             @if (downloadIssue.links.length) {
               <option [value]="0" selected>

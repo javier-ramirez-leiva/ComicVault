@@ -6,6 +6,7 @@ import { NotifierService } from 'services';
   selector: 'app-notification',
   imports: [],
   templateUrl: './notification.component.html',
+  styleUrl: './notification.component.less',
 })
 export class NotificationComponent {
   @Input() notification!: Notifications;

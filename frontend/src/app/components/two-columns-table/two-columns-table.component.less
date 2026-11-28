@@ -1,0 +1,105 @@
+/* two columns table component. Shared primitives and theme tokens live in src/styles. */
+
+.image {
+  position: relative;
+  height: 3rem;
+  width: 3rem;
+}
+
+.table-line {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+}
+
+.table-cell-2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.link {
+  font-weight: 500;
+  color: var(--ui-accent);
+}
+
+.table-layout {
+  width: 100%;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  color: var(--ui-muted);
+}
+
+.scroll-area {
+  position: relative;
+  height: fit-content;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-layout:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+  text-align: right;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-line: underline;
+  }
+}
+
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+:host > div {
+  box-shadow: none;
+  border-radius: inherit;
+}
+
+:host table {
+  table-layout: fixed;
+}
+
+:host tr {
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+}
+
+:host tr:last-child {
+  border-bottom: 0;
+}
+
+:host th,
+:host td {
+  padding: 0.7rem 1rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+}
+
+:host th {
+  width: 34%;
+  color: var(--ui-muted);
+  font-weight: 550;
+}
+
+@media (max-width: 767.98px) {
+  :host th,
+  :host td {
+    padding: 0.65rem 0.6rem;
+  }
+
+  :host th {
+    width: 33%;
+  }
+
+  :host input {
+    font-size: 16px;
+  }
+}
+:host {
+  border-radius: inherit;
+}

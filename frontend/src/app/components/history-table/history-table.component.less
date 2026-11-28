@@ -1,0 +1,102 @@
+/* history table component. Shared primitives and theme tokens live in src/styles. */
+
+.row {
+  display: flex;
+  width: 100%;
+}
+
+.history-wrap-layout {
+  width: 100%;
+  max-width: 100%;
+}
+
+.row-2 {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.link {
+  font-weight: 500;
+  color: var(--ui-accent);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.cv-history-wrap {
+  overflow-x: auto;
+}
+
+.cv-history-wrap {
+  border-radius: 0 0 0.85rem 0.85rem;
+}
+
+.cv-history-table th,
+.cv-history-table td {
+  padding: 0.85rem 1.25rem;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.cv-history-table th {
+  background: var(--ui-raised);
+  color: var(--ui-muted);
+  font-weight: 650;
+}
+
+.cv-history-table .table-row {
+  background: var(--ui-surface);
+  border-color: var(--ui-border);
+}
+
+.cv-history-table tr:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+  .cv-history-table,
+  .cv-history-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .cv-history-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cv-history-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding: 0.85rem;
+  }
+
+  .cv-history-table td {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+    padding: 0;
+  }
+
+  .cv-history-table td::before {
+    content: attr(data-label);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ui-muted);
+  }
+
+  .cv-history-table td[data-label='Comic'] {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,41 @@
+/* input text component. Shared primitives and theme tokens live in src/styles. */
+
+.field-heading-layout {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.field-label-2 {
+  margin-bottom: 0.5rem;
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+  color: var(--ui-text);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+  color: var(--ui-text);
+}
+
+.text-input-layout {
+  display: block;
+  border-style: solid;
+  border-width: 1px;
+  font-size: var(--cv-field-font-size);
+  line-height: 1.428571;
+}
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.cv-field-heading {
+  align-items: center;
+  margin-bottom: 0.25rem;
+}

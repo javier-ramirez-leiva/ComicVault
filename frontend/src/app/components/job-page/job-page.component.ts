@@ -11,6 +11,7 @@ import { JobsService, LogsService } from 'services';
   selector: 'app-job-page',
   imports: [CommonModule, JobsTableComponent, LogHistoryTableComponent],
   templateUrl: './job-page.component.html',
+  styleUrl: './job-page.component.less',
 })
 export class JobPageComponent {
   private readonly route = inject(ActivatedRoute);

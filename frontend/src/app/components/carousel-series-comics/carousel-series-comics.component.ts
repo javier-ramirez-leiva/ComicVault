@@ -22,6 +22,7 @@ import { ComicSearchComponent } from '../comic-search/comic-search.component';
   selector: 'app-carousel-series-comics',
   imports: [SeriesComponent, CommonModule, ComicDatabaseComponent, ComicSearchComponent],
   templateUrl: './carousel-series-comics.component.html',
+  styleUrl: './carousel-series-comics.component.less',
 })
 export class CarouselSeriesComicsComponent implements OnInit {
   @Input({ required: false }) public series: Series[] = [];

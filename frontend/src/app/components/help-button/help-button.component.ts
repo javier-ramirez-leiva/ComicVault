@@ -7,6 +7,7 @@ import { ModalService } from 'services';
   selector: 'app-help-button',
   imports: [],
   templateUrl: './help-button.component.html',
+  styleUrl: './help-button.component.less',
 })
 @UntilDestroy()
 export class HelpButtonComponent {

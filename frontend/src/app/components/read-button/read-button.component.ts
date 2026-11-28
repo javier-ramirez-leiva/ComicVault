@@ -12,6 +12,7 @@ import { filter } from 'rxjs';
   selector: 'app-read-button',
   imports: [],
   templateUrl: './read-button.component.html',
+  styleUrl: './read-button.component.less',
 })
 @UntilDestroy()
 export class ReadButtonComponent {

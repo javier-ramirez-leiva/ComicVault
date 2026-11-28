@@ -13,6 +13,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   selector: 'app-log-history-page',
   imports: [PageNavigatorComponent, CommonModule, LogHistoryTableComponent],
   templateUrl: './log-history-page.component.html',
+  styleUrl: './log-history-page.component.less',
 })
 export class LogHistoryPageComponent implements OnInit {
   private readonly logService = inject(LogsService);

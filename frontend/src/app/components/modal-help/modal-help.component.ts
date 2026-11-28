@@ -6,6 +6,7 @@ import { CrossModalComponent } from '../cross-modal/cross-modal.component';
   selector: 'app-modal-help',
   imports: [CrossModalComponent],
   templateUrl: './modal-help.component.html',
+  styleUrl: './modal-help.component.less',
 })
 export class ModalHelpComponent implements ModalComponent<undefined, { message: string }> {
   @Input({ required: true }) data?: { message: string };

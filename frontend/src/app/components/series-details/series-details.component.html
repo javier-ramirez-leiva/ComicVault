@@ -42,11 +42,11 @@
             <button
               [routerLink]="['/comics', nextComicID, 'details']"
               type="button"
-              class="relative button-text inline-flex items-center button-next-issue me-2 mb-2"
+              class="button-text button-next-issue button-next-issue-layout"
             >
               Go to next issue
               <svg
-                class="rtl:rotate-180 w-3.5 h-3.5 ms-2"
+                class="icon"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -64,7 +64,7 @@
           </div>
         }
         </div>
-        <section class="cv-detail-panel cv-detail-metadata"><h2>Metadata</h2><app-two-columns-table
+        <section class="cv-detail-panel"><h2>Metadata</h2><app-two-columns-table
           [rows]="rows"
           [formTable]="table"
           [editMode]="editStatus"

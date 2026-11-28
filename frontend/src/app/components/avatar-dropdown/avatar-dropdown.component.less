@@ -1,0 +1,53 @@
+/* avatar dropdown component. Shared primitives and theme tokens live in src/styles. */
+
+.username {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.user-role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  line-height: 1.333333;
+  color: var(--ui-muted);
+}
+
+.cv-avatar-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cv-popover {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 0.65rem);
+  z-index: 50;
+  width: min(15rem, calc(100vw - 1.25rem));
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: 0.85rem;
+  box-shadow: var(--cv-menu-shadow);
+  color: var(--ui-text);
+}
+
+.cv-popover-header {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--ui-border);
+  font-size: 0.875rem;
+}
+
+.cv-popover-items {
+  padding: 0.35rem;
+}
+
+.popover-footer {
+  padding: 0.35rem;
+  border-top: 1px solid var(--ui-border);
+}

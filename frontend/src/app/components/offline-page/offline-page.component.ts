@@ -9,6 +9,7 @@ import { ActivePageService, AuthService } from 'services';
   selector: 'app-offline-page',
   imports: [ComicvaultLogoComponent],
   templateUrl: './offline-page.component.html',
+  styleUrl: './offline-page.component.less',
 })
 export class OfflinePageComponent {
   authService = inject(AuthService);

@@ -8,6 +8,7 @@ import { DownloadService } from 'services';
   selector: 'app-download-series-button',
   imports: [],
   templateUrl: './download-series-button.component.html',
+  styleUrl: './download-series-button.component.less',
 })
 export class DownloadSeriesButtonComponent {
   @Input() series!: Series | null;

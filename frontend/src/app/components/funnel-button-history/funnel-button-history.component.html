@@ -4,33 +4,33 @@
   (funnelButtonClicked)="onOpenDrawer()"
 ></app-right-panel-funnel-button>
 <button type="button" class="right-panel-mask" aria-label="Close filters" tabindex="-1"
-  [class.hidden]="!(isDrawerOpen$ | async)" (click)="onCloseDrawer()"></button>
+  [class.is-hidden]="!(isDrawerOpen$ | async)" (click)="onCloseDrawer()"></button>
 <div id="funnel-button-history-panel" role="dialog" aria-label="Reading history filters"
   [attr.inert]="(isDrawerOpen$ | async) ? null : ''"
-  class="right-panel-container bg-right-panel-background"
+  class="right-panel-container funnel-button-history-panel"
   [ngClass]="{
-    'translate-x-full': !(isDrawerOpen$ | async),
-    '-translate-x-0': (isDrawerOpen$ | async),
+    'is-drawer-closed': !(isDrawerOpen$ | async),
+    'is-drawer-open': (isDrawerOpen$ | async),
   }"
 >
   <app-right-panel-title title="Reading history filters" (onCloseClick)="onCloseDrawer()"></app-right-panel-title>
 
   <form [formGroup]="form" class="cv-filter-form">
-    <div class="cv-filter-fields text-right-panel-text">
-      <div class="space-y-2">
+    <div class="cv-filter-fields filter-fields-layout">
+      <div class="container">
         <app-input-text-form id="comicTitle" formControlName="comicTitle" title="Comic Title">
         </app-input-text-form>
       </div>
-      <div class="space-y-2">
-        <h6 class="text-base font-medium">Date</h6>
-        <div class="min-w-0">
+      <div class="container">
+        <h6 class="heading">Date</h6>
+        <div class="container-2">
           <app-date-text-form
             id="date-start"
             title="From"
             formControlName="dateStart"
           ></app-date-text-form>
         </div>
-        <div class="min-w-0">
+        <div class="container-2">
           <app-date-text-form
             id="date-end"
             title="To"
@@ -40,15 +40,15 @@
       </div>
 
       <!-- Read Status -->
-      <div class="space-y-2">
-        <h6 class="text-base font-medium">Read Status</h6>
-        <div class="flex items-center">
+      <div class="container">
+        <h6 class="heading">Read Status</h6>
+        <div class="row">
           <app-boolean-slider-form
             formControlName="readStatusOnGoing"
             label="In progress"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="readStatusRead"
             label="Read"
@@ -56,15 +56,15 @@
         </div>
       </div>
       <!-- InLibrary -->
-      <div class="space-y-2">
-        <h6 class="text-base font-medium">In Library</h6>
-        <div class="flex items-center">
+      <div class="container">
+        <h6 class="heading">In Library</h6>
+        <div class="row">
           <app-boolean-slider-form
             formControlName="inLibraryYes"
             label="Yes"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="inLibraryNo"
             label="No"

@@ -1,0 +1,53 @@
+/* radio button input component. Shared primitives and theme tokens live in src/styles. */
+
+.label {
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+  color: var(--ui-text);
+}
+
+.list-radio {
+  height: 1rem;
+  width: 1rem;
+  border-color: var(--ui-control-border);
+  background-color: var(--ui-raised);
+  color: var(--ui-accent);
+}
+
+.list-radio:focus {
+  box-shadow: 0 0 0 2px var(--ui-focus);
+}
+
+.cv-radio-option input {
+  flex-shrink: 0;
+  accent-color: var(--ui-action);
+}
+
+.cv-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  min-height: var(--cv-control-size);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--cv-navigation-radius);
+}
+
+.cv-radio-option:hover {
+  background: var(--ui-hover);
+}
+
+.cv-radio-option:has(input:checked) {
+  background: var(--ui-selected);
+  border-color: var(--ui-accent);
+}
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.cv-radio-option {
+  cursor: pointer;
+}

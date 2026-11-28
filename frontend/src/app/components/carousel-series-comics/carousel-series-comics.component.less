@@ -1,0 +1,47 @@
+@import "../../../styles/shared/carousel.less";
+
+/* carousel series comics component. Shared primitives and theme tokens live in src/styles. */
+
+.icon {
+  height: 1rem;
+  width: 1rem;
+}
+
+.shelf-item-layout {
+  flex-shrink: 0;
+}
+
+.shelf-controls-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
+
+.shelf-track-layout {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.shelf-heading-layout {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--ui-text);
+}
+
+:host .cv-shelf-track {
+  container-type: inline-size;
+  width: 100%;
+}
+
+@supports (width: calc(1px * (1px / 1px))) {
+  :host .cv-shelf-item {
+    --cv-shelf-column-count: ~"max( 1, round( down, calc( (100cqw + var(--cv-collection-gap)) / (var(--cv-collection-cover-min) + var(--cv-collection-gap)) ), 1 ) )";
+    width: calc( (100cqw + var(--cv-collection-gap)) / var(--cv-shelf-column-count) - var(--cv-collection-gap) );
+    flex: 0 0 auto;
+  }
+}

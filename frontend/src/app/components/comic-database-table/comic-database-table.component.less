@@ -1,0 +1,105 @@
+/* comic database table component. Shared primitives and theme tokens live in src/styles. */
+
+.accessible-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.boolean-checkbox-placement {
+  flex-shrink: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comics-table {
+  position: relative;
+  overflow-x: auto;
+}
+
+.image {
+  max-height: 100%;
+  max-width: 100%;
+  cursor: pointer;
+  border-radius: var(--cv-radius-md);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-border);
+}
+
+.table-line {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--ui-border);
+}
+
+.cdk-drag-preview .table-cell {
+  padding-inline: 0.5rem;
+  padding-block: 1rem;
+}
+
+.cdk-drag-preview .table-cell-2 {
+  padding-inline: 1.5rem;
+  padding-block: 1rem;
+}
+
+.icon {
+  height: 1.5rem;
+  width: 1.5rem;
+  color: var(--ui-text);
+}
+
+.cdk-drag-preview .table-cell-3 {
+  padding-inline: 1.5rem;
+  padding-block: 1rem;
+  font-weight: 600;
+  color: var(--ui-text);
+}
+
+.link {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ui-accent);
+}
+
+.is-interaction-disabled {
+  pointer-events: none;
+}
+
+.is-unselected {
+  background-color: var(--ui-surface);
+}
+
+.is-selected {
+  background-color: var(--ui-selected);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.cdk-drag-preview .image {
+  width: 6rem;
+}
+
+.cdk-drag-preview {
+  background-color: var(--ui-selected);
+}
+
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}

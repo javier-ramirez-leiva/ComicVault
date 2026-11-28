@@ -12,6 +12,7 @@ import { notNullOrUndefined } from 'src/app/utils/rsjx-operators';
   selector: 'app-trending-button',
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './trending-button.component.html',
+  styleUrl: './trending-button.component.less',
 })
 export class TrendingButtonComponent implements OnInit {
   categoryControl = new FormControl<Category | null>(null);

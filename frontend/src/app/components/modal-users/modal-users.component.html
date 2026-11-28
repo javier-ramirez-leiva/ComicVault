@@ -1,7 +1,7 @@
 <div class="cv-dialog" role="dialog" aria-label="User settings">
 <header class="cv-dialog-header"><h2>User settings</h2><app-cross-modal (onCloseClick)="cancelUser()"></app-cross-modal></header>
 <div class="cv-dialog-body">
-  <form class="cv-dialog-fields text-generic-text">
+  <form class="cv-dialog-fields dialog-fields-layout">
     <div>
       <app-input-text
         title="Username"
@@ -16,18 +16,18 @@
       </app-input-text>
     </div>
     <div class="cv-dialog-color-row">
-      <p class="block text-sm font-medium">Avatar color</p>
-      <div class="flex h-full justify-center">
+      <p class="description">Avatar color</p>
+      <div class="row">
         <app-input-color [(value)]="user.color"></app-input-color>
       </div>
     </div>
     @if (data?.input?.modifyRole === true) {
       <div class="cv-dialog-field">
-        <label for="role" class="block mb-2 text-sm font-medium">Select a role</label>
+        <label for="role" class="field-label">Select a role</label>
         <div
-          class="bg-input-select-background border border-input-select-border text-input-select-text text-sm rounded-lg focus:ring-input-select-focus-ring p-2.5"
+          class="container"
         >
-          <select id="role" [formControl]="roleControl" class="w-full cursor-pointer">
+          <select id="role" [formControl]="roleControl" class="role">
             <option value="ADMIN">ADMIN</option>
             <option value="OWNER">OWNER</option>
             <option value="CONTRIBUTOR">CONTRIBUTOR</option>

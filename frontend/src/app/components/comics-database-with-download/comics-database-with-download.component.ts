@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
   selector: 'app-comics-database-with-download',
   imports: [CoverCardComponent],
   templateUrl: './comics-database-with-download.component.html',
+  styleUrl: './comics-database-with-download.component.less',
 })
 export class ComicsDatabaseWithDownloadComponent {
   @Input({ required: true }) public comic!: ComicsDatabase;

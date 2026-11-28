@@ -1,0 +1,38 @@
+/* mini spinner component. Shared primitives and theme tokens live in src/styles. */
+
+.container {
+  margin-block: 0.5rem;
+  width: 100%;
+}
+
+.container-2 {
+  height: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 9999px;
+  background-color: var(--ui-control-border);
+}
+
+.progress-layout {
+  height: 100%;
+  width: 100%;
+  background-color: var(--ui-accent);
+}
+
+.progress {
+  animation: progress 1s infinite linear;
+}
+.left-right {
+  transform-origin: 0% 50%;
+}
+@keyframes progress {
+  0% {
+    transform: translateX(0) scaleX(0);
+  }
+  40% {
+    transform: translateX(0) scaleX(0.4);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.5);
+  }
+}

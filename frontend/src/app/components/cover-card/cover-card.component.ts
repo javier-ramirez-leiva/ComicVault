@@ -13,6 +13,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   selector: 'app-cover-card',
   imports: [CommonModule, OutsideClickDirective, DownloadButtonComponent, HideRolesDirective],
   templateUrl: './cover-card.component.html',
+  styleUrl: './cover-card.component.less',
 })
 export class CoverCardComponent implements ComicCard {
   @Input() public highlight: boolean = false;

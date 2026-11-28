@@ -1,11 +1,11 @@
-<div class="cv-stepper relative flex items-center">
+<div class="cv-stepper stepper-layout">
   <button
     (click)="decreaseValue()" aria-label="Decrease value" [disabled]="isDisabled"
     type="button"
-    class="bg-input-background hover:bg-input-hover border-input-border border rounded-s-lg p-3 h-11 focus:ring-input-button-focus-ring focus:ring-2 focus:outline-hidden cursor-pointer"
+    class="decrease-value"
   >
     <svg
-      class="w-3 h-3 text-generic-text"
+      class="icon"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
@@ -24,7 +24,7 @@
     #input
     type="number"
     [id]="id"
-    class="no-arrows bg-input-background border border-input-border h-11 text-center text-generic-text text-sm focus:ring-input-field-focus-ring focus:border-input-field-focus-ring block w-full py-2.5 placeholder-input-placeholder"
+    class="no-arrows no-arrows-layout"
     placeholder="1"
     (change)="onInput($event)"
     (blur)="onTouched()"
@@ -34,10 +34,10 @@
   <button
     (click)="increaseValue()" aria-label="Increase value" [disabled]="isDisabled"
     type="button"
-    class="bg-input-background hover:bg-input-hover border-input-border border rounded-e-lg p-3 h-11 focus:ring-input-button-focus-ring focus:ring-2 focus:outline-hidden cursor-pointer"
+    class="increase-value"
   >
     <svg
-      class="w-3 h-3 text-generic-text"
+      class="icon"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       fill="none"

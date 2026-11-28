@@ -10,6 +10,7 @@ import { resetRouteCache } from 'src/app/strategy_providers/custom-reuse-strateg
   selector: 'app-download-button',
   imports: [CommonModule],
   templateUrl: './download-button.component.html',
+  styleUrl: './download-button.component.less',
 })
 export class DownloadButtonComponent {
   private readonly comicsService: ComicsService = inject(ComicsService);

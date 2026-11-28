@@ -1,0 +1,70 @@
+/* modal container component. Shared primitives and theme tokens live in src/styles. */
+
+.accessible-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.dialog-overlay-layout {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.row {
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  display: inline;
+  width: 5rem;
+  height: 5rem;
+  animation: spin 1s linear infinite;
+  fill: var(--ui-accent);
+  color: var(--ui-control-border);
+}
+
+.is-open {
+  display: flex;
+}
+
+.is-hidden {
+  display: none;
+}
+
+.cv-dialog-overlay {
+  background: var(--ui-overlay);
+  align-items: center;
+  justify-content: center;
+  padding: max(1rem, env(safe-area-inset-top, 0px)) max(1rem, env(safe-area-inset-right, 0px)) max(1rem, env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.cv-dialog-host {
+  width: 100%;
+  min-width: 0;
+  max-height: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.cv-dialog-host > * {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+  .cv-dialog-overlay {
+    padding-inline: max(0.75rem, env(safe-area-inset-left, 0px)) max(0.75rem, env(safe-area-inset-right, 0px));
+  }
+}

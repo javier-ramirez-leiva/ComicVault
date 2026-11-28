@@ -1,21 +1,21 @@
-<div class="max-w-full w-full cv-history-wrap">
+<div class="cv-history-wrap history-wrap-layout">
   <table class="table-container-full cv-history-table">
     <thead class="table-head">
       <tr>
         @if (columns?.includes('comic')) {
-          <th scope="col" class="px-6 py-3">Comic</th>
+          <th scope="col" class="table-heading">Comic</th>
         }
         @if (columns?.includes('user')) {
-          <th scope="col" class="px-6 py-3">User</th>
+          <th scope="col" class="table-heading">User</th>
         }
         @if (columns?.includes('date')) {
-          <th scope="col" class="px-6 py-3">Date</th>
+          <th scope="col" class="table-heading">Date</th>
         }
         @if (columns?.includes('status')) {
-          <th scope="col" class="px-6 py-3">Status</th>
+          <th scope="col" class="table-heading">Status</th>
         }
         @if (columns?.includes('inLibrary')) {
-          <th scope="col" class="px-6 py-3">In library</th>
+          <th scope="col" class="table-heading">In library</th>
         }
       </tr>
     </thead>
@@ -24,10 +24,10 @@
         @for (history of histories; track history) {
           <tr class="table-row">
             @if (columns?.includes('comic')) {
-              <td class="px-6 py-4" data-label="Comic">
+              <td class="table-cell" data-label="Comic">
                 @if (history.alive) {
                   <a
-                    class="font-medium text-table-link hover:underline"
+                    class="link"
                     [routerLink]="['/comics', history.comicId, 'details']"
                   >
                     {{ history.comicTitle }}
@@ -38,18 +38,18 @@
               </td>
             }
             @if (columns?.includes('user')) {
-              <td class="px-6 py-4" data-label="User">
+              <td class="table-cell" data-label="User">
                 {{ history.username }}
               </td>
             }
             @if (columns?.includes('date')) {
-              <td class="px-6 py-4" data-label="Date">
+              <td class="table-cell" data-label="Date">
                 {{ history.progress_date | date: 'dd/MM/yyyy' }}
               </td>
             }
             @if (columns?.includes('status')) {
-              <td class="px-6 py-4" data-label="Status">
-                <div class="flex w-full">
+              <td class="table-cell" data-label="Status">
+                <div class="row">
                   @if (history.readStatus) {
                     <span class="chip chip-yes">READ</span>
                   } @else {
@@ -59,8 +59,8 @@
               </td>
             }
             @if (columns?.includes('inLibrary')) {
-              <td class="px-6 py-4" data-label="In library">
-                <div class="flex w-full justify-between">
+              <td class="table-cell" data-label="In library">
+                <div class="row-2">
                   @if (history.alive) {
                     <span class="chip chip-yes"> YES </span>
                   }

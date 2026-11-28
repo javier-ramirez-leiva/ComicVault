@@ -4,21 +4,21 @@
   (funnelButtonClicked)="onOpenDrawer()"
 ></app-right-panel-funnel-button>
 <button type="button" class="right-panel-mask" aria-label="Close filters" tabindex="-1"
-  [class.hidden]="!(isDrawerOpen$ | async)" (click)="onCloseDrawer()"></button>
+  [class.is-hidden]="!(isDrawerOpen$ | async)" (click)="onCloseDrawer()"></button>
 <div id="funnel-button-panel" role="dialog" aria-label="Library filters"
   [attr.inert]="(isDrawerOpen$ | async) ? null : ''"
-  class="right-panel-container bg-right-panel-background"
+  class="right-panel-container funnel-button-panel"
   [ngClass]="{
-    'translate-x-full': !(isDrawerOpen$ | async),
-    '-translate-x-0': (isDrawerOpen$ | async),
+    'is-drawer-closed': !(isDrawerOpen$ | async),
+    'is-drawer-open': (isDrawerOpen$ | async),
   }"
 >
   <app-right-panel-title title="Library filters" (onCloseClick)="onCloseDrawer()"></app-right-panel-title>
 
   <form [formGroup]="form" class="cv-filter-form">
-    <div class="cv-filter-fields text-right-panel-text">
-      <div class="space-y-2">
-        <h6 class="text-base font-medium">Content</h6>
+    <div class="cv-filter-fields filter-fields-layout">
+      <div class="container">
+        <h6 class="heading">Content</h6>
         <app-two-choices-chip
           trueChipLabel="Series"
           falseChipLabel="Issues"
@@ -28,13 +28,13 @@
       </div>
       <!-- Sort -->
       @if (seriesContent === false) {
-        <div class="space-y-2">
-          <h6 class="text-base font-medium">Sort</h6>
+        <div class="container">
+          <h6 class="heading">Sort</h6>
           <div>
             <select
               id="comicSortAttribute"
               formControlName="comicSortAttribute"
-              class="w-full pr-8 mt-2 mb-4 cursor-pointer"
+              class="comicsortattribute"
             >
               @for (sortAttribute of comicSortAttributes; track $index) {
                 <option
@@ -52,13 +52,13 @@
           </div>
         </div>
       } @else {
-        <div class="space-y-2">
-          <h6 class="text-base font-medium">Sort</h6>
+        <div class="container">
+          <h6 class="heading">Sort</h6>
           <div>
             <select
               id="seriesSortAttribute"
               formControlName="seriesSortAttribute"
-              class="w-full pr-8 mt-2 mb-4 cursor-pointer"
+              class="comicsortattribute"
             >
               @for (sortAttribute of seriesSortAttributes; track $index) {
                 <option
@@ -78,18 +78,18 @@
       }
 
       <!-- Categories -->
-      <div class="space-y-2" formGroupName="categories">
-        <h6 class="text-base font-medium">Categories</h6>
-        <div class="flex items-center">
+      <div class="container" formGroupName="categories">
+        <h6 class="heading">Categories</h6>
+        <div class="row">
           <app-boolean-slider-form
             formControlName="marvel"
             label="Marvel"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form formControlName="dc" label="DC"></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="other"
             label="Other-comics"
@@ -99,36 +99,36 @@
 
       <!-- Read Status -->
       @if (seriesContent === false) {
-        <div class="space-y-2" formGroupName="readStatus">
-          <h6 class="text-base font-medium">Read Status</h6>
-          <div class="flex items-center">
+        <div class="container" formGroupName="readStatus">
+          <h6 class="heading">Read Status</h6>
+          <div class="row">
             <app-boolean-slider-form
               formControlName="notStarted"
               label="Not Started"
             ></app-boolean-slider-form>
           </div>
-          <div class="flex items-center">
+          <div class="row">
             <app-boolean-slider-form
               formControlName="ongoing"
               label="On going"
             ></app-boolean-slider-form>
           </div>
-          <div class="flex items-center">
+          <div class="row">
             <app-boolean-slider-form formControlName="read" label="Read"></app-boolean-slider-form>
           </div>
         </div>
       }
 
       <!-- Year -->
-      <div class="space-y-2" formGroupName="year">
-        <h6 class="text-base font-medium">Year</h6>
+      <div class="container" formGroupName="year">
+        <h6 class="heading">Year</h6>
         <div class="cv-filter-range">
-          <div class="w-full">
-            <p class="block mb-2 text-sm font-medium text-generic-text">From</p>
+          <div class="container-2">
+            <p class="description">From</p>
             <app-digit-input-form id="from-year" formControlName="from"></app-digit-input-form>
           </div>
-          <div class="w-full">
-            <p class="block mb-2 text-sm font-medium text-generic-text">To</p>
+          <div class="container-2">
+            <p class="description">To</p>
             <app-digit-input-form id="to-year" formControlName="to"></app-digit-input-form>
           </div>
         </div>
@@ -136,15 +136,15 @@
 
       <!-- Size -->
       @if (seriesContent === false) {
-        <div class="space-y-2" formGroupName="size">
-          <h6 class="text-base font-medium">Size (MB)</h6>
+        <div class="container" formGroupName="size">
+          <h6 class="heading">Size (MB)</h6>
           <div class="cv-filter-range">
-            <div class="w-full">
-              <p class="block mb-2 text-sm font-medium text-generic-text">From</p>
+            <div class="container-2">
+              <p class="description">From</p>
               <app-digit-input-form id="from-size" formControlName="from"></app-digit-input-form>
             </div>
-            <div class="w-full">
-              <p class="block mb-2 text-sm font-medium text-generic-text">To</p>
+            <div class="container-2">
+              <p class="description">To</p>
               <app-digit-input-form id="to-size" formControlName="to"></app-digit-input-form>
             </div>
           </div>
@@ -153,15 +153,15 @@
 
       <!-- Issues -->
       @if (seriesContent === true) {
-        <div class="space-y-2" formGroupName="issues">
-          <h6 class="text-base font-medium">Issues</h6>
+        <div class="container" formGroupName="issues">
+          <h6 class="heading">Issues</h6>
           <div class="cv-filter-range">
-            <div class="w-full">
-              <p class="block mb-2 text-sm font-medium text-generic-text">From</p>
+            <div class="container-2">
+              <p class="description">From</p>
               <app-digit-input-form id="from-issue" formControlName="from"></app-digit-input-form>
             </div>
-            <div class="w-full">
-              <p class="block mb-2 text-sm font-medium text-generic-text">To</p>
+            <div class="container-2">
+              <p class="description">To</p>
               <app-digit-input-form id="to-issue" formControlName="to"></app-digit-input-form>
             </div>
           </div>
@@ -169,17 +169,17 @@
       }
 
       @if (seriesContent === false) {
-        <div class="space-y-2" formGroupName="createdAt">
-          <h6 class="text-base font-medium">Added</h6>
+        <div class="container" formGroupName="createdAt">
+          <h6 class="heading">Added</h6>
 
-          <div class="min-w-0">
+          <div class="container-3">
             <app-date-text-form
               id="createdAt-from"
               title="From"
               formControlName="from"
             ></app-date-text-form>
           </div>
-          <div class="min-w-0">
+          <div class="container-3">
             <app-date-text-form
               id="createdAt-to"
               title="To"
@@ -189,16 +189,16 @@
         </div>
       }
       @if (seriesContent === true) {
-        <div class="space-y-2" formGroupName="modifiedAt">
-          <h6 class="text-base font-medium">Modified</h6>
-          <div class="min-w-0">
+        <div class="container" formGroupName="modifiedAt">
+          <h6 class="heading">Modified</h6>
+          <div class="container-3">
             <app-date-text-form
               id="modifiedAt-from"
               title="From"
               formControlName="from"
             ></app-date-text-form>
           </div>
-          <div class="min-w-0">
+          <div class="container-3">
             <app-date-text-form
               id="modifiedAt-to"
               title="To"

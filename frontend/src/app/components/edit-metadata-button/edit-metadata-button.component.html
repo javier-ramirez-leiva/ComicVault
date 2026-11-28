@@ -1,7 +1,7 @@
 @if (!editStatus) {
   <button type="button" aria-label="Edit metadata" class="button-icon button-edit cv-action-button" (click)="click()">
     <svg
-      class="w-6 h-6"
+      class="icon"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       width="24"
@@ -20,9 +20,9 @@
     <span class="cv-action-label">Edit metadata</span>
 </button>
 } @else {
-  <div class="cv-action-group flex w-full">
+  <div class="cv-action-group action-group-layout">
     @if (issueTitle) {
-      <button type="button" (click)="comicVine()" class="relative button-text-icon button-primary cv-action-button">
+      <button type="button" (click)="comicVine()" class="button-text-icon button-primary cv-action-button action-button-layout">
         Autofill
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -30,7 +30,7 @@
           viewBox="0 0 24 24"
           stroke-width="1.5"
           stroke="currentColor"
-          class="w-6 h-6"
+          class="icon"
         >
           <path
             stroke-linecap="round"
@@ -42,7 +42,7 @@
     }
     <button type="button" aria-label="Save" class="button-icon button-edit-ok cv-action-button" (click)="ok()">
       <svg
-        class="w-6 h-6"
+        class="icon"
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="24"
@@ -63,7 +63,7 @@
 </button>
     <button type="button" aria-label="Cancel" class="button-icon button-edit-cancel cv-action-button" (click)="cancel()">
       <svg
-        class="w-6 h-6"
+        class="icon"
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         width="24"

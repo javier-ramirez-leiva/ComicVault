@@ -1,10 +1,10 @@
 <button type="button"
-  class="flex items-center w-full group left-menu-button"
+  class="left-menu-button left-menu-button-layout"
   (click)="darkModeService.updateDarkMode()"
 >
   @if (darkModeService.darkModeSignal() == 'null') {
     <svg
-      class="w-6 h-6"
+      class="icon"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       width="24"
@@ -22,7 +22,7 @@
     </svg>
   } @else {
     <svg
-      class="w-6 h-6"
+      class="icon"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       width="24"
@@ -39,5 +39,5 @@
       ></path>
     </svg>
   }
-  <span class="ms-3">{{ darkModeService.darkModeSignal() == 'null' ? 'Dark mode' : 'Light mode' }}</span>
+  <span class="label">{{ darkModeService.darkModeSignal() == 'null' ? 'Dark mode' : 'Light mode' }}</span>
 </button>

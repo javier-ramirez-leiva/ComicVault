@@ -8,6 +8,7 @@ import { ModalDetailsBottomComponent } from '../modal-details-bottom/modal-detai
   selector: 'app-modal-server-info',
   imports: [ModalDetailsTopComponent, TwoColumnsTableComponent, ModalDetailsBottomComponent],
   templateUrl: './modal-server-info.component.html',
+  styleUrl: './modal-server-info.component.less',
 })
 export class ModalServerInfoComponent
   implements ModalComponent<null, { serverInfo: ServerInfo | undefined }>, OnInit

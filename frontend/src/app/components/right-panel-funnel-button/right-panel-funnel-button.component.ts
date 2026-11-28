@@ -4,6 +4,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   selector: 'app-right-panel-funnel-button',
   imports: [],
   templateUrl: './right-panel-funnel-button.component.html',
+  styleUrl: './right-panel-funnel-button.component.less',
 })
 export class RightPanelFunnelButtonComponent {
   @Input() expanded = false;

@@ -1,0 +1,137 @@
+/* Shared navigation styles. Theme values are defined in ../styles.css. */
+
+.left-menu-button,
+.cv-menu-item,
+.mini-left-menu-button {
+  display: flex;
+  align-items: center;
+  min-height: var(--cv-control-size);
+  border-radius: var(--cv-navigation-radius);
+  color: var(--ui-text);
+  text-align: start;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.625rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.left-menu-button svg {
+  color: var(--ui-muted);
+  flex-shrink: 0;
+}
+
+.left-menu-button:hover,
+.cv-menu-item:hover,
+.mini-left-menu-button:hover {
+  background: var(--ui-hover);
+}
+
+.left-menu-button[aria-current='page'],
+.cv-menu-item[aria-current='page'] {
+  background: var(--ui-selected);
+  color: var(--ui-accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 var(--ui-accent);
+}
+
+.left-menu-button[aria-current='page'] svg {
+  color: inherit;
+}
+
+.cv-icon-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cv-control-size);
+  height: var(--cv-control-size);
+  flex-shrink: 0;
+  border-radius: var(--cv-navigation-radius);
+  color: var(--ui-muted);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.cv-icon-control:hover,
+.cv-icon-control[aria-expanded='true'] {
+  background: var(--ui-hover);
+  color: var(--ui-accent);
+}
+
+.mini-left-menu-button,
+.cv-menu-item {
+  width: 100%;
+}
+
+.mini-left-menu-button {
+  gap: 0.5rem;
+  vertical-align: middle;
+}
+
+.mini-left-menu-button svg {
+  flex-shrink: 0;
+}
+
+.cv-danger-item {
+  color: var(--ui-danger);
+}
+
+.cv-danger-item:hover {
+  background: var(--ui-danger-soft);
+}
+
+.cv-dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-radius: var(--cv-navigation-radius);
+  color: var(--ui-muted);
+  cursor: pointer;
+  font-size: 0.6875rem;
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.cv-dock-item[aria-current='page'],
+.cv-dock-item[aria-expanded='true'] {
+  background: var(--ui-selected);
+  color: var(--ui-accent);
+  font-weight: 600;
+}
+
+.cv-dock-item:hover {
+  background: var(--ui-hover);
+}
+
+.cv-topbar:has(.right-panel-container:not(.is-drawer-closed)) {
+  z-index: 45;
+}
+
+:where(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-icon-control,
+  .left-menu-button,
+  .cv-menu-item,
+  .mini-left-menu-button,
+  .button-text,
+  .button-icon,
+  .button-text-icon {
+    transition: none;
+  }
+}
+app-side-nav-menu:has(.cv-mobile-sheet) .cv-floating-actions {
+  visibility: hidden;
+}
+
+.cv-dock-item[aria-current='page']:hover,
+.cv-dock-item[aria-expanded='true']:hover {
+  background: var(--ui-selected);
+}

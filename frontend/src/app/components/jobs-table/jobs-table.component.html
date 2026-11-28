@@ -1,5 +1,5 @@
-<div class="w-full min-w-0">
-  <div class="cv-collection-table-scroll overflow-x-auto" tabindex="0" role="region" aria-label="Jobs table">
+<div class="container">
+  <div class="cv-collection-table-scroll jobs-table" tabindex="0" role="region" aria-label="Jobs table">
     <table class="table-large cv-collection-table cv-diagnostic-table">
       <thead class="table-head">
         <tr>
@@ -16,7 +16,7 @@
       <tbody>
         @for (job of jobs; track trackJobs($index, job)) {
           <tr class="table-row">
-            <th scope="row" class="font-medium">
+            <th scope="row" class="table-heading">
               <span
                 class="chip"
                 [class.chip-success]="job.status == 'COMPLETED'"
@@ -27,7 +27,7 @@
                 {{ statusLabels[job.status] }}
               </span>
             </th>
-            <td class="font-medium">
+            <td class="table-heading">
               <span
                 class="chip"
                 [class.chip-success]="job.type == 'SCAN_LIB'"
@@ -39,20 +39,20 @@
               </span>
             </td>
             <td>
-              <div class="min-w-0">
-                <span class="font-medium">
+              <div class="container-2">
+                <span class="table-heading">
                   {{ job.timeStamp | date: 'MMM d, y, h:mm a' }}
                 </span>
               </div>
             </td>
             <td>
-              <div class="min-w-0">
-                <span class="font-medium">{{ job.duration | duration }}</span>
+              <div class="container-2">
+                <span class="table-heading">{{ job.duration | duration }}</span>
               </div>
             </td>
             <td>
-              <div class="min-w-0">
-                <span class="font-medium">{{ job.username }}</span>
+              <div class="container-2">
+                <span class="table-heading">{{ job.username }}</span>
               </div>
             </td>
             @if (displayDetails) {
@@ -68,7 +68,7 @@
                     viewBox="0 0 24 24"
                     stroke-width="1.5"
                     stroke="currentColor"
-                    class="size-5" aria-hidden="true"
+                    class="icon" aria-hidden="true"
                   >
                     <path
                       stroke-linecap="round"

@@ -1,5 +1,5 @@
-<div class="w-full min-w-0">
-  <div class="cv-collection-table-scroll overflow-x-auto" tabindex="0" role="region" aria-label="Logs table">
+<div class="container">
+  <div class="cv-collection-table-scroll logs-table" tabindex="0" role="region" aria-label="Logs table">
     <table class="table-large cv-collection-table cv-diagnostic-table">
       <thead class="table-head">
         <tr>
@@ -16,7 +16,7 @@
       <tbody>
         @for (log of logs; track trackLogs($index, log)) {
           <tr class="table-row">
-            <th scope="row" class="font-medium">
+            <th scope="row" class="table-heading">
               <span
                 class="chip"
                 [class.chip-error]="log.severity == 'Error'"
@@ -29,7 +29,7 @@
             <td>
               @if (!log.comicId && !log.seriesId) {
                 @if (log.messageHref) {
-                  <a [href]="log.message" class="font-medium text-table-link hover:underline">
+                  <a [href]="log.message" class="link">
                     {{ log.message }}
                   </a>
                 }
@@ -40,7 +40,7 @@
               @if (log.comicId) {
                 <a
                   [routerLink]="`/comics/${log.comicId}/details`"
-                  class="font-medium text-table-link hover:underline"
+                  class="link"
                 >
                   {{ log.message }}
                 </a>
@@ -48,28 +48,28 @@
               @if (log.seriesId) {
                 <a
                   [routerLink]="`/series/${log.seriesId}/details`"
-                  class="font-medium text-table-link hover:underline"
+                  class="link"
                 >
                   {{ log.message }}
                 </a>
               }
             </td>
             <td>
-              <div class="min-w-0">
-                <span class="font-medium">
+              <div class="container-2">
+                <span class="table-heading">
                   {{ log.timeStamp | date: 'MMM d, y, h:mm a' }}
                 </span>
               </div>
             </td>
             <td>
-              <div class="min-w-0">
-                <span class="font-medium">{{ log.username }}</span>
+              <div class="container-2">
+                <span class="table-heading">{{ log.username }}</span>
               </div>
             </td>
             @if (displayJobId) {
               <td>
-                <div class="min-w-0">
-                  <span class="font-medium">{{ log.jobId }}</span>
+                <div class="container-2">
+                  <span class="table-heading">{{ log.jobId }}</span>
                 </div>
               </td>
             }
@@ -86,7 +86,7 @@
                     viewBox="0 0 24 24"
                     stroke-width="1.5"
                     stroke="currentColor"
-                    class="size-5" aria-hidden="true"
+                    class="icon" aria-hidden="true"
                   >
                     <path
                       stroke-linecap="round"

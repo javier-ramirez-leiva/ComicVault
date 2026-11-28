@@ -1,0 +1,26 @@
+/* bottom drawer buttons component. Shared primitives and theme tokens live in src/styles. */
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.grid-layout {
+  margin-inline: auto;
+  display: grid;
+  height: 100%;
+  max-width: 32rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.dock-surface-layout {
+  background-color: var(--ui-surface);
+  color: var(--ui-muted);
+}
+
+.cv-dock-surface {
+  height: var(--cv-dock-height);
+  padding: 0.3rem 0.35rem calc(0.3rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--ui-border);
+}

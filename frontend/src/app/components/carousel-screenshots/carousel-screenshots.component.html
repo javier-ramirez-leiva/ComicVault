@@ -1,6 +1,6 @@
-<div class="cv-shelf-heading flex flex-row justify-between items-center w-full text-generic-text">
+<div class="cv-shelf-heading shelf-heading-layout">
   <h3 class="cv-shelf-title">Screenshots</h3>
-  <div class="cv-shelf-controls flex flex-row gap-2">
+  <div class="cv-shelf-controls shelf-controls-layout">
     <div class="cv-shelf-control-slot">
       @if (canScrollLeft$ | async) {
         <button
@@ -9,7 +9,7 @@
           class="cv-shelf-arrow"
         >
           <svg
-            class="w-4 h-4"
+            class="icon"
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -34,7 +34,7 @@
           class="cv-shelf-arrow"
         >
           <svg
-            class="w-4 h-4"
+            class="icon"
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -56,13 +56,13 @@
 @if (coverUrls.length > 0) {
   <div
     #scrollContainer
-    class="flex flex-nowrap overflow-x-auto overflow-y-hidden overflow-section no-scrollbar cv-shelf-track"
+    class="no-scrollbar cv-shelf-track shelf-track-layout"
   >
     @for (coverUrl of coverUrls; track $index) {
-      <div class="cv-shelf-item shrink-0" #comicItem>
+      <div class="cv-shelf-item shelf-item-layout" #comicItem>
         <a href="{{ coverUrl }}" target="_blank" rel="noopener noreferrer">
           <img
-            class="relative inset-0 w-full h-auto object-contain object-center rounded-md"
+            class="image"
             [src]="coverUrl" alt="Comic screenshot"
             route
           />

@@ -15,6 +15,7 @@ import { ModalMessageComponent } from '../modal-message/modal-message.component'
   selector: 'app-devices-page',
   imports: [CommonModule, AvatarUserComponent],
   templateUrl: './devices-page.component.html',
+  styleUrl: './devices-page.component.less',
 })
 export class DevicesPageComponent {
   private readonly devicesService = inject(DevicesService);

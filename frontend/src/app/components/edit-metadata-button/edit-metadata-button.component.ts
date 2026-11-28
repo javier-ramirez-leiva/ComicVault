@@ -11,6 +11,7 @@ import { NotifierService } from 'src/app/services/notifier.service';
   selector: 'app-edit-metadata-button',
   imports: [],
   templateUrl: './edit-metadata-button.component.html',
+  styleUrl: './edit-metadata-button.component.less',
 })
 export class EditMetadataButtonComponent {
   @Input() issueTitle: string | undefined = undefined;

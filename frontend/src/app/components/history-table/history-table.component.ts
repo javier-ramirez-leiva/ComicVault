@@ -7,6 +7,7 @@ import { RouterModule } from '@angular/router';
   selector: 'app-history-table',
   imports: [CommonModule, RouterModule],
   templateUrl: './history-table.component.html',
+  styleUrl: './history-table.component.less',
 })
 export class HistoryTableComponent {
   @Input({ required: true }) histories: History[] = [];

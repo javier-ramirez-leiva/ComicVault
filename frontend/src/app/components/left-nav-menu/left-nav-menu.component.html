@@ -1,8 +1,8 @@
-<div class="cv-sidebar h-full overflow-y-auto bg-nav-menu-background overflow-x-hidden" (keydown.escape)="setDisplayLibraryMenu(false)">
+<div class="cv-sidebar sidebar-layout" (keydown.escape)="setDisplayLibraryMenu(false)">
   <div>
-    <a routerLink="home" class="cv-brand flex items-center">
-      <app-comicvault-logo class="size-9 me-3"></app-comicvault-logo>
-      <span class="self-center text-lg font-semibold whitespace-nowrap text-generic-text logo-typo"
+    <a routerLink="home" class="cv-brand brand-layout">
+      <app-comicvault-logo class="comicvault-logo-placement"></app-comicvault-logo>
+      <span class="logo-typo logo-typo-layout"
         >ComicVault</span
       >
     </a>
@@ -17,9 +17,9 @@
       ></app-left-nav-button>
     </li>
     <li>
-      <div class="flex items-center w-full gap-1">
+      <div class="row">
         <app-left-nav-button
-          class="flex-1 min-w-0"
+          class="left-nav-button-placement"
           route="library"
           activeRoute="library"
           label="Library"
@@ -27,14 +27,14 @@
         ></app-left-nav-button>
 
         <button
-          class="cv-icon-control shrink-0" aria-label="Library actions" [attr.aria-expanded]="displayLibraryMiniMenu"
+          class="cv-icon-control library-actions" aria-label="Library actions" [attr.aria-expanded]="displayLibraryMiniMenu"
           type="button"
           appHideRoles
           [appHideForRoles]="[Role.Requester, Role.Viewer]"
           (click)="toggleDisplayLibraryMenu()"
         >
           <svg
-            class="w-5 h-5"
+            class="icon"
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             fill="currentColor"
@@ -54,7 +54,7 @@
 
             >
               <div class="cv-submenu-surface">
-                <ul class="text-sm text-nav-menu-button-text">
+                <ul class="list">
                   <li>
                     <app-scan-lib-button [mini]="true"></app-scan-lib-button>
                   </li>

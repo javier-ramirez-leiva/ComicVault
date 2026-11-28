@@ -1,0 +1,69 @@
+/* Shared carousel appearance and layout. */
+
+.cv-shelf-heading {
+  gap: 0.75rem;
+  min-width: 0;
+  margin-bottom: 0.5rem;
+}
+
+.cv-shelf-title {
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--ui-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-shelf-controls {
+  flex-shrink: 0;
+}
+
+.cv-shelf-control-slot {
+  width: var(--cv-control-size);
+  height: var(--cv-control-size);
+}
+
+.cv-shelf-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--cv-navigation-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  cursor: pointer;
+}
+
+.cv-shelf-arrow:hover {
+  background: var(--ui-hover);
+  color: var(--ui-accent);
+}
+
+.cv-shelf-arrow:focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: -3px;
+}
+
+.cv-shelf-track {
+  position: relative;
+  min-width: 0;
+  gap: var(--cv-collection-gap);
+  padding: 3px 0 0.25rem;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+}
+
+.cv-shelf-item {
+  width: clamp(8.5rem, 13vw, 11rem);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 767.98px) {
+  .cv-shelf-item {
+    width: clamp(8.5rem, 40vw, 10rem);
+  }
+}

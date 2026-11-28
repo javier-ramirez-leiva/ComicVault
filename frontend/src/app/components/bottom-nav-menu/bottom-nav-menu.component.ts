@@ -15,6 +15,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
     BottomDrawerButtonsComponent,
   ],
   templateUrl: './bottom-nav-menu.component.html',
+  styleUrl: './bottom-nav-menu.component.less',
 })
 @UntilDestroy()
 export class BottomNavMenuComponent {

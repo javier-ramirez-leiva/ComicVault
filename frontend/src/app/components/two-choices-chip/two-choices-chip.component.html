@@ -1,9 +1,9 @@
-<label class="inline-flex items-center cursor-pointer">
-  <div class="flex items-center justify-center py-4 md:py-4 flex-wrap">
+<label class="field-label">
+  <div class="row">
     <button
       type="button"
       (click)="emitValue(true)"
-      class="rounded-full text-base font-medium px-5 py-2.5 text-center me-3 mb-3"
+      class="action-button"
       [ngClass]="value === true ? 'active-chip' : 'inactive-chip'"
     >
       {{ trueChipLabel }}
@@ -11,7 +11,7 @@
     <button
       type="button"
       (click)="emitValue(false)"
-      class="rounded-full text-base font-medium px-5 py-2.5 text-center me-3 mb-3"
+      class="action-button"
       [ngClass]="value === false ? 'active-chip' : 'inactive-chip'"
     >
       {{ falseChipLabel }}

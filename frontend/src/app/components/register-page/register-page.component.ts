@@ -15,6 +15,7 @@ import { InputTextComponent } from '../input-text/input-text.component';
   selector: 'app-register-page',
   imports: [ComicvaultLogoComponent, FormsModule, InputTextComponent],
   templateUrl: './register-page.component.html',
+  styleUrl: './register-page.component.less',
 })
 export class RegisterPageComponent implements OnInit {
   username: string = '';

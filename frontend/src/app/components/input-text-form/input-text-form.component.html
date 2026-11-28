@@ -1,5 +1,5 @@
 @if (title) {
-  <label [attr.for]="id" class="block mb-2 text-sm font-medium text-generic-text">
+  <label [attr.for]="id" class="field-label">
     {{ title }}
   </label>
 }
@@ -8,7 +8,7 @@
     #input
     type="text"
     [id]="id"
-    class="cv-text-input bg-input-background border border-input-border text-generic-text text-sm rounded-lg focus:ring-input-field-focus-ring focus:border-input-button-focus-ring block w-full p-2.5"
+    class="cv-text-input text-input-layout"
     (change)="onInput($event)"
     (blur)="onTouched()"
     [disabled]="isDisabled"
@@ -20,7 +20,7 @@
     #input
     rows="5"
     [id]="id"
-    class="cv-text-input bg-input-background border border-input-border text-generic-text text-sm rounded-lg focus:ring-input-field-focus-ring focus:border-input-button-focus-ring block w-full p-2.5"
+    class="cv-text-input text-input-layout"
     (input)="onInput($event)"
     (blur)="onTouched()"
     [disabled]="isDisabled"

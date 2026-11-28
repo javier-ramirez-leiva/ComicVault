@@ -1,14 +1,14 @@
 <div
   tabindex="-1"
-  [ngClass]="(modalService.activeModal$ | async) ? 'flex' : 'hidden'"
-  class="cv-dialog-overlay fixed inset-0 z-50"
+  [ngClass]="(modalService.activeModal$ | async) ? 'is-open' : 'is-hidden'"
+  class="cv-dialog-overlay dialog-overlay-layout"
 >
   <div class="cv-dialog-host" id="modal-content">
     @if ((modalService.animationModal$ | async) === true) {
-      <div class="flex justify-center items-center w-full">
+      <div class="row">
         <svg
           aria-hidden="true"
-          class="inline size-20 animate-spin text-loading-spinner-primary fill-loading-spinner-secondary"
+          class="icon"
           viewBox="0 0 100 101"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
@@ -22,7 +22,7 @@
             fill="currentFill"
           ></path>
         </svg>
-        <span class="sr-only">Loading...</span>
+        <span class="accessible-label">Loading...</span>
       </div>
     }
   </div>

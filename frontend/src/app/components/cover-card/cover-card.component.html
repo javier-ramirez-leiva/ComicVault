@@ -1,5 +1,5 @@
 <div
-  class="cv-cover-interaction cursor-pointer"
+  class="cv-cover-interaction"
   (click)="onCardClick($event)"
   (mouseleave)="onHover(false)"
   (mouseenter)="onHover(true)"
@@ -7,61 +7,61 @@
   (outsideClick)="hoverFalse()"
   [class.cv-cover-active]="isHovered"
 >
-  <div class="flex relative">
+  <div class="cover-body">
     @if (!imageLoaded) {
-      <div class="relative w-full" style="padding-bottom: 153.8%">
+      <div class="cover-placeholder" style="padding-bottom: 153.8%">
         <div
-          class="absolute inset-0 flex items-center justify-center rounded-md animate-pulse bg-cover-card-pulsing"
+          class="placeholder-animation"
         ></div>
       </div>
     }
     <img
       [ngClass]="{
-        'border-4 border-cover-card-active-border': highlight === true,
-        'border-1 border-cover-card-border': !highlight,
+        'has-thick-border has-highlight-border': highlight === true,
+        'has-thin-border has-default-border': !highlight,
       }"
-      class="relative inset-0 w-full h-auto object-contain object-center rounded-md"
-      [class.hidden]="!imageLoaded"
+      class="cover-image"
+      [class.is-hidden]="!imageLoaded"
       alt="{{ title }}"
       [src]="imageURL"
       (load)="imageLoaded = true"
     />
     <div
-      class="cv-cover-overlay inset-0 absolute z-10 w-full h-full rounded-md bg-opacity-0 flex flex-col p-2"
-      [ngClass]="{ 'bg-cover-card-background': isHovered || draggableStatus }"
+      class="cv-cover-overlay"
+      [ngClass]="{ 'is-overlay-visible': isHovered || draggableStatus }"
     >
       <!-- Title Section -->
       <div
-        [class.hidden]="!isHovered && !draggableStatus"
-        class="grow flex flex-col justify-center items-center"
+        [class.is-hidden]="!isHovered && !draggableStatus"
+        class="title-area"
       >
         <h1
-          class="text-lg title-font font-medium text-cover-card-title select-none overflow-hidden break-words w-full text-center"
+          class="comic-title"
         >
           {{ title }}
         </h1>
       </div>
       <!-- Middle Content (Flexible Space) -->
       <div
-        [class.hidden]="!isHovered"
-        class="flex flex-col justify-center items-center overflow-hidden text-center mb-2"
+        [class.is-hidden]="!isHovered"
+        class="metadata-area"
       >
-        <p class="leading-relaxed text-cover-card-text select-none">{{ firstLine }}</p>
-        <p class="leading-relaxed text-cover-card-text select-none">{{ secondLine }}</p>
+        <p class="metadata-text">{{ firstLine }}</p>
+        <p class="metadata-text">{{ secondLine }}</p>
       </div>
       <div
-        [class.hidden]="!draggableStatus"
-        class="flex flex-col justify-center items-center overflow-hidden text-center mb-2"
+        [class.is-hidden]="!draggableStatus"
+        class="metadata-area"
       >
-        <p class="leading-relaxed text-cover-card-text select-none text-xl">{{ issueLine }}</p>
+        <p class="issue-text">{{ issueLine }}</p>
       </div>
       <!-- Bottom Section (Button or Last Line) -->
-      <div class="w-full" [class.hidden]="!isHovered">
+      <div class="action-area" [class.is-hidden]="!isHovered">
         @if (displayButton && comicsSearch) {
           <app-download-button
             appHideRoles
             [appHideForRoles]="[Role.Requester, Role.Viewer]"
-            class="w-full"
+            class="action-area"
             [comic]="comicsSearch"
             [mini]="true"
           ></app-download-button>
@@ -71,7 +71,7 @@
     @if (imageLoaded) {
       @if (searchOrDatabase && checked) {
         <div
-          class="cover-card-badge-circle bg-cover-card-download border-cover-card-download-border text-cover-card-badge-text"
+          class="cover-card-badge-circle download-badge"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -79,7 +79,7 @@
             viewBox="0 0 24 24"
             stroke-width="2.5"
             stroke="currentColor"
-            class="size-4"
+            class="badge-icon"
           >
             <path
               stroke-linecap="round"
@@ -94,14 +94,14 @@
       }
       @if (numberBadge) {
         <div
-          class="cover-card-badge bg-cover-card-number-read text-cover-card-badge-text border-cover-card-number-read-border"
+          class="cover-card-badge count-badge"
         >
           {{ numberBadge }}
         </div>
       }
       @if (numberBadge$ | async; as numberBadgeProgress) {
         <div
-          class="cover-card-badge bg-cover-card-number-download text-cover-card-badge-text border-cover-card-download-border"
+          class="cover-card-badge count-badge-2"
         >
           {{ numberBadgeProgress }}
         </div>
@@ -111,22 +111,22 @@
 
   @if (imageLoaded) {
     @if (!checked && !searchOrDatabase && progress && !progress$ && widthStyle) {
-      <div class="relative w-full mt-1 bg-cover-card-progress-background rounded-full h-2.5 mb-0">
-        <div class="bg-cover-card-read h-2.5 rounded-full" [style]="widthStyle"></div>
+      <div class="progress-track">
+        <div class="reading-progress" [style]="widthStyle"></div>
       </div>
     }
     @if (!searchOrDatabase && progress$ && widthStyle) {
-      <div class="relative w-full mt-1 bg-cover-card-progress-background rounded-full h-2.5 mb-0">
-        <div class="bg-cover-card-download h-2.5 rounded-full" [style]="widthStyle"></div>
+      <div class="progress-track">
+        <div class="download-progress" [style]="widthStyle"></div>
       </div>
     }
     @if (searchOrDatabase && (progress$ || progress) && widthStyle) {
-      <div class="relative w-full mt-1 bg-cover-card-progress-background rounded-full h-2.5 mb-0">
-        <div class="bg-cover-card-download h-2.5 rounded-full" [style]="widthStyle"></div>
+      <div class="progress-track">
+        <div class="download-progress" [style]="widthStyle"></div>
       </div>
     }
   }
 </div>
 @if (!progress) {
-  <div class="relative w-full mt-1 h-2.5 mb-0"></div>
+  <div class="progress-spacer"></div>
 }

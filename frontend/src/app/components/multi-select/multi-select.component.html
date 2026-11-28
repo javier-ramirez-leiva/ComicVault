@@ -1,12 +1,12 @@
 @if (displayDropdown()) {
   <div
-    class="z-10 bg-nav-menu-background border-2 border-nav-menu-section-border divide-y divide-nav-menu-section-border rounded-lg shadow-xs w-44 absolute bottom-16 right-2 text-nav-menu-button-text"
+    class="container"
   >
-    <ul class="py-2 text-sm">
+    <ul class="list">
       <li>
         <span
           (click)="selectAll(true)"
-          class="block px-4 py-2 hover:bg-nav-menu-button-active cursor-pointer"
+          class="label"
         >
           Select all
         </span>
@@ -14,7 +14,7 @@
       <li>
         <span
           (click)="selectAll(false)"
-          class="block px-4 py-2 hover:bg-nav-menu-button-active cursor-pointer"
+          class="label"
         >
           Deselect all
         </span>
@@ -22,7 +22,7 @@
       <li>
         <span
           (click)="markAsRead(true)"
-          class="block px-4 py-2 hover:bg-nav-menu-button-active cursor-pointer"
+          class="label"
         >
           Mark as read
         </span>
@@ -30,28 +30,28 @@
       <li>
         <span
           (click)="markAsRead(false)"
-          class="block px-4 py-2 hover:bg-nav-menu-button-active cursor-pointer"
+          class="label"
         >
           Mark as not read
         </span>
       </li>
     </ul>
-    <div class="py-1">
+    <div class="container-2">
       <span
         (click)="download()"
-        class="block px-4 py-2 text-sm hover:bg-nav-menu-button-active cursor-pointer"
+        class="label-2"
       >
         Download on device
       </span>
     </div>
     <div
-      class="py-1"
+      class="container-2"
       appHideRoles
       [appHideForRoles]="[Role.Contributor, Role.Requester, Role.Viewer]"
     >
       <span
         (click)="delete()"
-        class="block px-4 py-2 text-sm hover:bg-nav-menu-button-active cursor-pointer"
+        class="label-2"
       >
         Delete
       </span>
@@ -62,7 +62,7 @@
   <button
     type="button"
     (click)="toggleActivation()"
-    class="button-icon-circle size-16 flex items-center justify-center"
+    class="button-icon-circle button-icon-circle-layout"
     [ngClass]="{
       'button-primary': activated,
       'button-multiselect': !activated,
@@ -75,7 +75,7 @@
         viewBox="0 0 24 24"
         stroke-width="1.5"
         stroke="currentColor"
-        class="size-8"
+        class="icon"
       >
         <path
           stroke-linecap="round"
@@ -84,7 +84,7 @@
         ></path>
       </svg>
     } @else {
-      <span class="text-white font-extrabold text-2xl">
+      <span class="label-3">
         {{ coverCardClickCollectorService.getActiveCards().length }}
       </span>
     }

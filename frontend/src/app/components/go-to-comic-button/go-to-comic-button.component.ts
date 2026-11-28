@@ -10,6 +10,7 @@ import { ComicsService, NotifierService } from 'services';
   selector: 'app-go-to-comic-button',
   imports: [],
   templateUrl: './go-to-comic-button.component.html',
+  styleUrl: './go-to-comic-button.component.less',
 })
 export class GoToComicButtonComponent {
   @Input({ required: true }) comicSearchDetailsLinks!: ComicSearchDetailsLinks;

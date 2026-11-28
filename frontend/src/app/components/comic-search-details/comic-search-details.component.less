@@ -1,0 +1,100 @@
+/* comic search details component. Shared primitives and theme tokens live in src/styles. */
+
+.detail-related-layout {
+  height: 22rem;
+}
+
+.detail-related-layout-2 {
+  min-height: 24rem;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+}
+
+.two-columns-table-placement {
+  width: 100%;
+}
+
+.container-3 {
+  height: 1rem;
+  border-radius: 9999px;
+  background-color: var(--ui-action);
+}
+
+.container-2 {
+  position: relative;
+  margin-top: 0.5rem;
+  height: 1rem;
+  width: 100%;
+  border-radius: 9999px;
+  background-color: var(--ui-border);
+}
+
+.loading-placeholder {
+  position: relative;
+  width: 100%;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border-radius: var(--cv-radius-md);
+  background-color: var(--ui-hover);
+}
+
+.image {
+  position: relative;
+  inset: 0;
+  display: block;
+  border-radius: var(--cv-radius-xl);
+  object-fit: contain;
+  object-position: center;
+}
+
+.row {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1rem;
+}
+
+.cover-card-badge-large-layout {
+  background-color: var(--ui-action);
+  font-size: 1.5rem;
+  line-height: 1.333333;
+  color: var(--ui-on-action);
+}
+
+.is-hidden {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .detail-related-layout {
+    height: 20rem;
+  }
+}
+
+.cover-card-badge-large {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-top-right-radius: var(--cv-radius-sm);
+  vertical-align: middle;
+}
+
+.cv-detail-primary-actions .cv-detail-action {
+  flex: 0 1 16rem;
+}
+
+@media (max-width: 767.98px) {
+  .cv-detail-primary-actions .cv-detail-action {
+    flex-basis: 100%;
+  }
+}

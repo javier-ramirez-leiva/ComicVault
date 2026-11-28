@@ -10,6 +10,7 @@ import { AvatarUserComponent } from '../avatar-user/avatar-user.component';
   selector: 'app-avatar-dropdown',
   imports: [CommonModule, RouterModule, OutsideClickDirective, AvatarUserComponent],
   templateUrl: './avatar-dropdown.component.html',
+  styleUrl: './avatar-dropdown.component.less',
 })
 export class AvatarDropdownComponent {
   protected authService = inject(AuthService);

@@ -12,6 +12,7 @@ import { RouterModule } from '@angular/router';
   selector: 'app-log-history-table',
   imports: [CommonModule, RouterModule],
   templateUrl: './log-history-table.component.html',
+  styleUrl: './log-history-table.component.less',
 })
 export class LogHistoryTableComponent {
   @Input({ required: true }) logs!: Log[];

@@ -25,6 +25,7 @@ import { InputTextFormComponent } from '../input-text-form/input-text-form.compo
     InputTextFormComponent,
   ],
   templateUrl: './log-funnel-button.component.html',
+  styleUrl: './log-funnel-button.component.less',
 })
 export class LogFunnelButtonComponent {
   isDrawerOpen$ = new BehaviorSubject<boolean>(false);

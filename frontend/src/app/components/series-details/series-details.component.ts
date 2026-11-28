@@ -62,6 +62,7 @@ import { CanComponentDeactivate } from 'src/app/guard/unsaved-changes-guard.guar
     EditMetadataButtonComponent,
   ],
   templateUrl: './series-details.component.html',
+  styleUrl: './series-details.component.less',
 })
 @UntilDestroy()
 export class SeriesDetailsComponent implements OnInit, CanComponentDeactivate {

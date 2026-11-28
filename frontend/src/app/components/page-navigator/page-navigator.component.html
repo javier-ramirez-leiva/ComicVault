@@ -1,11 +1,11 @@
 <nav class="cv-pagination" aria-label="Pagination">
   <button type="button" class="cv-icon-control cv-pagination-button" [disabled]="page <= 1" (click)="previousPage()" aria-label="Previous page">
-    <svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <span>Previous</span>
   </button>
   <span class="cv-pagination-current" aria-current="page">Page {{ page }}</span>
   <button type="button" class="cv-icon-control cv-pagination-button" [disabled]="onlyBack" (click)="nextPage()" aria-label="Next page">
     <span>Next</span>
-    <svg class="size-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 </nav>

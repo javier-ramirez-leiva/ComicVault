@@ -64,6 +64,7 @@ import { History } from 'interfaces';
     HistoryTableComponent,
   ],
   templateUrl: './comic-database-details.component.html',
+  styleUrl: './comic-database-details.component.less',
 })
 @UntilDestroy()
 export class ComicDatabaseDetailsComponent implements OnInit, CanComponentDeactivate {

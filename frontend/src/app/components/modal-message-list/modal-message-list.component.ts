@@ -6,6 +6,7 @@ import { CrossModalComponent } from '../cross-modal/cross-modal.component';
   selector: 'app-modal-message-list',
   imports: [CrossModalComponent],
   templateUrl: './modal-message-list.component.html',
+  styleUrl: './modal-message-list.component.less',
 })
 export class ModalMessageListComponent implements ModalComponent<
   boolean,

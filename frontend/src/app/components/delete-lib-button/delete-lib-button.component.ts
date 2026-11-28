@@ -14,6 +14,7 @@ import { RouterService } from 'src/app/services/router.service';
   selector: 'app-delete-lib-button',
   imports: [],
   templateUrl: './delete-lib-button.component.html',
+  styleUrl: './delete-lib-button.component.less',
 })
 export class DeleteLibButtonComponent {
   @Input({ required: true }) mini: boolean = false;

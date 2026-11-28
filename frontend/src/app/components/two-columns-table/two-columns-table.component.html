@@ -1,30 +1,30 @@
 @if (rows.length > 0) {
   <div
-    [class.rounded-lg]="!modalMode"
-    class="relative overflow-x-auto shadow-md w-full h-fit rounded-lg"
+    [class.has-rounded-corners]="!modalMode"
+    class="scroll-area"
   >
     @if (formTable) {
       <table
         [formGroup]="formTable"
-        class="w-full text-sm text-left rtl:text-right text-table-text"
+        class="table-layout"
       >
         <tbody>
           @for (row of rows; track $index) {
             <tr
-              class="odd:bg-table-odd-background even:bg-table-even-background border-b border-table-border"
+              class="table-line"
             >
-              <th scope="row" class="px-6 py-4 font-medium text-table-title whitespace-nowrap">
+              <th scope="row" class="table-heading">
                 {{ row.title }}
               </th>
 
               @if (row.type === 'text') {
-                <td class="px-6 py-4">
+                <td class="table-cell">
                   {{ row.text | emptyToNA }}
                 </td>
               }
 
               @if (row.type === 'editable-text') {
-                <td class="px-6 py-4">
+                <td class="table-cell">
                   @if (!editMode) {
                     {{ row.text | emptyToNA }}
                   } @else {
@@ -37,7 +37,7 @@
               }
 
               @if (row.type === 'editable-number') {
-                <td class="px-6 py-4">
+                <td class="table-cell">
                   @if (!editMode) {
                     {{ row.number }}
                   } @else {
@@ -50,11 +50,11 @@
               }
 
               @if (row.type === 'routerLink') {
-                <td class="px-6 py-4">
+                <td class="table-cell">
                   @if (row.text.length > 0) {
                     <a
                       [routerLink]="row.routerLink"
-                      class="font-medium text-table-link hover:underline"
+                      class="link"
                     >
                       {{ row.text }}
                     </a>
@@ -65,9 +65,9 @@
               }
 
               @if (row.type === 'link') {
-                <td class="px-6 py-4">
+                <td class="table-cell">
                   @if (row.link.length > 0) {
-                    <a [href]="row.link" class="font-medium text-table-link hover:underline">
+                    <a [href]="row.link" class="link">
                       {{ row.link }}
                     </a>
                   } @else {
@@ -77,10 +77,10 @@
               }
 
               @if (row.type === 'editable-link') {
-                <td class="px-6 py-4">
+                <td class="table-cell">
                   @if (!editMode) {
                     @if (row.link.length > 0) {
-                      <a [href]="row.link" class="font-medium text-table-link hover:underline">
+                      <a [href]="row.link" class="link">
                         {{ row.link }}
                       </a>
                     } @else {
@@ -96,15 +96,15 @@
               }
 
               @if (row.type === 'image') {
-                <td class="px-6 py-4">
-                  <img [src]="row.src" [alt]="row.alt" class="relative w-12 h-12" />
+                <td class="table-cell">
+                  <img [src]="row.src" [alt]="row.alt" class="image" />
                 </td>
               }
 
               @if (row.type === 'chip') {
                 <td
                   scope="row"
-                  class="px-6 py-4 font-medium whitespace-nowrap flex items-center gap-2"
+                  class="table-cell-2"
                 >
                   <span
                     class="chip"
@@ -122,28 +122,28 @@
         </tbody>
       </table>
     } @else {
-      <table class="w-full text-sm text-left rtl:text-right text-table-text">
+      <table class="table-layout">
         <tbody>
           @for (row of rows; track $index) {
             <tr
-              class="odd:bg-table-odd-background even:bg-table-even-background border-b border-table-border"
+              class="table-line"
             >
-              <th scope="row" class="px-6 py-4 font-medium text-table-title whitespace-nowrap">
+              <th scope="row" class="table-heading">
                 {{ row.title }}
               </th>
 
               @if (row.type === 'text') {
-                <td class="px-6 py-4">
+                <td class="table-cell">
                   {{ row.text | emptyToNA }}
                 </td>
               }
 
               @if (row.type === 'routerLink') {
-                <td class="px-6 py-4">
+                <td class="table-cell">
                   @if (row.text.length > 0) {
                     <a
                       [routerLink]="row.routerLink"
-                      class="font-medium text-table-link hover:underline"
+                      class="link"
                     >
                       {{ row.text }}
                     </a>
@@ -154,9 +154,9 @@
               }
 
               @if (row.type === 'link') {
-                <td class="px-6 py-4">
+                <td class="table-cell">
                   @if (row.link.length > 0) {
-                    <a [href]="row.link" class="font-medium text-table-link hover:underline">
+                    <a [href]="row.link" class="link">
                       {{ row.link }}
                     </a>
                   } @else {
@@ -166,15 +166,15 @@
               }
 
               @if (row.type === 'image') {
-                <td class="px-6 py-4">
-                  <img [src]="row.src" [alt]="row.alt" class="relative w-12 h-12" />
+                <td class="table-cell">
+                  <img [src]="row.src" [alt]="row.alt" class="image" />
                 </td>
               }
 
               @if (row.type === 'chip') {
                 <td
                   scope="row"
-                  class="px-6 py-4 font-medium whitespace-nowrap flex items-center gap-2"
+                  class="table-cell-2"
                 >
                   <span
                     class="chip"

@@ -1,4 +1,4 @@
-<div class="fixed z-40 top-0 h-16 hidden md:flex lg:hidden items-center pl-2">
+<div class="container">
   <button
     (click)="setLeftMenuOpen(!leftMenuOpenTrigger$.value)"
     aria-controls="separator-sidebar"
@@ -6,8 +6,8 @@
     type="button"
     class="cv-icon-control"
   >
-    <span class="sr-only">Open sidebar</span>
-    <svg class="w-6 h-6 text-topBar-left-corner">
+    <span class="accessible-label">Open sidebar</span>
+    <svg class="icon">
       <use href="/assets/icons.svg#sidenav-collapser" />
     </svg>
   </button>
@@ -15,12 +15,12 @@
 
 @if (leftMenuOpen$ | async; as leftMenu) {
   @if (leftMenu === 'open') {
-    <button type="button" class="cv-tablet-backdrop fixed inset-0 z-[39] hidden md:block lg:hidden" aria-label="Close sidebar" (click)="setLeftMenuOpen(false)"></button>
+    <button type="button" class="cv-tablet-backdrop close-sidebar" aria-label="Close sidebar" (click)="setLeftMenuOpen(false)"></button>
   }
   <aside
-    id="separator-sidebar" class="cv-sidebar-shell fixed top-0 left-0 z-40 hidden md:block w-56 transition-transform -translate-x-full lg:translate-x-0"
+    id="separator-sidebar" class="cv-sidebar-shell separator-sidebar"
     [class.cv-sidebar-closed]="leftMenu !== 'open'"
-    [class.translate-x-0]="leftMenu === 'open'"
+    [class.is-sidebar-open]="leftMenu === 'open'"
     (keydown.escape)="setLeftMenuOpen(false)"
     appOutsideMenuClick
     (outsideClick)="setLeftMenuOpen(false)"
@@ -32,11 +32,11 @@
 <app-bottom-nav-menu></app-bottom-nav-menu>
 
 <app-top-bar></app-top-bar>
-<div class="cv-floating-actions fixed md:bottom-8 right-2 z-40">
+<div class="cv-floating-actions floating-actions-layout">
   <app-multi-select></app-multi-select>
 </div>
 
-<div class="lg:ml-56 bg-background min-h-screen h-full relative items-center">
+<div class="container-2">
   <app-modal-container></app-modal-container>
   @if (blurMaskService.active) {
     <app-blur-mask></app-blur-mask>
@@ -44,10 +44,10 @@
   <router-outlet></router-outlet>
   <app-processing-notification-grid
     [processingNotifications$]="notifierService.getProcessingNotifications$()"
-    class="pt-2 z-50 pr-10 top-0 right-0 fixed transform"
+    class="processing-notification-grid-placement"
   ></app-processing-notification-grid>
   <app-notification-grid
     [notifications$]="notifierService.getNotifications$()"
-    class="pt-2 z-50 top-0 left-1/2 fixed transform -translate-x-1/2 flex flex-col gap-8"
+    class="notification-grid-placement"
   />
 </div>

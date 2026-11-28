@@ -1,0 +1,153 @@
+/* Shared account styles. Theme values are defined in ../styles.css. */
+
+.cv-account-page {
+  color: var(--ui-text);
+  min-width: 0;
+}
+
+.cv-account-panel {
+  min-width: 0;
+  background: var(--ui-surface);
+  border: 1px solid var(--ui-border);
+  border-radius: 0.85rem;
+}
+
+.cv-account-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.cv-account-panel-header > div {
+  min-width: 0;
+}
+
+.cv-account-panel-header h2 {
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.cv-account-panel-header p {
+  color: var(--ui-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.cv-account-list {
+  min-width: 0;
+}
+
+.cv-account-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+}
+
+.cv-account-row + .cv-account-row {
+  border-top: 1px solid var(--ui-border);
+}
+
+.cv-account-identity,
+.cv-account-meta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.cv-account-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: var(--cv-control-size);
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--cv-navigation-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.3;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cv-account-action svg {
+  flex-shrink: 0;
+}
+
+.cv-account-action:hover {
+  background: var(--ui-hover);
+}
+
+.cv-account-primary {
+  background: var(--ui-action);
+  color: var(--ui-on-action);
+  border-color: transparent;
+}
+
+.cv-account-primary:hover {
+  background: var(--ui-action-hover);
+}
+
+.cv-account-danger {
+  color: var(--ui-danger);
+}
+
+.cv-account-danger:hover {
+  background: var(--ui-danger-soft);
+}
+
+.cv-account-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--ui-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 767.98px) {
+  .cv-account-panel-header {
+    padding: 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .cv-account-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.65rem;
+    padding: 0.85rem;
+  }
+
+  .cv-account-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .cv-account-actions > .cv-account-action {
+    flex: 1 1 auto;
+  }
+
+  .cv-account-panel-header {
+    flex-wrap: wrap;
+  }
+
+  .cv-account-panel-header > div {
+    flex: 1 1 12rem;
+  }
+}

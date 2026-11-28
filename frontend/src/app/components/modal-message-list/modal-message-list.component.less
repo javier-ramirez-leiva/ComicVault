@@ -1,0 +1,15 @@
+/* modal message list component. Shared primitives and theme tokens live in src/styles. */
+
+.cv-dialog-list {
+  list-style: disc;
+  margin: 0;
+  padding: 0.75rem 0.85rem 0.75rem 2rem;
+  background: var(--ui-raised);
+  border: 1px solid var(--ui-border);
+  border-radius: var(--cv-navigation-radius);
+  line-height: 1.5;
+}
+
+.cv-dialog-list li + li {
+  margin-top: 0.5rem;
+}

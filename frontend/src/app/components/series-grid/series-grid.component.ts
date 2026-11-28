@@ -7,6 +7,7 @@ import { Observable } from 'rxjs';
   selector: 'app-series-grid',
   imports: [SeriesComponent],
   templateUrl: './series-grid.component.html',
+  styleUrl: './series-grid.component.less',
 })
 export class SeriesGridComponent {
   @Input() public series!: Series[];

@@ -19,6 +19,7 @@ import { DigitInputFormComponent } from '../digit-input-form/digit-input-form.co
     DigitInputFormComponent,
   ],
   templateUrl: './two-columns-table.component.html',
+  styleUrl: './two-columns-table.component.less',
 })
 export class TwoColumnsTableComponent {
   @Input({ required: true }) rows: Row[] = [];

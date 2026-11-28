@@ -12,6 +12,7 @@ import { RouterService } from 'src/app/services/router.service';
   selector: 'app-clean-lib-button',
   imports: [],
   templateUrl: './clean-lib-button.component.html',
+  styleUrl: './clean-lib-button.component.less',
 })
 export class CleanLibButtonComponent {
   @Input({ required: true }) mini: boolean = false;

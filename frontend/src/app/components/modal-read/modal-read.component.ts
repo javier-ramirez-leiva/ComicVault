@@ -7,6 +7,7 @@ import { CrossModalComponent } from '../cross-modal/cross-modal.component';
   selector: 'app-modal-read',
   imports: [RadioButtonInputComponent, CrossModalComponent],
   templateUrl: './modal-read.component.html',
+  styleUrl: './modal-read.component.less',
 })
 export class ModalReadComponent implements ModalComponent<ReadOption, undefined> {
   close!: (response?: ReadOption) => void;

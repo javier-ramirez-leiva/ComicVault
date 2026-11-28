@@ -1,0 +1,19 @@
+/* input color component. Shared primitives and theme tokens live in src/styles. */
+
+.color {
+  display: block;
+  height: 2.5rem;
+  width: 3.5rem;
+  cursor: pointer;
+  border-radius: var(--cv-radius-lg);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-control-border);
+  background-color: var(--ui-surface);
+  padding: 0.25rem;
+}
+
+.color:disabled {
+  pointer-events: none;
+  opacity: 50%;
+}

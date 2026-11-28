@@ -27,6 +27,7 @@ export type ModalUsersComponentInput = {
     InputColorComponent,
   ],
   templateUrl: './modal-users.component.html',
+  styleUrl: './modal-users.component.less',
 })
 export class ModalUsersComponent
   implements

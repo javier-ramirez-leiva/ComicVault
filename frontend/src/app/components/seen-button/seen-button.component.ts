@@ -10,6 +10,7 @@ import { resetRouteCache } from 'src/app/strategy_providers/custom-reuse-strateg
   selector: 'app-seen-button',
   imports: [],
   templateUrl: './seen-button.component.html',
+  styleUrl: './seen-button.component.less',
 })
 export class SeenButtonComponent {
   private readonly comicsService = inject(ComicsService);

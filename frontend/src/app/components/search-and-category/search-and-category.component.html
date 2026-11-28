@@ -1,6 +1,6 @@
 @if (catergoryAndSearch$ | async; as catergoryAndSearch) {
-  <div class="flex items-center w-full gap-1 sm:gap-2">
-    <div class="flex-1 min-w-0">
+  <div class="row">
+    <div class="container">
       <app-search-input
         [searchButton]="false"
         (queryChange)="onQueryChange($event)"
@@ -9,7 +9,7 @@
       ></app-search-input>
     </div>
     <app-trending-button
-      class="ml-auto"
+      class="trending-button-placement"
       [category]="catergoryAndSearch.category"
       (categoryChange)="onCategoryChange($event)"
     ></app-trending-button>

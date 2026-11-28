@@ -7,6 +7,7 @@ import { resetRouteCache } from 'src/app/strategy_providers/custom-reuse-strateg
   selector: 'app-tag-chip',
   imports: [],
   templateUrl: './tag-chip.component.html',
+  styleUrl: './tag-chip.component.less',
 })
 export class TagChipComponent {
   @Input({ required: true }) tag!: Tag;

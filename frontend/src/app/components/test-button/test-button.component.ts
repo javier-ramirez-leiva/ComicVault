@@ -9,6 +9,7 @@ import { HttpResponseError } from 'interfaces';
   selector: 'app-test-button',
   imports: [],
   templateUrl: './test-button.component.html',
+  styleUrl: './test-button.component.less',
 })
 @UntilDestroy()
 export class TestButtonComponent implements OnInit {

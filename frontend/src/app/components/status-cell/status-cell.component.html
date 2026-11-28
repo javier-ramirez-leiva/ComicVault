@@ -1,15 +1,15 @@
 @if (comic.readStatus) {
-  <span class="inline-flex items-center gap-2 whitespace-nowrap">
+  <span class="label">
     <span class="chip chip-success">READ</span>
   </span>
 }
 @if (!comic.readStatus && comic.pageStatus === 0) {
-  <span class="inline-flex items-center gap-2 whitespace-nowrap">
+  <span class="label">
     <span class="chip chip-warning">NEW</span>
   </span>
 }
 @if (!comic.readStatus && comic.pageStatus > 0) {
-  <span class="inline-flex items-center gap-2 whitespace-nowrap">
+  <span class="label">
     <span>{{ comic.pageStatus }} / {{ comic.pages }}</span>
   </span>
 }

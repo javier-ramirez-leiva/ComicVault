@@ -1,0 +1,53 @@
+/* avatar user component. Shared primitives and theme tokens live in src/styles. */
+
+.account-avatar-layout {
+  position: relative;
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.account-menu {
+  position: relative;
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.label {
+  font-size: 1.125rem;
+  line-height: 1.555556;
+  font-weight: 400;
+  color: var(--ui-on-action);
+}
+
+.label-2 {
+  font-weight: 500;
+  color: var(--ui-on-action);
+}
+
+:host:has(.cv-account-avatar) {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  font-weight: 550;
+}
+
+.cv-account-avatar {
+  flex-shrink: 0;
+}
+
+.cv-avatar-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

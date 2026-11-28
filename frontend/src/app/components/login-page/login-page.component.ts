@@ -15,6 +15,7 @@ import { InputTextComponent } from '../input-text/input-text.component';
   selector: 'app-login-page',
   imports: [ComicvaultLogoComponent, FormsModule, InputTextComponent],
   templateUrl: './login-page.component.html',
+  styleUrl: './login-page.component.less',
 })
 export class LoginPageComponent implements OnInit {
   authService: AuthService = inject(AuthService);

@@ -42,6 +42,7 @@ import { PageNavigatorComponent } from '../page-navigator/page-navigator.compone
     PageNavigatorComponent,
   ],
   templateUrl: './search-page.component.html',
+  styleUrl: './search-page.component.less',
 })
 export class SearchPageComponent implements OnInit {
   protected comics$ = new BehaviorSubject<ComicsSearch[] | undefined>(undefined);

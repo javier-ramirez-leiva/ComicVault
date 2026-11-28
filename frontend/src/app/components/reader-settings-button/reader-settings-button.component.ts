@@ -13,6 +13,7 @@ import { ComicsDatabase } from 'interfaces';
   selector: 'app-reader-settings-button',
   imports: [],
   templateUrl: './reader-settings-button.component.html',
+  styleUrl: './reader-settings-button.component.less',
 })
 @UntilDestroy()
 export class ReaderSettingsButtonComponent {

@@ -4,6 +4,7 @@ import { Component, EventEmitter, Input, Output, input } from '@angular/core';
   selector: 'app-page-navigator',
   imports: [],
   templateUrl: './page-navigator.component.html',
+  styleUrl: './page-navigator.component.less',
 })
 export class PageNavigatorComponent {
   @Output() pageChange = new EventEmitter<number>();

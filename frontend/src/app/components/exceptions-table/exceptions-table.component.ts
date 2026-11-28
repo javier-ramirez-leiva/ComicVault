@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
   selector: 'app-exceptions-table',
   imports: [CommonModule],
   templateUrl: './exceptions-table.component.html',
+  styleUrl: './exceptions-table.component.less',
 })
 export class ExceptionsTableComponent {
   @Input({ required: true }) exceptions!: Exception[];

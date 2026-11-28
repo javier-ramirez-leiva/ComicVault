@@ -135,7 +135,7 @@
           label="Dark mode"
         ></app-boolean-slider>
         <fieldset class="cv-settings-group">
-          <legend class="mb-2 text-sm font-medium text-generic-text">Color theme</legend>
+          <legend class="container">Color theme</legend>
           <div class="cv-palette-grid">
             @for (palette of darkModeService.palettes; track palette.id) {
               <label class="cv-palette-option" [attr.data-preview-palette]="palette.id">
@@ -226,7 +226,7 @@
       <div id="settings-showComicProviders" [hidden]="!showComicProviders">
       <div class="cv-settings-panel">
         <div>
-          <h2 class="text-lg text-generic-text mb-2">GetComics</h2>
+          <h2 class="heading">GetComics</h2>
           <div class="cv-settings-provider">
             <app-input-text
               [(value)]="getcomicsBaseUrl"
@@ -362,7 +362,7 @@
               (click)="displayServerInfo()"
             >
               <svg
-                class="w-5 h-5 me-2 -ms-1"
+                class="icon"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -384,7 +384,7 @@
               routerLink="jobs"
             >
               <svg
-                class="w-5 h-5 me-2 -ms-1"
+                class="icon"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -406,7 +406,7 @@
               routerLink="logs"
             >
               <svg
-                class="w-5 h-5 me-2 -ms-1"
+                class="icon"
                 aria-hidden="true"
                 xmlns="http://www.w3.org/2000/svg"
                 width="24"
@@ -433,7 +433,7 @@
                 viewBox="0 0 24 24"
                 stroke-width="1.5"
                 stroke="currentColor"
-                class="size-5 me-2 -ms-1"
+                class="icon"
               >
                 <path
                   stroke-linecap="round"

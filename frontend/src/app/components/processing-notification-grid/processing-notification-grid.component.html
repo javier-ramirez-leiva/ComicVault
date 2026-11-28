@@ -1,4 +1,4 @@
-<div class="flex flex-col gap-8">
+<div class="column">
   @for (processingNotification of processingNotifications$ | async; track processingNotification) {
     <app-processing-notification
       [processingNotification]="processingNotification"

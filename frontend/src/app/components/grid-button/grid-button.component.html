@@ -2,7 +2,7 @@
   [attr.title]="(gridService.gridOptionActivePage$ | async) ? 'Switch to table view' : 'Switch to grid view'" class="cv-icon-control" (click)="toggleGrid()">
   @if (gridService.gridOptionActivePage$ | async) {
     <svg
-      class="w-6 h-6 text-generic-text"
+      class="icon"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       width="24"
@@ -20,7 +20,7 @@
     </svg>
   } @else {
     <svg
-      class="w-6 h-6 text-generic-text"
+      class="icon"
       aria-hidden="true"
       xmlns="http://www.w3.org/2000/svg"
       width="24"

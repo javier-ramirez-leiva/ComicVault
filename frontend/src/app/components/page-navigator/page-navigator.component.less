@@ -1,0 +1,47 @@
+/* page navigator component. Shared primitives and theme tokens live in src/styles. */
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.cv-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-block: 0.75rem;
+}
+
+.cv-pagination .cv-pagination-button {
+  width: auto;
+  padding-inline: 0.8rem;
+  gap: 0.35rem;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 0.875rem;
+}
+
+.cv-pagination .cv-pagination-button:not(:disabled):hover {
+  background: var(--ui-hover);
+}
+
+.cv-pagination .cv-pagination-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cv-pagination-current {
+  color: var(--ui-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-inline: 0.5rem;
+}
+
+@media (max-width: 359px) {
+  .cv-pagination .cv-pagination-button span {
+    display: none;
+  }
+}

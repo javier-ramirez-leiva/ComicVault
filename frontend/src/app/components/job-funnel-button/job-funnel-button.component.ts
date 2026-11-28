@@ -23,6 +23,7 @@ import { DateTextFormComponent } from '../date-text-form/date-text-form.componen
     DateTextFormComponent,
   ],
   templateUrl: './job-funnel-button.component.html',
+  styleUrl: './job-funnel-button.component.less',
 })
 export class JobFunnelButtonComponent implements OnInit {
   isDrawerOpen$ = new BehaviorSubject<boolean>(false);

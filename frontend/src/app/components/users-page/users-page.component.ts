@@ -16,6 +16,7 @@ import { AvatarUserComponent } from '../avatar-user/avatar-user.component';
   selector: 'app-users-page',
   imports: [CommonModule, RouterModule, AvatarUserComponent],
   templateUrl: './users-page.component.html',
+  styleUrl: './users-page.component.less',
 })
 @UntilDestroy()
 export class UsersPageComponent {

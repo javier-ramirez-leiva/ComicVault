@@ -5,6 +5,7 @@ import { CrossModalComponent } from '../cross-modal/cross-modal.component';
   selector: 'app-modal-details-top',
   imports: [CrossModalComponent],
   templateUrl: './modal-details-top.component.html',
+  styleUrl: './modal-details-top.component.less',
 })
 export class ModalDetailsTopComponent {
   @Input({ required: true }) title!: string;

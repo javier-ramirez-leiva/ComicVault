@@ -1,0 +1,3 @@
+/* Shared loading animations. */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 50% { opacity: 0.5; } }

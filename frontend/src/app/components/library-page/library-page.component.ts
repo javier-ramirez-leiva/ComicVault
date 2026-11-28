@@ -26,6 +26,7 @@ import { ActivatedRoute } from '@angular/router';
     SeriesTableComponent,
   ],
   templateUrl: './library-page.component.html',
+  styleUrl: './library-page.component.less',
 })
 export class LibraryPageComponent implements OnInit {
   contentSeries: boolean = false;

@@ -28,6 +28,7 @@ export type ReaderSettings = {
     HideRolesDirective,
   ],
   templateUrl: './modal-reader-settings.component.html',
+  styleUrl: './modal-reader-settings.component.less',
 })
 @UntilDestroy()
 export class ModalReaderSettings

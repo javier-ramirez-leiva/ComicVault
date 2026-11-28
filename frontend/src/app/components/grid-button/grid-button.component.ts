@@ -6,6 +6,7 @@ import { GridService } from 'services';
   selector: 'app-grid-button',
   imports: [CommonModule],
   templateUrl: './grid-button.component.html',
+  styleUrl: './grid-button.component.less',
 })
 export class GridButtonComponent {
   protected readonly gridService = inject(GridService);

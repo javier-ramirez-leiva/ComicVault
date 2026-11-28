@@ -5,6 +5,7 @@ import { ComicsDatabase } from 'interfaces';
   selector: 'app-status-cell',
   imports: [],
   templateUrl: './status-cell.component.html',
+  styleUrl: './status-cell.component.less',
 })
 export class StatusCellComponent {
   @Input({ required: true }) comic!: ComicsDatabase;

@@ -1,0 +1,55 @@
+/* funnel button component. Shared primitives and theme tokens live in src/styles. */
+
+.container-2 {
+  width: 100%;
+}
+
+.container-3 {
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+:where(.container > :not(:last-child)) {
+  margin-block-start: 0;
+  margin-block-end: 0.5rem;
+}
+
+.comicsortattribute {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+  width: 100%;
+  cursor: pointer;
+}
+
+.heading {
+  line-height: 1.5;
+}
+
+.description {
+  margin-bottom: 0.5rem;
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.428571;
+  font-weight: 500;
+  color: var(--ui-text);
+}
+
+.filter-fields-layout {
+  color: var(--ui-text);
+}
+
+.is-hidden {
+  display: none;
+}
+
+.is-drawer-open {
+  translate: 0;
+}
+
+.is-drawer-closed {
+  translate: 100%;
+}

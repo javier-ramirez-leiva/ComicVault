@@ -13,6 +13,7 @@ import {
   selector: 'app-radio-button-input',
   imports: [],
   templateUrl: './radio-button-input.component.html',
+  styleUrl: './radio-button-input.component.less',
 })
 export class RadioButtonInputComponent implements AfterViewInit {
   @Input({ required: true }) label: string = '';

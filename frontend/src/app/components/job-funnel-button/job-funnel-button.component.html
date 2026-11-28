@@ -4,13 +4,13 @@
   (funnelButtonClicked)="onOpenDrawer()"
 ></app-right-panel-funnel-button>
 <button type="button" class="right-panel-mask" aria-label="Close filters" tabindex="-1"
-  [class.hidden]="!(isDrawerOpen$ | async)" (click)="onCloseDrawer()"></button>
+  [class.is-hidden]="!(isDrawerOpen$ | async)" (click)="onCloseDrawer()"></button>
 <div id="job-funnel-button-panel" role="dialog" aria-label="Job filters"
   [attr.inert]="(isDrawerOpen$ | async) ? null : ''"
-  class="right-panel-container bg-right-panel-background"
+  class="right-panel-container job-funnel-button-panel"
   [ngClass]="{
-    'translate-x-full': !(isDrawerOpen$ | async),
-    '-translate-x-0': (isDrawerOpen$ | async),
+    'is-drawer-closed': !(isDrawerOpen$ | async),
+    'is-drawer-open': (isDrawerOpen$ | async),
   }"
 >
   <app-right-panel-title title="Job filters" (onCloseClick)="onCloseDrawer()"></app-right-panel-title>
@@ -19,15 +19,15 @@
     [formGroup]="form"
     class="cv-filter-form"
   >
-    <div class="cv-filter-fields text-right-panel-text">
+    <div class="cv-filter-fields filter-fields-layout">
       <!-- Sort -->
-      <div class="space-y-2">
-        <h6 class="text-base font-medium">Sort</h6>
+      <div class="container">
+        <h6 class="heading">Sort</h6>
         <div>
           <select
             id="jobSortAttribute"
             formControlName="jobSortAttribute"
-            class="w-full pr-8 mt-2 mb-4 cursor-pointer"
+            class="jobsortattribute"
           >
             @for (sortAttribute of jobSortAttributes; track $index) {
               <option
@@ -45,9 +45,9 @@
         </div>
       </div>
       <!-- Username -->
-      <div class="space-y-2">
-        <h6 class="text-base font-medium">Users</h6>
-        <select id="username" formControlName="username" class="w-full min-w-0 cursor-pointer">
+      <div class="container">
+        <h6 class="heading">Users</h6>
+        <select id="username" formControlName="username" class="username">
           <option [value]="''" [selected]="form.get('username')?.value === ''">All</option>
           @for (user of users; track $index) {
             <option [value]="user" [selected]="user === form.get('username')?.value">
@@ -58,39 +58,39 @@
       </div>
 
       <!-- Types -->
-      <div class="space-y-2" formGroupName="types">
-        <h6 class="text-base font-medium">Types</h6>
-        <div class="flex items-center">
+      <div class="container" formGroupName="types">
+        <h6 class="heading">Types</h6>
+        <div class="row">
           <app-boolean-slider-form
             formControlName="download"
             label="Download"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="downloadList"
             label="Download List"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="delete"
             label="Delete"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="scanLib"
             label="Scan Library"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="cleanLib"
             label="Clean Library"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="deleteLib"
             label="Delete Library"
@@ -99,24 +99,24 @@
       </div>
 
       <!-- Status -->
-      <div class="space-y-2" formGroupName="status">
-        <h6 class="text-base font-medium">Status</h6>
-        <div class="flex items-center">
+      <div class="container" formGroupName="status">
+        <h6 class="heading">Status</h6>
+        <div class="row">
           <app-boolean-slider-form
             formControlName="onGoing"
             label="On Going"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="completed"
             label="Completed"
           ></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form formControlName="error" label="Error"></app-boolean-slider-form>
         </div>
-        <div class="flex items-center">
+        <div class="row">
           <app-boolean-slider-form
             formControlName="interrupted"
             label="Interrupted"
@@ -125,16 +125,16 @@
       </div>
 
       <!-- Date -->
-      <div class="space-y-2">
-        <h6 class="text-base font-medium">Date</h6>
-        <div class="min-w-0">
+      <div class="container">
+        <h6 class="heading">Date</h6>
+        <div class="container-2">
           <app-date-text-form
             id="date-start"
             title="From"
             formControlName="dateStart"
           ></app-date-text-form>
         </div>
-        <div class="min-w-0">
+        <div class="container-2">
           <app-date-text-form
             id="date-end"
             title="To"

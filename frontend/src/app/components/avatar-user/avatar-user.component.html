@@ -1,9 +1,9 @@
 @if (size === 'small') {
   <div
-    class="relative inline-flex items-center justify-center size-8 overflow-hidden rounded-full cv-account-avatar"
+    class="cv-account-avatar account-avatar-layout"
     [ngStyle]="{ 'background-color': color }"
   >
-    <span class="font-normal text-lg text-button-avatar-text">{{ username.charAt(0).toUpperCase() }}</span>
+    <span class="label">{{ username.charAt(0).toUpperCase() }}</span>
   </div>
   <span class="cv-avatar-name">{{ username }}</span>
 }
@@ -11,12 +11,12 @@
   <button
     aria-label="Account menu"
     type="button"
-    class="relative inline-flex items-center justify-center w-11 h-11 overflow-hidden rounded-full cursor-pointer"
+    class="account-menu"
     [ngStyle]="{ 'background-color': color }"
     (click)="onClickHandler()"
   >
     @if (username) {
-      <span class="font-medium text-button-avatar-text">
+      <span class="label-2">
         {{ username.charAt(0).toUpperCase() }}
       </span>
     }

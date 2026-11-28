@@ -1,0 +1,22 @@
+/* help button component. Shared primitives and theme tokens live in src/styles. */
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.cv-help-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cv-control-size);
+  height: var(--cv-control-size);
+  border-radius: var(--cv-navigation-radius);
+  background: transparent;
+  color: var(--ui-muted);
+}
+
+.cv-help-control:hover {
+  background: var(--ui-hover);
+  color: var(--ui-accent);
+}

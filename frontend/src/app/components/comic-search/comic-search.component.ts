@@ -22,6 +22,7 @@ import { distinctUntilValueChanged } from 'src/app/utils/rsjx-operators';
   selector: 'app-comic-search',
   imports: [CoverCardComponent, CommonModule],
   templateUrl: './comic-search.component.html',
+  styleUrl: './comic-search.component.less',
 })
 export class ComicSearchComponent {
   @Input({ required: true }) public comic!: ComicsSearch;

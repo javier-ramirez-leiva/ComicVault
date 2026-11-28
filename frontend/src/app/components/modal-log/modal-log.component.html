@@ -1,7 +1,7 @@
 <div class="cv-dialog cv-dialog-wide" role="dialog" aria-label="Log details">
   <app-modal-details-top title="Log Details" (closeModal)="close()"></app-modal-details-top>
   <div class="cv-dialog-body">
-    <app-two-columns-table class="w-full" [modalMode]="true" [rows]="rows"></app-two-columns-table>
+    <app-two-columns-table class="two-columns-table-placement" [modalMode]="true" [rows]="rows"></app-two-columns-table>
   </div>
   <div class="cv-dialog-actions">
     @if (comicUrl) {

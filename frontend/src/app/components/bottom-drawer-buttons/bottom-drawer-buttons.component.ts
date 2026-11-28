@@ -5,6 +5,7 @@ import { BottomDrawerButtonComponent } from '../bottom-drawer-button/bottom-draw
   selector: 'app-bottom-drawer-buttons',
   imports: [BottomDrawerButtonComponent],
   templateUrl: './bottom-drawer-buttons.component.html',
+  styleUrl: './bottom-drawer-buttons.component.less',
 })
 export class BottomDrawerButtonsComponent {
   @Input({ required: true }) open!: boolean;

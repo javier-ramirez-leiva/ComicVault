@@ -10,6 +10,7 @@ import { notNullOrUndefined } from 'src/app/utils/rsjx-operators';
   selector: 'app-comic-search-with-download',
   imports: [CoverCardComponent],
   templateUrl: './comic-search-with-download.component.html',
+  styleUrl: './comic-search-with-download.component.less',
 })
 export class ComicSearchWithDownloadComponent implements OnInit {
   @Input({ required: true }) public comic!: ComicsSearch;

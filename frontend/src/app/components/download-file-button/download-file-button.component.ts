@@ -9,6 +9,7 @@ import { DownloadService } from 'services';
   selector: 'app-download-file-button',
   imports: [],
   templateUrl: './download-file-button.component.html',
+  styleUrl: './download-file-button.component.less',
 })
 export class DownloadFileButtonComponent {
   @Input() comic!: ComicsDatabase | null;

@@ -7,6 +7,7 @@ import { ConfigURLService } from 'services';
   selector: 'app-comic-database',
   imports: [CoverCardComponent],
   templateUrl: './comic-database.component.html',
+  styleUrl: './comic-database.component.less',
 })
 export class ComicDatabaseComponent {
   @Input({ required: false }) public highlight: boolean = false;

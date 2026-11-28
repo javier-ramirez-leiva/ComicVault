@@ -1,0 +1,119 @@
+/* Shared number input appearance. */
+.stepper-layout {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.decrease-value {
+  height: 2.75rem;
+  cursor: pointer;
+  border-start-start-radius: var(--cv-radius-lg);
+  border-end-start-radius: var(--cv-radius-lg);
+  border-style: solid;
+  border-width: 1px;
+}
+.increase-value {
+  height: 2.75rem;
+  cursor: pointer;
+  border-start-end-radius: var(--cv-radius-lg);
+  border-end-end-radius: var(--cv-radius-lg);
+  border-style: solid;
+  border-width: 1px;
+}
+.no-arrows-layout {
+  display: block;
+  height: 2.75rem;
+  width: 100%;
+  border-style: solid;
+  border-width: 1px;
+  padding-block: 0.625rem;
+  text-align: center;
+  font-size: var(--cv-field-font-size);
+  line-height: 1.428571;
+  color: var(--ui-text);
+}
+.icon {
+  height: 0.75rem;
+  width: 0.75rem;
+  color: var(--ui-text);
+}
+.no-arrows-layout::placeholder {
+  color: var(--ui-muted);
+}
+.decrease-value:focus {
+  box-shadow: 0 0 0 2px var(--ui-focus);
+}
+.increase-value:focus {
+  box-shadow: 0 0 0 2px var(--ui-focus);
+}
+.decrease-value:focus:not(:focus-visible),
+.increase-value:focus:not(:focus-visible) {
+  outline-style: none;
+}
+
+@media (forced-colors: active) {
+  .decrease-value:focus:not(:focus-visible) {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+
+  .increase-value:focus:not(:focus-visible) {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+}
+
+.cv-stepper input:focus {
+  border-color: var(--ui-accent);
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 1px;
+}
+
+.cv-stepper {
+  width: 100%;
+}
+
+.cv-stepper button {
+  width: var(--cv-control-size);
+  min-width: var(--cv-control-size);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--ui-raised);
+  border-color: var(--ui-control-border);
+}
+
+.cv-stepper button:hover {
+  background: var(--ui-hover);
+}
+
+.cv-stepper input {
+  min-width: 0;
+  border-inline: 0;
+  background: var(--ui-surface);
+  border-color: var(--ui-control-border);
+}
+
+.cv-stepper .no-arrows::-webkit-outer-spin-button,
+.cv-stepper .no-arrows::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.cv-stepper .no-arrows {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.cv-stepper button {
+  flex-shrink: 0;
+}
+
+.cv-stepper button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 767.98px) {
+  .cv-stepper input { font-size: 16px; }
+}

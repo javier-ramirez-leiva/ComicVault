@@ -6,23 +6,23 @@
           <li>
             <button #image type="button" class="cv-dialog-page" [class.cv-dialog-page-selected]="index === page" [attr.aria-pressed]="index === page" (click)="updatePage(index)">
               @if (!imageErrors[index]) {
-                <div class="flex items-center h-full">
+                <div class="row">
                   <img
                     [src]="pagesURL + index" [alt]="'Page ' + index"
-                    class="border-cover-card-active-border"
-                    [class.border-4]="index === page"
+                    class="image"
+                    [class.has-thick-border]="index === page"
                     (error)="imageErrors[index] = true"
                   />
                 </div>
               } @else {
                 <div
-                  class="h-full aspect-[3/5] border-cover-card-active-border font-extrabold text-2xl flex justify-center items-center bg-background text-generic-text"
-                  [class.border-4]="index === page"
+                  class="row-2"
+                  [class.has-thick-border]="index === page"
                 >
                   {{ index }}
                 </div>
               }
-              <div class="text-generic-text mt-2">{{ index }}</div>
+              <div class="container">{{ index }}</div>
             </button>
           </li>
         }

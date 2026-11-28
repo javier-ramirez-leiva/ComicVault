@@ -5,6 +5,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   selector: 'app-two-choices-chip',
   imports: [CommonModule],
   templateUrl: './two-choices-chip.component.html',
+  styleUrl: './two-choices-chip.component.less',
 })
 export class TwoChoicesChipComponent {
   @Input({ required: false }) value: boolean = false;

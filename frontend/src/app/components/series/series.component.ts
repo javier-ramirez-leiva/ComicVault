@@ -7,6 +7,7 @@ import { ConfigURLService } from 'services';
   selector: 'app-series',
   imports: [CoverCardComponent],
   templateUrl: './series.component.html',
+  styleUrl: './series.component.less',
 })
 export class SeriesComponent implements OnInit {
   @Input() public series!: Series;

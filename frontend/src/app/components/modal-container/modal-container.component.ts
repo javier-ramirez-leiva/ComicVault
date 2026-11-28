@@ -9,6 +9,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   selector: 'app-modal-container',
   imports: [CommonModule],
   templateUrl: './modal-container.component.html',
+  styleUrl: './modal-container.component.less',
 })
 export class ModalContainerComponent implements OnInit, AfterViewInit {
   protected readonly modalService = inject(ModalService);

@@ -25,6 +25,7 @@ import { ActivatedRoute, Router } from '@angular/router';
     DateTextFormComponent,
   ],
   templateUrl: './funnel-button-history.component.html',
+  styleUrl: './funnel-button-history.component.less',
 })
 export class FunnelButtonHistoryComponent implements AfterViewInit {
   isDrawerOpen$ = new BehaviorSubject<boolean>(false);

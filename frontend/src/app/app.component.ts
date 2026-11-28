@@ -7,6 +7,7 @@ import { delay, map, Observable } from 'rxjs';
   selector: 'app-root',
   imports: [SideNavMenuComponent, CommonModule, LoadingSpinnerPageComponent],
   templateUrl: './app.component.html',
+  styleUrl: './app.component.less',
 })
 export class AppComponent {
   loggedIn: boolean | undefined = undefined;

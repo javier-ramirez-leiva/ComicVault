@@ -1,0 +1,126 @@
+/* Shared dialogs styles. Theme values are defined in ../styles.css. */
+
+.cv-dialog {
+  --cv-dialog-padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 30rem;
+  max-height: calc( 100dvh - max(1rem, env(safe-area-inset-top, 0px)) - max(1rem, env(safe-area-inset-bottom, 0px)) );
+  margin-inline: auto;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
+  border-radius: 0.85rem;
+  box-shadow: var(--cv-menu-shadow);
+  overflow: hidden;
+  text-align: start;
+}
+
+.cv-dialog-wide {
+  max-width: 48rem;
+}
+
+.cv-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem var(--cv-dialog-padding);
+  border-bottom: 1px solid var(--ui-border);
+  flex-shrink: 0;
+}
+
+.cv-dialog-header h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cv-dialog-header app-cross-modal {
+  flex-shrink: 0;
+  display: flex;
+}
+
+.cv-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: var(--cv-dialog-padding);
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.cv-dialog-message {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  text-align: start;
+  color: var(--ui-text);
+}
+
+.cv-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem var(--cv-dialog-padding);
+  border-top: 1px solid var(--ui-border);
+  flex-shrink: 0;
+}
+
+.cv-dialog-actions .button-text {
+  min-width: 5.5rem;
+}
+
+.cv-dialog-actions .button-deactivated {
+  border: 1px solid var(--ui-border);
+}
+
+.cv-dialog-fields {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.cv-dialog-field,
+.cv-dialog-option {
+  min-width: 0;
+  width: 100%;
+}
+
+.cv-dialog form > .cv-dialog-field {
+  margin-top: 1rem;
+}
+
+.cv-dialog-fields > .cv-dialog-field {
+  margin-top: 0;
+}
+
+select.cv-text-input {
+  min-height: var(--cv-control-size);
+  max-width: 100%;
+}
+
+@media (max-width: 767.98px) {
+  .cv-dialog {
+    --cv-dialog-padding: 1rem;
+  }
+
+  .cv-dialog-actions > button {
+    flex: 1 1 8rem;
+  }
+
+  .cv-dialog input:not([type='radio']):not([type='checkbox']),
+  .cv-dialog select {
+    font-size: 16px;
+  }
+}

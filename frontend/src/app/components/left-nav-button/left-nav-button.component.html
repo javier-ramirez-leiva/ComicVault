@@ -1,8 +1,8 @@
 <a
   [ngClass]="{
-    'bg-nav-menu-button-active': (activePageService.activePage$ | async) === activeRoute,
+    'is-active': (activePageService.activePage$ | async) === activeRoute,
   }"
-  class="flex items-center left-menu-button group"
+  class="left-menu-button left-menu-button-layout"
   [attr.aria-current]="(activePageService.activePage$ | async) === activeRoute ? 'page' : null"
   [routerLink]="route"
   [queryParams]="queryParams"
@@ -13,9 +13,9 @@
     viewBox="0 0 24 24"
     stroke-width="1.5"
     stroke="currentColor"
-    class="size-5 shrink-0"
+    class="icon"
   >
     <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="svgPath"></path>
   </svg>
-  <span class="ms-3 truncate">{{ label }}</span>
+  <span class="label">{{ label }}</span>
 </a>

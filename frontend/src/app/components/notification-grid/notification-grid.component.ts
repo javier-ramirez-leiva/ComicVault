@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
   selector: 'app-notification-grid',
   imports: [CommonModule, NotificationComponent],
   templateUrl: './notification-grid.component.html',
+  styleUrl: './notification-grid.component.less',
 })
 export class NotificationGridComponent {
   @Input() public notifications$!: Observable<Notifications[]>;

@@ -1,5 +1,5 @@
-<div class="cv-dock-surface bg-nav-menu-background text-nav-menu-bottom-icon">
-  <div class="grid h-full max-w-lg grid-cols-5 mx-auto gap-1">
+<div class="cv-dock-surface dock-surface-layout">
+  <div class="grid-layout">
     <app-bottom-drawer-button
       label="Home" route="home"
       activeRoute="home"
@@ -26,14 +26,14 @@
     >
     </app-bottom-drawer-button>
     <button
-      [class.bg-nav-menu-button-active]="open"
-      [class.text-nav-menu-bottom-text]="open"
+      [class.is-active]="open"
+      [class.has-navigation-text]="open"
       class="cv-dock-item" [attr.aria-expanded]="open" aria-label="More navigation options"
       type="button"
       (click)="onDrawerOpenClick()"
     >
       <svg
-        class="size-5"
+        class="icon"
         aria-hidden="true"
         xmlns="http://www.w3.org/2000/svg"
         fill="currentColor"

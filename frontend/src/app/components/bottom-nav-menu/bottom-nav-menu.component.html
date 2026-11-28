@@ -1,5 +1,5 @@
 <div
-  class="cv-mobile-dock fixed z-40 bottom-0 inset-x-0 md:hidden"
+  class="container"
 >
   <app-bottom-drawer-buttons
     [open]="drawerOpen"
@@ -7,8 +7,8 @@
   ></app-bottom-drawer-buttons>
 </div>
 @if (drawerOpen) {
-<button type="button" class="cv-mobile-backdrop fixed inset-0 z-[39] md:hidden" aria-label="Close navigation" (click)="onDrawerOpen(false)"></button>
-<div class="cv-mobile-sheet fixed z-40 inset-x-0 md:hidden" (keydown.escape)="onDrawerOpen(false)">
+<button type="button" class="cv-mobile-backdrop close-navigation" aria-label="Close navigation" (click)="onDrawerOpen(false)"></button>
+<div class="cv-mobile-sheet mobile-sheet-layout" (keydown.escape)="onDrawerOpen(false)">
   <div class="cv-sheet-header"><span>Menu</span><button type="button" class="cv-icon-control" aria-label="Close menu" (click)="onDrawerOpen(false)">&#215;</button></div>
   <ul
     class="cv-mobile-sheet-list"

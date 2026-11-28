@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
   selector: 'app-processing-notification-grid',
   imports: [ProcessingNotificationComponent, CommonModule],
   templateUrl: './processing-notification-grid.component.html',
+  styleUrl: './processing-notification-grid.component.less',
 })
 export class ProcessingNotificationGridComponent {
   @Input() public processingNotifications$!: Observable<ProcessingNotifications[]>;

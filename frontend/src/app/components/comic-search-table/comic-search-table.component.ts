@@ -12,6 +12,7 @@ import { DownloadButtonComponent } from '../download-button/download-button.comp
   selector: 'app-comic-search-table',
   imports: [CommonModule, RouterLink, PublisherCellComponent, DownloadButtonComponent],
   templateUrl: './comic-search-table.component.html',
+  styleUrl: './comic-search-table.component.less',
 })
 export class ComicSearchTableComponent {
   private _comics!: ComicsSearch[];

@@ -13,6 +13,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   selector: 'app-jobs-page',
   imports: [PageNavigatorComponent, CommonModule, JobsTableComponent],
   templateUrl: './jobs-page.component.html',
+  styleUrl: './jobs-page.component.less',
 })
 export class JobsPageComponent implements OnInit {
   private readonly jobsService = inject(JobsService);

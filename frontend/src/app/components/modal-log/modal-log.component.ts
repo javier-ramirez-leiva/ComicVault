@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
   selector: 'app-modal-log',
   imports: [TwoColumnsTableComponent, ModalDetailsTopComponent],
   templateUrl: './modal-log.component.html',
+  styleUrl: './modal-log.component.less',
 })
 export class ModalLogComponent implements ModalComponent<null, { log: Log | undefined }> {
   @Input({ required: true }) data?: { log: Log | undefined };

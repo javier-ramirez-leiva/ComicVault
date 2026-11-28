@@ -58,6 +58,7 @@ import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spi
     LoadingSpinnerPageComponent,
   ],
   templateUrl: './reader-page.component.html',
+  styleUrl: './reader-page.component.less',
 })
 export class ReaderPageComponent implements OnDestroy {
   comicId!: string;

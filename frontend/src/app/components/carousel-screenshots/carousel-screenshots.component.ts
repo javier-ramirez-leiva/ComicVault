@@ -7,6 +7,7 @@ import { WindowService } from 'services';
   selector: 'app-carousel-screenshots',
   imports: [CommonModule],
   templateUrl: './carousel-screenshots.component.html',
+  styleUrl: './carousel-screenshots.component.less',
 })
 export class CarouselScreenshotsComponent implements AfterViewInit {
   @Input({ required: true }) public coverUrls: string[] = [];

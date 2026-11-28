@@ -5,6 +5,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   selector: 'app-avatar-user',
   imports: [CommonModule],
   templateUrl: './avatar-user.component.html',
+  styleUrl: './avatar-user.component.less',
 })
 export class AvatarUserComponent {
   @Input({ required: true }) username!: string;

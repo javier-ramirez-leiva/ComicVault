@@ -1,0 +1,150 @@
+/* Shared filters styles. Theme values are defined in ../styles.css. */
+
+.right-panel-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  background: var(--ui-overlay);
+  border: 0;
+}
+
+.right-panel-container {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 43;
+  width: min(var(--cv-filter-width), 100vw);
+  max-width: var(--cv-filter-width);
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  overscroll-behavior: contain;
+  border-inline-start: 1px solid var(--ui-border);
+  box-shadow: var(--cv-menu-shadow);
+  transition: transform var(--cv-transition-duration) var(--cv-transition-easing), translate var(--cv-transition-duration) var(--cv-transition-easing);
+}
+
+.cv-filter-form {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 0 1rem;
+}
+
+.cv-filter-fields {
+  display: grid;
+  min-width: 0;
+}
+
+.cv-filter-fields > div {
+  min-width: 0;
+  padding: 1rem 0;
+}
+
+.cv-filter-fields > div + div {
+  border-top: 1px solid var(--ui-border);
+}
+
+.cv-filter-fields h6 {
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--ui-text);
+}
+
+.cv-filter-fields :is(app-date-text-form, app-input-text-form, app-digit-input-form, app-boolean-slider-form) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.cv-filter-fields :is(input:not([type='checkbox']), select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--cv-control-size);
+}
+
+.cv-filter-fields input[type='date'] {
+  border: 1px solid var(--ui-control-border);
+}
+
+.cv-filter-range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.cv-filter-range > div {
+  min-width: 0;
+}
+
+.cv-filter-footer {
+  flex-shrink: 0;
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--ui-border);
+  background: var(--ui-surface);
+}
+
+.cv-filter-footer p {
+  font-size: 0.8rem;
+  color: var(--ui-muted);
+}
+
+.cv-filter-footer button {
+  width: 100%;
+}
+
+@media (max-width: 767.98px) {
+  .right-panel-container {
+    width: 100%;
+    max-width: none;
+    border: 0;
+  }
+
+  .cv-filter-fields :is(input:not([type='checkbox']), select, textarea) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 359px) {
+  .cv-filter-range {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 768px) {
+  .right-panel-mask {
+    background: var(--ui-overlay);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .right-panel-mask {
+      background: color-mix(in srgb, var(--ui-overlay) 55%, transparent);
+    }
+  }
+}
+
+.right-panel-container.is-drawer-closed {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.right-panel-container select {
+  min-height: var(--cv-control-size);
+  border: 1px solid var(--ui-control-border);
+  border-radius: var(--cv-navigation-radius);
+  padding: 0.5rem;
+  color: var(--ui-text);
+  background: var(--ui-raised);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .right-panel-container { transition: none; }
+}

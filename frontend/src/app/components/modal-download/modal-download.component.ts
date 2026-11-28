@@ -9,6 +9,7 @@ import { CrossModalComponent } from '../cross-modal/cross-modal.component';
   selector: 'app-modal-download',
   imports: [RadioButtonInputComponent, CrossModalComponent],
   templateUrl: './modal-download.component.html',
+  styleUrl: './modal-download.component.less',
 })
 export class ModalDownloadComponent implements ModalComponent<
   DownloadLink,

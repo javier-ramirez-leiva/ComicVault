@@ -7,6 +7,7 @@ import { ComicSearchComponent } from '../comic-search/comic-search.component';
   selector: 'app-comics-search-grid',
   imports: [ComicSearchComponent],
   templateUrl: './comics-search-grid.component.html',
+  styleUrl: './comics-search-grid.component.less',
 })
 export class ComicsSearchGridComponent {
   @Input({ required: true }) public comics!: ComicsSearch[];

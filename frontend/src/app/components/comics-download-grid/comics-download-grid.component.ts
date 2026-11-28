@@ -8,6 +8,7 @@ import { ComicSearchWithDownloadComponent } from '../comic-search-with-download/
   selector: 'app-comics-download-grid',
   imports: [ComicSearchWithDownloadComponent],
   templateUrl: './comics-download-grid.component.html',
+  styleUrl: './comics-download-grid.component.less',
 })
 export class ComicsDownloadGridComponent {
   @Input() public comics!: ComicsSearch[];

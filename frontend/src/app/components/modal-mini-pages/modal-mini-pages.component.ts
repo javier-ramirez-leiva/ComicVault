@@ -9,6 +9,7 @@ import { ConfigURLService } from 'services';
   selector: 'app-modal-mini-pages',
   imports: [CrossModalComponent],
   templateUrl: './modal-mini-pages.component.html',
+  styleUrl: './modal-mini-pages.component.less',
 })
 export class ModalMiniPagesComponent
   implements ModalComponent<number, { comic: ComicsDatabase }>, OnInit

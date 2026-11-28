@@ -1,0 +1,75 @@
+/* comic search table component. Shared primitives and theme tokens live in src/styles. */
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.comics-table {
+  position: relative;
+  overflow-x: auto;
+}
+
+.image {
+  max-height: 100%;
+  max-width: 100%;
+  cursor: pointer;
+  border-radius: var(--cv-radius-md);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--ui-border);
+}
+
+.container-2 {
+  height: 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--ui-action);
+}
+
+.container {
+  position: relative;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+  height: 0.625rem;
+  width: 100%;
+  border-radius: 9999px;
+  background-color: var(--ui-border);
+}
+
+.table-line {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-color: var(--ui-border);
+  background-color: var(--ui-surface);
+}
+
+.table-cell-4 {
+  width: 1.5rem;
+}
+
+.link {
+  cursor: pointer;
+  color: var(--ui-accent);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.cv-table-download {
+  display: inline-block;
+  min-width: var(--cv-control-size);
+}
+
+.cv-table-download button {
+  min-width: var(--cv-control-size);
+  min-height: var(--cv-control-size);
+}
+
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
