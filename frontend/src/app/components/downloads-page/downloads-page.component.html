@@ -1,10 +1,12 @@
 <div class="whole-page-container cv-collection-page">
+  <header class="cv-grid-heading">
+    <h1>Downloads</h1>
+    <p>Track your comic download progress</p>
+  </header>
   @if (comics$ | async; as comics) {
     @if (comics.length) {
       @if (gridService.gridOptionActivePage$ | async) {
-        <app-comics-download-grid
-          [comics]="comics"
-        ></app-comics-download-grid>
+        <app-comics-download-grid [comics]="comics"></app-comics-download-grid>
       } @else {
         <app-comic-search-table
           [comics]="comics"
