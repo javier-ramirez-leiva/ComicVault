@@ -28,6 +28,7 @@ import { DigitInputComponent } from '../digit-input/digit-input.component';
 import { InputTextComponent } from '../input-text/input-text.component';
 import { HelpButtonComponent } from '../help-button/help-button.component';
 import { ModalServerInfoComponent } from '../modal-server-info/modal-server-info.component';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @UntilDestroy()
 @Component({
@@ -46,6 +47,7 @@ import { ModalServerInfoComponent } from '../modal-server-info/modal-server-info
     DigitInputComponent,
     InputTextComponent,
     HelpButtonComponent,
+    PageTitleComponent,
   ],
   templateUrl: './settings-page.component.html',
   styleUrl: './settings-page.component.less',

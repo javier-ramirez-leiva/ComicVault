@@ -4,17 +4,14 @@
 } @else {
   @if (comicSearchDetailsLinks) {
     <div class="cv-detail-page">
-      <header class="cv-settings-heading cv-detail-heading">
+      <header class="cv-heading cv-detail-heading">
         <h1>{{ comicSearchDetailsLinks.title }}</h1>
       </header>
       <div class="cv-detail-hero">
         <div class="cv-detail-cover">
           <div class="container">
             @if (!imageLoaded) {
-              <div
-                class="loading-placeholder"
-                style="padding-bottom: 153.8%"
-              ></div>
+              <div class="loading-placeholder" style="padding-bottom: 153.8%"></div>
             }
             <img
               [src]="comicSearchDetailsLinks.image"
@@ -29,9 +26,7 @@
               </div>
             }
             @if (remainingComics) {
-              <div
-                class="cover-card-badge-large cover-card-badge-large-layout"
-              >
+              <div class="cover-card-badge-large cover-card-badge-large-layout">
                 {{ remainingComics }}
               </div>
             }
@@ -63,7 +58,10 @@
             }
             <section class="cv-detail-panel">
               <h2>Metadata</h2>
-              <app-two-columns-table class="two-columns-table-placement" [rows]="rows"></app-two-columns-table>
+              <app-two-columns-table
+                class="two-columns-table-placement"
+                [rows]="rows"
+              ></app-two-columns-table>
             </section>
           </div>
         }

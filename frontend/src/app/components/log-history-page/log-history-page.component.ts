@@ -7,11 +7,12 @@ import { CommonModule } from '@angular/common';
 import { LogsService, TopBarService } from 'services';
 import { LogHistoryTableComponent } from '../log-history-table/log-history-table.component';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @UntilDestroy()
 @Component({
   selector: 'app-log-history-page',
-  imports: [PageNavigatorComponent, CommonModule, LogHistoryTableComponent],
+  imports: [PageNavigatorComponent, CommonModule, LogHistoryTableComponent, PageTitleComponent],
   templateUrl: './log-history-page.component.html',
   styleUrl: './log-history-page.component.less',
 })

@@ -11,10 +11,11 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ModalMessageComponent } from '../modal-message/modal-message.component';
 import { RouterModule } from '@angular/router';
 import { AvatarUserComponent } from '../avatar-user/avatar-user.component';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-users-page',
-  imports: [CommonModule, RouterModule, AvatarUserComponent],
+  imports: [CommonModule, RouterModule, AvatarUserComponent, PageTitleComponent],
   templateUrl: './users-page.component.html',
   styleUrl: './users-page.component.less',
 })

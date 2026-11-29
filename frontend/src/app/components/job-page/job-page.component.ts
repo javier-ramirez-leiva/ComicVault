@@ -6,10 +6,11 @@ import { map, Observable, shareReplay, switchMap } from 'rxjs';
 import { JobsTableComponent } from '../jobs-table/jobs-table.component';
 import { LogHistoryTableComponent } from '../log-history-table/log-history-table.component';
 import { JobsService, LogsService } from 'services';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-job-page',
-  imports: [CommonModule, JobsTableComponent, LogHistoryTableComponent],
+  imports: [CommonModule, JobsTableComponent, LogHistoryTableComponent, PageTitleComponent],
   templateUrl: './job-page.component.html',
   styleUrl: './job-page.component.less',
 })

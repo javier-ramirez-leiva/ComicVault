@@ -1,8 +1,8 @@
 <div class="whole-page-container cv-collection-page cv-monitoring-layout">
-  <header class="cv-settings-heading">
-    <h1>Job details</h1>
-    <p>Review task information and associated execution logs.</p>
-  </header>
+  <app-page-title
+    [title]="'Job details'"
+    [subtitle]="'Review task information and associated execution logs.'"
+  ></app-page-title>
   @if (job$ | async; as job) {
     <section class="cv-monitoring-section" aria-labelledby="job-summary-heading">
       <h2 id="job-summary-heading">Overview</h2>

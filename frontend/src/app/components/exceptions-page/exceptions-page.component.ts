@@ -9,11 +9,12 @@ import { CommonModule } from '@angular/common';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ModalService } from 'services';
 import { ModalMessageComponent } from '../modal-message/modal-message.component';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @UntilDestroy()
 @Component({
   selector: 'app-exceptions-page',
-  imports: [PageNavigatorComponent, ExceptionsTableComponent, CommonModule],
+  imports: [PageNavigatorComponent, ExceptionsTableComponent, CommonModule, PageTitleComponent],
   templateUrl: './exceptions-page.component.html',
   styleUrl: './exceptions-page.component.less',
 })

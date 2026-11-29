@@ -1,10 +1,8 @@
 <div class="whole-page-container cv-collection-page cv-monitoring-layout">
-  <header class="cv-monitoring-heading">
-    <div class="cv-settings-heading">
-      <h1>Log history</h1>
-      <p>Review application activity and diagnostic messages.</p>
-    </div>
-  </header>
+  <app-page-title
+    [title]="'Log history'"
+    [subtitle]="'Review application activity and diagnostic messages.'"
+  ></app-page-title>
   @if (logs$ | async; as logs) {
     <app-log-history-table [logs]="logs"></app-log-history-table>
   }

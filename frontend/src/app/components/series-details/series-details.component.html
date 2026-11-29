@@ -1,94 +1,98 @@
 @if (series$ | async; as series) {
   <div class="cv-detail-page">
-    <header class="cv-settings-heading cv-detail-heading"><h1>{{ series.title }}</h1></header>
+    <header class="cv-heading cv-detail-heading">
+      <h1>{{ series.title }}</h1>
+    </header>
     <div class="cv-detail-hero cv-detail-series">
       @if (rows$ | async; as rows) {
-        
         <div class="cv-detail-series-controls">
-        <div class="cv-detail-actions">
-          @if (!editStatus) {
-            <app-seen-button
-              class="cv-detail-action"
-              [readStatus]="series.readStatus"
-              (onClick)="toggleSeen()"
-            ></app-seen-button>
-          }
-          @if (!editStatus) {
-            <app-download-series-button
-              class="cv-detail-action"
-              [series]="series"
-            ></app-download-series-button>
-          }
-          <app-edit-metadata-button
-            appHideRoles
-            [appHideForRoles]="[Role.Requester, Role.Viewer]"
-            class="cv-detail-action"
-            [class.cv-detail-editing]="editStatus"
-            (onEdit)="onEdit()"
-            (onSave)="onSave()"
-            (onCancel)="onCancel()"
-          ></app-edit-metadata-button>
-          @if (!editStatus) {
-            <app-delete-series-button
+          <div class="cv-detail-actions">
+            @if (!editStatus) {
+              <app-seen-button
+                class="cv-detail-action"
+                [readStatus]="series.readStatus"
+                (onClick)="toggleSeen()"
+              ></app-seen-button>
+            }
+            @if (!editStatus) {
+              <app-download-series-button
+                class="cv-detail-action"
+                [series]="series"
+              ></app-download-series-button>
+            }
+            <app-edit-metadata-button
               appHideRoles
-              [appHideForRoles]="[Role.Contributor, Role.Requester, Role.Viewer]"
+              [appHideForRoles]="[Role.Requester, Role.Viewer]"
               class="cv-detail-action"
-              [series]="series"
-            ></app-delete-series-button>
+              [class.cv-detail-editing]="editStatus"
+              (onEdit)="onEdit()"
+              (onSave)="onSave()"
+              (onCancel)="onCancel()"
+            ></app-edit-metadata-button>
+            @if (!editStatus) {
+              <app-delete-series-button
+                appHideRoles
+                [appHideForRoles]="[Role.Contributor, Role.Requester, Role.Viewer]"
+                class="cv-detail-action"
+                [series]="series"
+              ></app-delete-series-button>
+            }
+          </div>
+          @if (nextComicID && series?.readStatus === false) {
+            <div class="cv-detail-next">
+              <button
+                [routerLink]="['/comics', nextComicID, 'details']"
+                type="button"
+                class="button-text button-next-issue button-next-issue-layout"
+              >
+                Go to next issue
+                <svg
+                  class="icon"
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 14 10"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M1 5h12m0 0L9 1m4 4L9 9"
+                  ></path>
+                </svg>
+              </button>
+            </div>
           }
         </div>
-        @if (nextComicID && series?.readStatus === false) {
-          <div class="cv-detail-next">
-            <button
-              [routerLink]="['/comics', nextComicID, 'details']"
-              type="button"
-              class="button-text button-next-issue button-next-issue-layout"
-            >
-              Go to next issue
-              <svg
-                class="icon"
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 14 10"
-              >
-                <path
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M1 5h12m0 0L9 1m4 4L9 9"
-                ></path>
-              </svg>
-            </button>
-          </div>
+        <section class="cv-detail-panel">
+          <h2>Metadata</h2>
+          <app-two-columns-table
+            [rows]="rows"
+            [formTable]="table"
+            [editMode]="editStatus"
+          ></app-two-columns-table>
+        </section>
+      }
+    </div>
+    @if (comics$ | async; as comics) {
+      <div class="cv-detail-related">
+        <h2 class="cv-detail-section-title">Issues</h2>
+        @if (gridService.gridOptionActivePage$ | async) {
+          <app-comics-database-grid
+            [comics]="comics"
+            [editStatus]="editStatus"
+            (onComicsChange)="onComicsChange($event)"
+          ></app-comics-database-grid>
+        } @else {
+          <app-comic-database-table
+            [comics]="comics"
+            [editStatus]="editStatus"
+            (onComicsChange)="onComicsChange($event)"
+          ></app-comic-database-table>
         }
-        </div>
-        <section class="cv-detail-panel"><h2>Metadata</h2><app-two-columns-table
-          [rows]="rows"
-          [formTable]="table"
-          [editMode]="editStatus"
-        ></app-two-columns-table></section>
-      }
-    </div>
-  @if (comics$ | async; as comics) {
-    <div class="cv-detail-related">
-      <h2 class="cv-detail-section-title">Issues</h2>
-      @if (gridService.gridOptionActivePage$ | async) {
-        <app-comics-database-grid
-          [comics]="comics"
-          [editStatus]="editStatus"
-          (onComicsChange)="onComicsChange($event)"
-        ></app-comics-database-grid>
-      } @else {
-        <app-comic-database-table
-          [comics]="comics"
-          [editStatus]="editStatus"
-          (onComicsChange)="onComicsChange($event)"
-        ></app-comic-database-table>
-      }
-    </div>
-  }
+      </div>
+    }
   </div>
 }
 @if (notFoundID$ | async; as notFoundID) {

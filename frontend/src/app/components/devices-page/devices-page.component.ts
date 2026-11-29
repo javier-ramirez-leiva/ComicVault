@@ -9,11 +9,12 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ModalDeviceInfoComponent } from '../modal-device-info/modal-device-info.component';
 import { AvatarUserComponent } from '../avatar-user/avatar-user.component';
 import { ModalMessageComponent } from '../modal-message/modal-message.component';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @UntilDestroy()
 @Component({
   selector: 'app-devices-page',
-  imports: [CommonModule, AvatarUserComponent],
+  imports: [CommonModule, AvatarUserComponent, PageTitleComponent],
   templateUrl: './devices-page.component.html',
   styleUrl: './devices-page.component.less',
 })

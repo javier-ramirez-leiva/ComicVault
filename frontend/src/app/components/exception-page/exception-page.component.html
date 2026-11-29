@@ -1,12 +1,15 @@
 <div class="whole-page-container cv-collection-page cv-monitoring-layout">
-  <header class="cv-settings-heading">
+  <header class="cv-heading">
     <h1>Exception details</h1>
     <p>Review error information and diagnostic details.</p>
   </header>
   @if (exception$ | async; as exception) {
     <section class="cv-monitoring-section" aria-labelledby="exception-summary-heading">
       <h2 id="exception-summary-heading">Overview</h2>
-      <app-exceptions-table [exceptions]="[exception]" [displayDetails]="false"></app-exceptions-table>
+      <app-exceptions-table
+        [exceptions]="[exception]"
+        [displayDetails]="false"
+      ></app-exceptions-table>
     </section>
     <section class="cv-monitoring-section" aria-labelledby="exception-details-heading">
       <h2 id="exception-details-heading">Details</h2>

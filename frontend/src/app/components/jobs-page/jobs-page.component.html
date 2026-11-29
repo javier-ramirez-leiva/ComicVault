@@ -1,10 +1,8 @@
 <div class="whole-page-container cv-collection-page cv-monitoring-layout">
-  <header class="cv-monitoring-heading">
-    <div class="cv-settings-heading">
-      <h1>Jobs</h1>
-      <p>Monitor background tasks and their execution status.</p>
-    </div>
-  </header>
+  <app-page-title
+    [title]="'Jobs'"
+    [subtitle]="'Monitor background tasks and their execution status.'"
+  ></app-page-title>
   @if (jobs$ | async; as jobs) {
     <app-jobs-table [jobs]="jobs"></app-jobs-table>
   }

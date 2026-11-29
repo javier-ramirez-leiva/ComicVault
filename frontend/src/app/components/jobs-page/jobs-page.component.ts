@@ -7,11 +7,12 @@ import { PageNavigatorComponent } from '../page-navigator/page-navigator.compone
 import { CommonModule } from '@angular/common';
 import { JobsTableComponent } from '../jobs-table/jobs-table.component';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @UntilDestroy()
 @Component({
   selector: 'app-jobs-page',
-  imports: [PageNavigatorComponent, CommonModule, JobsTableComponent],
+  imports: [PageNavigatorComponent, CommonModule, JobsTableComponent, PageTitleComponent],
   templateUrl: './jobs-page.component.html',
   styleUrl: './jobs-page.component.less',
 })
