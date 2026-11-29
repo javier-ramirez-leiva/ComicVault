@@ -1,22 +1,21 @@
 <div class="whole-page-container cv-collection-page">
+  <header class="cv-grid-heading">
+    <h1>Advanced Library</h1>
+    <p>Manage your comic library with admin options</p>
+  </header>
   @if (!contentSeries) {
     @if (filteredComics$ | async; as filteredComics) {
       @if (filteredComics.length === 0) {
         <app-no-results></app-no-results>
       } @else {
         @if (gridService.gridOptionActivePage$ | async) {
-          <app-comics-database-grid
-            [comics]="filteredComics"
-          ></app-comics-database-grid>
+          <app-comics-database-grid [comics]="filteredComics"></app-comics-database-grid>
         } @else {
-          <app-comic-database-table
-            [comics]="filteredComics"
-          ></app-comic-database-table>
+          <app-comic-database-table [comics]="filteredComics"></app-comic-database-table>
         }
       }
     } @else {
-      <app-loading-spinner-page
-      ></app-loading-spinner-page>
+      <app-loading-spinner-page></app-loading-spinner-page>
     }
   } @else {
     @if (filteredSeries$ | async; as filteredSeries) {
@@ -24,14 +23,13 @@
         <app-no-results></app-no-results>
       } @else {
         @if (gridService.gridOptionActivePage$ | async) {
-          <app-series-grid [series]="filteredSeries" ></app-series-grid>
+          <app-series-grid [series]="filteredSeries"></app-series-grid>
         } @else {
-          <app-series-table [series]="filteredSeries" ></app-series-table>
+          <app-series-table [series]="filteredSeries"></app-series-table>
         }
       }
     } @else {
-      <app-loading-spinner-page
-      ></app-loading-spinner-page>
+      <app-loading-spinner-page></app-loading-spinner-page>
     }
   }
 </div>

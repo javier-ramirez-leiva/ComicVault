@@ -7,10 +7,11 @@
   min-width: 0;
 }
 
+.cv-grid-heading,
 .cv-settings-heading {
   margin: 0.25rem 0 1.5rem;
 }
-
+.cv-grid-heading h1,
 .cv-settings-heading h1 {
   font-size: 1.65rem;
   font-weight: 650;
@@ -18,6 +19,7 @@
   letter-spacing: -0.025em;
 }
 
+.cv-grid-heading p,
 .cv-settings-heading p {
   color: var(--ui-muted);
   font-size: 0.875rem;
@@ -47,10 +49,12 @@
 }
 
 @media (max-width: 767.98px) {
+  .cv-grid-heading,
   .cv-settings-heading {
     margin-bottom: 1rem;
   }
 
+  .cv-grid-heading h1,
   .cv-settings-heading h1 {
     font-size: 1.4rem;
   }
