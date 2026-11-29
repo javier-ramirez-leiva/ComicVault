@@ -92,29 +92,38 @@ export class MultiSelectComponent implements OnInit {
     const listTitles = this.coverCardClickCollectorService
       .getActiveCards()
       .map((card) => card.getComic().title);
-    const message = `Are you sure you want to mark ${comicIDs.length} comics as ${value ? 'read' : 'not read'}?`;
-    this.toggleActivation();
-    this.modalService
-      .open<boolean, { message: string; list: string[] }>(ModalMessageListComponent, {
-        message: message,
-        list: listTitles,
-      })
-      .pipe(
-        filter((response) => response === true),
-        switchMap((_) => this.comicService.setComicListReadStatus(comicIDs, value)),
-      )
-      .pipe(untilDestroyed(this))
-      .subscribe(() => {
-        this.notifier.appendNotification({
-          id: 0,
-          title: 'Comics updated',
-          message: `${comicIDs.length} comics marked as ${value ? 'read' : 'not read'}`,
-          type: 'success',
-        });
-        this.multiSelectService.refresh();
+    if (comicIDs.length === 0) {
+      this.notifier.appendNotification({
+        id: 0,
+        title: 'No comics selected',
+        message: 'Please select at least one comic to mark as read/not read',
+        type: 'error',
       });
-    this.coverCardClickCollectorService.setMultiSelect(false);
-    resetRouteCache();
+    } else {
+      const message = `Are you sure you want to mark ${comicIDs.length} comics as ${value ? 'read' : 'not read'}?`;
+      this.toggleActivation();
+      this.modalService
+        .open<boolean, { message: string; list: string[] }>(ModalMessageListComponent, {
+          message: message,
+          list: listTitles,
+        })
+        .pipe(
+          filter((response) => response === true),
+          switchMap((_) => this.comicService.setComicListReadStatus(comicIDs, value)),
+        )
+        .pipe(untilDestroyed(this))
+        .subscribe(() => {
+          this.notifier.appendNotification({
+            id: 0,
+            title: 'Comics updated',
+            message: `${comicIDs.length} comics marked as ${value ? 'read' : 'not read'}`,
+            type: 'success',
+          });
+          this.multiSelectService.refresh();
+        });
+      this.coverCardClickCollectorService.setMultiSelect(false);
+      resetRouteCache();
+    }
   }
 
   delete(): void {
@@ -124,28 +133,38 @@ export class MultiSelectComponent implements OnInit {
     const listTitles = this.coverCardClickCollectorService
       .getActiveCards()
       .map((card) => card.getComic().title);
-    const message = `Are you sure you want to delete ${comicIDs.length} comics?`;
-    this.toggleActivation();
-    this.modalService
-      .open<boolean, { message: string; list: string[] }>(ModalMessageListComponent, {
-        message: message,
-        list: listTitles,
-      })
-      .pipe(
-        switchMap((_) => this.comicService.deleteComicList(comicIDs)),
-        untilDestroyed(this),
-      )
-      .pipe(untilDestroyed(this))
-      .subscribe(() => {
-        this.notifier.appendNotification({
-          id: 0,
-          title: 'Comics deleted',
-          message: `${comicIDs.length} comics deleted'}`,
-          type: 'warning',
-        });
-        this.multiSelectService.refresh();
-        resetRouteCache();
+    if (comicIDs.length === 0) {
+      this.notifier.appendNotification({
+        id: 0,
+        title: 'No comics selected',
+        message: 'Please select at least one comic to delete',
+        type: 'error',
       });
+    } else {
+      const message = `Are you sure you want to delete ${comicIDs.length} comics?`;
+      this.toggleActivation();
+      this.modalService
+        .open<boolean, { message: string; list: string[] }>(ModalMessageListComponent, {
+          message: message,
+          list: listTitles,
+        })
+        .pipe(
+          filter((response) => response === true),
+          switchMap((_) => this.comicService.deleteComicList(comicIDs)),
+          untilDestroyed(this),
+        )
+        .pipe(untilDestroyed(this))
+        .subscribe(() => {
+          this.notifier.appendNotification({
+            id: 0,
+            title: 'Comics deleted',
+            message: `${comicIDs.length} comics deleted`,
+            type: 'warning',
+          });
+          this.multiSelectService.refresh();
+          resetRouteCache();
+        });
+    }
   }
 
   download(): void {
@@ -153,15 +172,24 @@ export class MultiSelectComponent implements OnInit {
       .getActiveCards()
       .map((card) => card.getComic())
       .filter(notNullOrUndefined());
-    this.notifier.appendNotification({
-      id: 0,
-      title: 'Download on device launched',
-      message: `${comics.length} comics downloading`,
-      type: 'info',
-    });
-    this.downloadService.downloadComicList(comics);
-    this.coverCardClickCollectorService.setMultiSelect(false);
-    this.multiSelectService.refresh();
-    this.toggleActivation();
+    if (comics.length === 0) {
+      this.notifier.appendNotification({
+        id: 0,
+        title: 'No comics selected',
+        message: 'Please select at least one comic to download',
+        type: 'error',
+      });
+    } else {
+      this.notifier.appendNotification({
+        id: 0,
+        title: 'Download on device launched',
+        message: `${comics.length} comics downloading`,
+        type: 'info',
+      });
+      this.downloadService.downloadComicList(comics);
+      this.coverCardClickCollectorService.setMultiSelect(false);
+      this.multiSelectService.refresh();
+      this.toggleActivation();
+    }
   }
 }
