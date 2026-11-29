@@ -13,6 +13,7 @@ import {
   PaginationRatioService,
   ServerInfoService,
   AuthService,
+  LocalStorageService,
 } from 'services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { HideRolesDirective } from 'directives';
@@ -76,6 +77,7 @@ export class SettingsPageComponent {
   generateNavigationThumbnails: boolean = false;
   autoMetadata = false;
   darkMode: boolean = false;
+  displayPageTitle: boolean = true;
   paginationRatio: number = 1;
   getComicsRequestsPerSecond: number = 0;
   displayPaginationTooltip: boolean = false;
@@ -92,6 +94,7 @@ export class SettingsPageComponent {
   protected readonly paginationRatioService = inject(PaginationRatioService);
   private readonly serverInfoService = inject(ServerInfoService);
   private readonly authService = inject(AuthService);
+  protected readonly localStorageService = inject(LocalStorageService);
 
   Role = Role;
 
@@ -99,6 +102,7 @@ export class SettingsPageComponent {
     this.darkModeService.isDarkMode$.pipe(untilDestroyed(this)).subscribe((isDarkMode) => {
       this.darkMode = isDarkMode;
     });
+    this.displayPageTitle = this.localStorageService.getItem('displayTitle') ?? true;
     this.paginationRatio = this.paginationRatioService.getPaginationRatio();
     this.authService.role$
       .pipe(

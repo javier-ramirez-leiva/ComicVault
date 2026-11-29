@@ -123,3 +123,4 @@ export * from './advance-library-page/advance-library-page.component';
 export * from './advance-funnel-button/advance-funnel-button.component';
 export * from './job-funnel-button/job-funnel-button.component';
 export * from './log-funnel-button/log-funnel-button.component';
+export * from './page-title/page-title.component';

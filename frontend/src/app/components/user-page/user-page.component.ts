@@ -22,10 +22,17 @@ import {
 import { FilterHistory } from 'interfaces';
 import { NoResultsComponent } from '../no-results/no-results.component';
 import { FunnelButtonHistoryComponent } from '../funnel-button-history/funnel-button-history.component';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-user-me',
-  imports: [HistoryTableComponent, CommonModule, RouterModule, FunnelButtonHistoryComponent],
+  imports: [
+    HistoryTableComponent,
+    CommonModule,
+    RouterModule,
+    FunnelButtonHistoryComponent,
+    PageTitleComponent,
+  ],
   templateUrl: './user-page.component.html',
   styleUrl: './user-page.component.less',
 })

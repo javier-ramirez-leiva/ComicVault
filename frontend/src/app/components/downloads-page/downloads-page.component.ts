@@ -7,6 +7,7 @@ import { ComicsDownloadGridComponent } from '../comics-download-grid/comics-down
 import { ComicsDatabaseWithDownload, DownloadService } from 'services';
 import { NoResultsComponent } from '../no-results/no-results.component';
 import { ComicSearchTableComponent } from '../comic-search-table/comic-search-table.component';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-downloads-page',
@@ -15,6 +16,7 @@ import { ComicSearchTableComponent } from '../comic-search-table/comic-search-ta
     CommonModule,
     NoResultsComponent,
     ComicSearchTableComponent,
+    PageTitleComponent,
   ],
   templateUrl: './downloads-page.component.html',
   styleUrl: './downloads-page.component.less',

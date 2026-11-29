@@ -1,8 +1,5 @@
 <div class="whole-page-container cv-collection-page">
-  <header class="cv-grid-heading">
-    <h1>Library</h1>
-    <p>Manage your comic library</p>
-  </header>
+  <app-page-title [title]="'Library'" [subtitle]="'Manage your comic library'"></app-page-title>
   @if (!contentSeries) {
     @if (filteredComics$ | async; as filteredComics) {
       @if (filteredComics.length === 0) {

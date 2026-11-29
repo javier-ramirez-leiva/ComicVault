@@ -13,6 +13,7 @@ import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spi
 import { ComicDatabaseTableComponent } from '../comic-database-table/comic-database-table.component';
 import { SeriesTableComponent } from '../series-table/series-table.component';
 import { ActivatedRoute } from '@angular/router';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-library-page',
@@ -24,6 +25,7 @@ import { ActivatedRoute } from '@angular/router';
     LoadingSpinnerPageComponent,
     ComicDatabaseTableComponent,
     SeriesTableComponent,
+    PageTitleComponent,
   ],
   templateUrl: './library-page.component.html',
   styleUrl: './library-page.component.less',

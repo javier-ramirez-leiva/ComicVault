@@ -11,6 +11,7 @@ import { ComicsDatabase, FilterComics, Series, FilterSeries } from 'interfaces';
 import { ComicsService, GridService, MultiSelectService, TopBarService } from 'services';
 import { AdvanceFilterFunnel } from '../advance-funnel-button/advance-funnel-button.component';
 import { ActivatedRoute } from '@angular/router';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-advance-library-page',
@@ -22,6 +23,7 @@ import { ActivatedRoute } from '@angular/router';
     SeriesTableComponent,
     LoadingSpinnerPageComponent,
     CommonModule,
+    PageTitleComponent,
   ],
   templateUrl: './advance-library-page.component.html',
   styleUrl: './advance-library-page.component.less',

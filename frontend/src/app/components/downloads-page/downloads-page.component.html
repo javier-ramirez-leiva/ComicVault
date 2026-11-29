@@ -1,8 +1,8 @@
 <div class="whole-page-container cv-collection-page">
-  <header class="cv-grid-heading">
-    <h1>Downloads</h1>
-    <p>Track your comic download progress</p>
-  </header>
+  <app-page-title
+    [title]="'Downloads'"
+    [subtitle]="'Track your comic download progress'"
+  ></app-page-title>
   @if (comics$ | async; as comics) {
     @if (comics.length) {
       @if (gridService.gridOptionActivePage$ | async) {

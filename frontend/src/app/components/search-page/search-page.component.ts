@@ -28,6 +28,7 @@ import { notNullOrUndefined } from 'src/app/utils/rsjx-operators';
 import { ErrorPageComponent } from '../error-page/error-page.component';
 import { ComicSearchTableComponent } from '../comic-search-table/comic-search-table.component';
 import { PageNavigatorComponent } from '../page-navigator/page-navigator.component';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @UntilDestroy()
 @Component({
@@ -40,6 +41,7 @@ import { PageNavigatorComponent } from '../page-navigator/page-navigator.compone
     ErrorPageComponent,
     ComicSearchTableComponent,
     PageNavigatorComponent,
+    PageTitleComponent,
   ],
   templateUrl: './search-page.component.html',
   styleUrl: './search-page.component.less',

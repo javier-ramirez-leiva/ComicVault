@@ -2,10 +2,7 @@
   <app-error-page [message]="errorMessage.message"></app-error-page>
 } @else {
   <div class="whole-page-container cv-collection-page">
-    <header class="cv-grid-heading">
-      <h1>Search</h1>
-      <p>Search and download comics</p>
-    </header>
+    <app-page-title [title]="'Search'" [subtitle]="'Search and download comics'"></app-page-title>
     @if (comics$ | async; as comics) {
       @if (comics.length) {
         @if (gridService.gridOptionActivePage$ | async) {
