@@ -3,9 +3,7 @@
   @if (series$ | async; as series) {
     <ng-container [formGroup]="form">
       <div class="cv-detail-page">
-        <header class="cv-heading cv-detail-heading">
-          <h1>{{ comic.title }}</h1>
-        </header>
+        <app-page-title [title]="comic.title" [forceVisible]="true"></app-page-title>
         <div class="cv-detail-hero">
           <div class="cv-detail-cover">
             <div class="column">

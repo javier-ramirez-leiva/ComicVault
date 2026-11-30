@@ -13,9 +13,15 @@ public class EntityNotFoundException extends Exception {
         DEVICES,
         JOB,
         EXCEPTION,
+        REQUEST
     }
 
     public EntityNotFoundException(String id, Entity entity) {
+        super(String.format("%s not found: %s", entity.name(), id));
+        this.entity = entity;
+    }
+
+    public EntityNotFoundException(Long id, Entity entity) {
         super(String.format("%s not found: %s", entity.name(), id));
         this.entity = entity;
     }

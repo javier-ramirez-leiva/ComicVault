@@ -40,6 +40,8 @@ import { GoToComicButtonComponent } from '../go-to-comic-button/go-to-comic-butt
 import { MiniSpinnerComponent } from '../mini-spinner/mini-spinner.component';
 import { ErrorPageComponent } from '../error-page/error-page.component';
 import { CarouselScreenshotsComponent } from '../carousel-screenshots/carousel-screenshots.component';
+import { RequestButtonComponent } from '../request-button/request-button.component';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-comic-search-details',
@@ -56,6 +58,8 @@ import { CarouselScreenshotsComponent } from '../carousel-screenshots/carousel-s
     MiniSpinnerComponent,
     ErrorPageComponent,
     CarouselScreenshotsComponent,
+    RequestButtonComponent,
+    PageTitleComponent,
   ],
   templateUrl: './comic-search-details.component.html',
   styleUrl: './comic-search-details.component.less',

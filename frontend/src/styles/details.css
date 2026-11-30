@@ -7,7 +7,7 @@
   margin-inline: auto;
   padding: 5rem clamp(0.75rem, 2vw, 2rem) 2rem;
   display: grid;
-  gap: 1.25rem;
+  gap: 1rem;
   align-content: start;
   color: var(--ui-text);
 }

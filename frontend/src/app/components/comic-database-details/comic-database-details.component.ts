@@ -42,6 +42,7 @@ import { ExpanderButtonComponent } from '../expander-button/expander-button.comp
 import { HistoryTableComponent } from '../history-table/history-table.component';
 import { ComicVineIssueInfo } from 'src/app/interfaces/comicVine';
 import { History } from 'interfaces';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-comic-database-details',
@@ -62,6 +63,7 @@ import { History } from 'interfaces';
     InputTextFormComponent,
     ExpanderButtonComponent,
     HistoryTableComponent,
+    PageTitleComponent,
   ],
   templateUrl: './comic-database-details.component.html',
   styleUrl: './comic-database-details.component.less',
@@ -306,7 +308,6 @@ export class ComicDatabaseDetailsComponent implements OnInit, CanComponentDeacti
   }
 
   onComicVine(issueInfo: ComicVineIssueInfo | null) {
-    console.log('onComicVine', issueInfo);
     if (issueInfo === null) {
       this.notifierService.appendNotification({
         id: 0,

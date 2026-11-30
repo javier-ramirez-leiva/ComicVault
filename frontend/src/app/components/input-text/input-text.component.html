@@ -15,15 +15,30 @@
   }
 }
 
-<input
-  [(ngModel)]="value"
-  (ngModelChange)="onValueChange($event)"
-  [id]="id"
-  [autocomplete]="'off'"
-  class="cv-text-input text-input-layout"
-  required
-  [disabled]="disabled"
-  [readOnly]="disabled"
-  [type]="password ? 'password' : 'text'"
-  [placeholder]="password ? '••••••••' : ''"
-/>
+@if (!multiLine) {
+  <input
+    [(ngModel)]="value"
+    (ngModelChange)="onValueChange($event)"
+    [id]="id"
+    [autocomplete]="'off'"
+    class="cv-text-input text-input-layout"
+    required
+    [disabled]="disabled"
+    [readOnly]="disabled"
+    [type]="password ? 'password' : 'text'"
+    [placeholder]="password ? '••••••••' : ''"
+  />
+} @else {
+  <textarea
+    [(ngModel)]="value"
+    (ngModelChange)="onValueChange($event)"
+    [id]="id"
+    [autocomplete]="'off'"
+    class="cv-text-input text-input-layout"
+    required
+    [disabled]="disabled"
+    [readOnly]="disabled"
+    rows="5"
+    [placeholder]="password ? '••••••••' : placeholder"
+  ></textarea>
+}

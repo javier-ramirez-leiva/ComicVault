@@ -4,9 +4,10 @@
 } @else {
   @if (comicSearchDetailsLinks) {
     <div class="cv-detail-page">
-      <header class="cv-heading cv-detail-heading">
-        <h1>{{ comicSearchDetailsLinks.title }}</h1>
-      </header>
+      <app-page-title
+        [title]="comicSearchDetailsLinks.title"
+        [forceVisible]="true"
+      ></app-page-title>
       <div class="cv-detail-hero">
         <div class="cv-detail-cover">
           <div class="container">
@@ -47,6 +48,12 @@
                     [comic]="comicSearchDetailsLinks"
                     [comicSearchDetailsLinks]="comicSearchDetailsLinks"
                   ></app-download-button>
+                  <app-request-button
+                    appHideRoles
+                    [appHideForRoles]="[Role.Viewer]"
+                    class="cv-detail-action"
+                    [comic]="comicSearchDetailsLinks"
+                  ></app-request-button>
                 }
                 @if (comicSearchDetailsLinks.downloadingStatus == 'downloaded') {
                   <app-go-to-comic-button

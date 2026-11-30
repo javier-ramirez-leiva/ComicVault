@@ -275,7 +275,6 @@ export class ReaderPageComponent implements OnDestroy {
       this.setComicPage();
       this.getComicPage(this.page)
         .pipe(
-          tap(() => console.log('toto')),
           tap(() => this._isPageLoading$.next(true)),
           untilDestroyed(this),
         )

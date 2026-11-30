@@ -1,11 +1,12 @@
 import { Component, Input, inject } from '@angular/core';
 import { ComicsSearch, ComicSearchDetailsLinks, isHttpResponseError } from 'interfaces';
 import { ComicsService, ModalService, NotifierService } from 'services';
-import { catchError, delay, switchMap, tap } from 'rxjs/operators';
+import { catchError, switchMap, tap } from 'rxjs/operators';
 import { Subject, of } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { resetRouteCache } from 'src/app/strategy_providers/custom-reuse-strategy';
-
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+@UntilDestroy()
 @Component({
   selector: 'app-download-button',
   imports: [CommonModule],
@@ -49,6 +50,7 @@ export class DownloadButtonComponent {
           }
           return of(undefined);
         }),
+        untilDestroyed(this),
       )
       .subscribe((comicSearchDetailsLinks) => {
         this.modalService.loadingAnimation(false);

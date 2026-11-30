@@ -81,12 +81,12 @@ public class SeriesController {
     }
 
     @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER', 'VIEWER')")
-    /*return latest 10 comics*/
+    /*return latest 20 series*/
     @GetMapping(path = "/new")
     public List<SeriesDTO> listNewSeries() {
         List<SeriesEntity> series = seriesService.listAll();
         return series.stream()
-                .limit(10)
+                .limit(20)
                 .map(seriesMapper::mapTo)
                 .collect(Collectors.toList());
     }
@@ -97,7 +97,6 @@ public class SeriesController {
     public List<SeriesDTO> listOnGoingSeries() {
         List<SeriesEntity> series = seriesService.listOnGoingSeries();
         return series.stream()
-                .limit(10)
                 .map(seriesMapper::mapTo)
                 .collect(Collectors.toList());
 

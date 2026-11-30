@@ -10,7 +10,8 @@ import { LocalStorageService } from 'src/app/services/local-storage.service';
 })
 export class PageTitleComponent {
   title = input.required<string>();
-  subtitle = input.required<string>();
+  subtitle = input<string>('');
+  forceVisible = input<boolean>(false);
 
   private readonly localStorageService = inject(LocalStorageService);
 

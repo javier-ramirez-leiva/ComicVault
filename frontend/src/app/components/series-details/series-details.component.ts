@@ -44,6 +44,7 @@ import { SeenButtonComponent } from '../seen-button/seen-button.component';
 import { resetRouteCache } from 'src/app/strategy_providers/custom-reuse-strategy';
 import { ModalMessageComponent } from '../modal-message/modal-message.component';
 import { CanComponentDeactivate } from 'src/app/guard/unsaved-changes-guard.guard';
+import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-series-details',
@@ -60,6 +61,7 @@ import { CanComponentDeactivate } from 'src/app/guard/unsaved-changes-guard.guar
     TwoColumnsTableComponent,
     ComicDatabaseTableComponent,
     EditMetadataButtonComponent,
+    PageTitleComponent,
   ],
   templateUrl: './series-details.component.html',
   styleUrl: './series-details.component.less',

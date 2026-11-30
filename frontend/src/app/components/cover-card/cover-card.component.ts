@@ -7,11 +7,18 @@ import { DownloadButtonComponent } from '../download-button/download-button.comp
 import { ComicCard, ComicsDatabase, ComicsSearch, Role } from 'interfaces';
 import { Observable, filter, tap } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { RequestButtonComponent } from '../request-button/request-button.component';
 
 @UntilDestroy()
 @Component({
   selector: 'app-cover-card',
-  imports: [CommonModule, OutsideClickDirective, DownloadButtonComponent, HideRolesDirective],
+  imports: [
+    CommonModule,
+    OutsideClickDirective,
+    DownloadButtonComponent,
+    HideRolesDirective,
+    RequestButtonComponent,
+  ],
   templateUrl: './cover-card.component.html',
   styleUrl: './cover-card.component.less',
 })

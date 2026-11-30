@@ -10,9 +10,7 @@
   <div class="cover-body">
     @if (!imageLoaded) {
       <div class="cover-placeholder" style="padding-bottom: 153.8%">
-        <div
-          class="placeholder-animation"
-        ></div>
+        <div class="placeholder-animation"></div>
       </div>
     }
     <img
@@ -31,28 +29,17 @@
       [ngClass]="{ 'is-overlay-visible': isHovered || draggableStatus }"
     >
       <!-- Title Section -->
-      <div
-        [class.is-hidden]="!isHovered && !draggableStatus"
-        class="title-area"
-      >
-        <h1
-          class="comic-title"
-        >
+      <div [class.is-hidden]="!isHovered && !draggableStatus" class="title-area">
+        <h1 class="comic-title">
           {{ title }}
         </h1>
       </div>
       <!-- Middle Content (Flexible Space) -->
-      <div
-        [class.is-hidden]="!isHovered"
-        class="metadata-area"
-      >
+      <div [class.is-hidden]="!isHovered" class="metadata-area">
         <p class="metadata-text">{{ firstLine }}</p>
         <p class="metadata-text">{{ secondLine }}</p>
       </div>
-      <div
-        [class.is-hidden]="!draggableStatus"
-        class="metadata-area"
-      >
+      <div [class.is-hidden]="!draggableStatus" class="metadata-area">
         <p class="issue-text">{{ issueLine }}</p>
       </div>
       <!-- Bottom Section (Button or Last Line) -->
@@ -65,14 +52,19 @@
             [comic]="comicsSearch"
             [mini]="true"
           ></app-download-button>
+          <app-request-button
+            appHideRoles
+            [appHideForRoles]="[Role.Admin, Role.Contributor, Role.Owner, Role.Viewer]"
+            class="action-area"
+            [comic]="comicsSearch"
+            [mini]="true"
+          ></app-request-button>
         }
       </div>
     </div>
     @if (imageLoaded) {
       @if (searchOrDatabase && checked) {
-        <div
-          class="cover-card-badge-circle download-badge"
-        >
+        <div class="cover-card-badge-circle download-badge">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -93,16 +85,12 @@
         <div class="cover-card-badge-triangle cover-card-badge-triangle-new"></div>
       }
       @if (numberBadge) {
-        <div
-          class="cover-card-badge count-badge"
-        >
+        <div class="cover-card-badge count-badge">
           {{ numberBadge }}
         </div>
       }
       @if (numberBadge$ | async; as numberBadgeProgress) {
-        <div
-          class="cover-card-badge count-badge-2"
-        >
+        <div class="cover-card-badge count-badge-2">
           {{ numberBadgeProgress }}
         </div>
       }

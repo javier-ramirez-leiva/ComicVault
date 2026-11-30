@@ -1,0 +1,103 @@
+package org.comicVaultBackend.controllers;
+
+import org.comicVaultBackend.domain.entities.ComicRequestEntity;
+import org.comicVaultBackend.domain.regular.ComicRequestAndComic;
+import org.comicVaultBackend.domain.regular.ComicRequestQuery;
+import org.comicVaultBackend.exceptions.EntityAlreadyExistringException;
+import org.comicVaultBackend.exceptions.EntityNotFoundException;
+import org.comicVaultBackend.services.ComicRequestService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.Nullable;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+@RestController
+@RequestMapping("${api.version}")
+public class ComicRequestController {
+
+    @Autowired
+    private ComicRequestService comicRequestService;
+
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
+    @PostMapping(path = "/requests/me/all")
+    public List<ComicRequestAndComic> listRequestsForUser() {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+
+        List<ComicRequestEntity> comicRequestEntities = comicRequestService.getRequestForUser(username);
+        return comicRequestEntities.stream()
+                // .filter(filterHistory::filterHistory)
+                // .sorted(Comparator.comparing(HistoryEntity::getProgress_date).reversed())
+                // .map(historyMapper::mapTo)
+                .sorted(Comparator.comparing(ComicRequestEntity::getCreatedAt).reversed())
+                .map(comicRequestService::mapComicRequestAndEntity)
+                .collect(Collectors.toList());
+    }
+
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
+    @PostMapping(path = "/requests/all")
+    public List<ComicRequestAndComic> listRequestsAllRequests() {
+        List<ComicRequestEntity> comicRequestEntities = comicRequestService.listAll();
+        return comicRequestEntities.stream()
+                // .filter(filterHistory::filterHistory)
+                // .sorted(Comparator.comparing(HistoryEntity::getProgress_date).reversed())
+                // .map(historyMapper::mapTo)
+                .map(comicRequestService::mapComicRequestAndEntity)
+                .collect(Collectors.toList());
+    }
+
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
+    @PostMapping(path = "/requests/create")
+    public void createRequest(@RequestBody ComicRequestQuery requestQuery) throws EntityAlreadyExistringException {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        // Check if the username and idgc already exists
+        if (!comicRequestService.getRequestForUserAndIdGc(username, requestQuery.getIdGc()).isEmpty()) {
+            //throw new EntityAlreadyExistringException(requestQuery.getIdGc(), EntityNotFoundException.Entity.REQUEST);
+        }
+        comicRequestService.createRequest(requestQuery, username);
+    }
+
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
+    @PostMapping(path = "/requests/clean")
+    public void cleanRequests() {
+        comicRequestService.cleanInLibraryRequests();
+    }
+
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
+    @GetMapping(path = "/requests/get")
+    public ComicRequestEntity getRequest(@RequestParam(name = "id", required = true) Long id)
+            throws EntityNotFoundException {
+        Optional<ComicRequestEntity> requestEntity = comicRequestService.getRequestById(id);
+        if (requestEntity.isEmpty()) {
+            throw new EntityNotFoundException(id, EntityNotFoundException.Entity.REQUEST);
+        }
+        return requestEntity.get();
+    }
+
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
+    @GetMapping(path = "/requests/me/getByIdGc")
+    @Nullable
+    public ComicRequestEntity getRequestMeByIdGc(@RequestParam(name = "idGc", required = true) String idGc)
+            throws EntityNotFoundException {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        List<ComicRequestEntity> requestEntities = comicRequestService.getRequestForUserAndIdGc(idGc, username);
+        return !requestEntities.isEmpty() ? requestEntities.get(0) : null;
+    }
+
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
+    @GetMapping(path = "/requests/me/getById")
+    @Nullable
+    public ComicRequestEntity getRequestMeById(@RequestParam(name = "idGc", required = true) Long id)
+            throws EntityNotFoundException {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        Optional<ComicRequestEntity> requestEntity = comicRequestService.getRequestByIdAndUser(id, username);
+        return comicRequestService
+                .getRequestByIdAndUser(id, username)
+                .orElse(null);
+    }
+}

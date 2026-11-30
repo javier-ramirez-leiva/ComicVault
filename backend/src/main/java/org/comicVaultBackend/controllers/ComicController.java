@@ -139,13 +139,13 @@ public class ComicController {
                 .collect(Collectors.toList());
     }
 
-    /*return latest 10 comics*/
+    /*return latest 20 comics*/
     @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER', 'VIEWER')")
     @GetMapping(path = "/comics/new")
     public List<ComicDTO> listNewComics() {
         List<ComicEntity> comics = comicService.listAll();
         return comics.stream()
-                .limit(10)
+                .limit(20)
                 .map(comicMapper::mapTo)
                 .collect(Collectors.toList());
     }

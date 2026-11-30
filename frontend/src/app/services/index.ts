@@ -25,3 +25,5 @@ export * from './server-info.service';
 export * from './blur-mask.service';
 export * from './zoom.service';
 export * from './jobs.service';
+export * from './comic-vine.service';
+export * from './comic-requests.service';

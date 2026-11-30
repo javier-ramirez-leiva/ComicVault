@@ -10,3 +10,4 @@ export * from './errors';
 export * from './comic-card';
 export * from './server-info';
 export * from './job';
+export * from './requests';

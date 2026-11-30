@@ -45,8 +45,12 @@
   border-bottom: 1px solid var(--ui-border);
 }
 
-.table-row:nth-child(odd) { background-color: var(--ui-surface); }
-.table-row:nth-child(even) { background-color: var(--ui-raised); }
+.table-row:nth-child(odd) {
+  background-color: var(--ui-surface);
+}
+.table-row:nth-child(even) {
+  background-color: var(--ui-raised);
+}
 
 .chip,
 .chip-tall {
@@ -64,22 +68,28 @@
   justify-content: center;
 }
 
-.chip-success, .chip-yes, .chip-admin {
+.chip-success,
+.chip-yes,
+.chip-admin {
   background-color: var(--ui-success-soft);
   color: var(--ui-success);
 }
 
-.chip-error, .chip-owner, .chip-no {
+.chip-error,
+.chip-owner,
+.chip-no {
   background-color: var(--ui-danger-soft);
   color: var(--ui-danger);
 }
 
-.chip-warning, .chip-contributor {
+.chip-warning,
+.chip-contributor {
   background-color: var(--ui-warning-soft);
   color: var(--ui-warning);
 }
 
-.chip-info, .chip-requester {
+.chip-info,
+.chip-requester {
   background-color: var(--ui-selected);
   color: var(--ui-accent);
 }
@@ -89,21 +99,31 @@
   color: var(--ui-muted);
 }
 
-.button-text, .button-icon, .button-text-icon,
-.button-icon-circle, .button-icon-circle-small {
+.button-text,
+.button-icon,
+.button-text-icon,
+.button-icon-circle,
+.button-icon-circle-small {
   cursor: pointer;
 }
 
-.button-text, .button-text-icon, .button-icon-circle, .button-icon-circle-small {
+.button-text,
+.button-text-icon,
+.button-icon-circle,
+.button-icon-circle-small {
   text-align: center;
   font-size: 0.875rem;
   line-height: 1.428571;
   font-weight: 500;
 }
 
-.button-text, .button-icon, .button-text-icon {
+.button-text,
+.button-icon,
+.button-text-icon {
   border-radius: var(--cv-radius-lg);
-  transition: background-color 140ms ease, color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
 }
 
 .button-text {
@@ -112,7 +132,8 @@
   white-space: normal;
 }
 
-.button-icon, .button-text-icon {
+.button-icon,
+.button-text-icon {
   display: flex;
   width: 100%;
   align-items: center;
@@ -130,7 +151,8 @@
   gap: 0.5rem;
 }
 
-.button-icon-circle, .button-icon-circle-small {
+.button-icon-circle,
+.button-icon-circle-small {
   display: inline-flex;
   align-items: center;
   border-radius: 9999px;
@@ -146,7 +168,10 @@
   padding: 0.25rem;
 }
 
-.button-text:focus, .button-icon:focus, .button-text-icon:focus, .button-icon-circle:focus {
+.button-text:focus,
+.button-icon:focus,
+.button-text-icon:focus,
+.button-icon-circle:focus {
   outline-style: none;
   box-shadow: 0 0 0 4px var(--ui-focus);
 }
@@ -157,56 +182,99 @@
 }
 
 @media (forced-colors: active) {
-  .button-text:focus, .button-icon:focus, .button-text-icon:focus,
-  .button-icon-circle:focus, .button-icon-circle-small:focus {
+  .button-text:focus,
+  .button-icon:focus,
+  .button-text-icon:focus,
+  .button-icon-circle:focus,
+  .button-icon-circle-small:focus {
     outline: 2px solid transparent;
     outline-offset: 2px;
   }
 }
 
-.button-text:disabled, .button-text-icon:disabled, .button-icon:disabled {
+.button-text:disabled,
+.button-text-icon:disabled,
+.button-icon:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
 /* Semantic action variants. All colors are inherited from the active theme. */
-.button-primary, .button-search, .button-download, .button-play, .button-read,
-.button-next-issue, .button-trending, .button-set-cover, .button-go-To, .button-edit {
+.button-primary,
+.button-search,
+.button-download,
+.button-play,
+.button-read,
+.button-next-issue,
+.button-trending,
+.button-set-cover,
+.button-go-To,
+.button-edit {
   background-color: var(--ui-action);
   color: var(--ui-on-action);
 }
 
-.button-download { border-color: var(--ui-focus); }
+.button-download {
+  border-color: var(--ui-focus);
+}
 
-.button-success, .button-add, .button-seen, .button-edit-ok {
+.button-success,
+.button-add,
+.button-seen,
+.button-edit-ok {
   background-color: var(--ui-success-action);
   color: var(--ui-on-action);
 }
 
-.button-error, .button-delete, .button-edit-cancel {
+.button-error,
+.button-delete,
+.button-edit-cancel {
   background-color: var(--ui-danger-action);
   color: var(--ui-on-action);
 }
 
-.button-deactivated, .button-not-seen, .button-other-comics, .button-help, .button-multiselect {
+.button-deactivated,
+.button-not-seen,
+.button-other-comics,
+.button-help,
+.button-multiselect {
   background-color: var(--ui-raised);
   color: var(--ui-text);
 }
 
-.button-help { cursor: pointer; }
+.button-help {
+  cursor: pointer;
+}
 
 @media (hover: hover) {
-  .button-primary:hover, .button-search:hover, .button-download:hover, .button-play:hover, .button-read:hover,
-  .button-next-issue:hover, .button-trending:hover, .button-set-cover:hover, .button-go-To:hover, .button-edit:hover {
+  .button-primary:hover,
+  .button-search:hover,
+  .button-download:hover,
+  .button-play:hover,
+  .button-read:hover,
+  .button-next-issue:hover,
+  .button-trending:hover,
+  .button-set-cover:hover,
+  .button-go-To:hover,
+  .button-edit:hover {
     background-color: var(--ui-action-hover);
   }
-  .button-success:hover, .button-add:hover, .button-seen:hover, .button-edit-ok:hover {
+  .button-success:hover,
+  .button-add:hover,
+  .button-seen:hover,
+  .button-edit-ok:hover {
     background-color: var(--ui-success-hover);
   }
-  .button-error:hover, .button-delete:hover, .button-edit-cancel:hover {
+  .button-error:hover,
+  .button-delete:hover,
+  .button-edit-cancel:hover {
     background-color: var(--ui-danger-hover);
   }
-  .button-deactivated:hover, .button-not-seen:hover, .button-other-comics:hover, .button-help:hover, .button-multiselect:hover {
+  .button-deactivated:hover,
+  .button-not-seen:hover,
+  .button-other-comics:hover,
+  .button-help:hover,
+  .button-multiselect:hover {
     background-color: var(--ui-hover);
   }
 }

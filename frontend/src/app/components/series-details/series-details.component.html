@@ -1,8 +1,6 @@
 @if (series$ | async; as series) {
   <div class="cv-detail-page">
-    <header class="cv-heading cv-detail-heading">
-      <h1>{{ series.title }}</h1>
-    </header>
+    <app-page-title [title]="series.title" [forceVisible]="true"></app-page-title>
     <div class="cv-detail-hero cv-detail-series">
       @if (rows$ | async; as rows) {
         <div class="cv-detail-series-controls">

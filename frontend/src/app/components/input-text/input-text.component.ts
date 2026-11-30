@@ -15,6 +15,8 @@ export class InputTextComponent {
   @Input({ required: false }) disabled: boolean = false;
   @Input({ required: false }) password: boolean = false;
   @Input({ required: false }) helpMessage: string | undefined = undefined;
+  @Input({ required: false }) multiLine: boolean = false;
+  @Input({ required: false }) placeholder: string = '';
   @Output() valueChange = new EventEmitter<string>();
 
   onValueChange(value: string) {
