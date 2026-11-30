@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, WritableSignal, inject } from '@angular/core';
+import { Component, ElementRef, Input, WritableSignal, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HideRolesDirective, OutsideClickDirective } from 'directives';
@@ -44,6 +44,7 @@ export class CoverCardComponent implements ComicCard {
   @Input() queryParams: any = null;
   @Input() public issueLine: string = '';
   @Input() public isHovered: boolean = false;
+  isRequested = input<boolean>(false);
 
   private readonly router: Router = inject(Router);
   widthStyle: string | null = null;

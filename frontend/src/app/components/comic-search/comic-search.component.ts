@@ -1,17 +1,17 @@
 import { Component, Input, inject } from '@angular/core';
 import { ComicsSearch } from 'interfaces';
-import { ComicsService } from 'services';
+import { ComicRequestsService, ComicsService } from 'services';
 import { CoverCardComponent } from '../cover-card/cover-card.component';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import {
   Observable,
+  combineLatest,
   concatMap,
   filter,
   map,
   of,
   shareReplay,
   switchMap,
-  takeUntil,
   tap,
 } from 'rxjs';
 import { CommonModule } from '@angular/common';
@@ -27,7 +27,8 @@ import { distinctUntilValueChanged } from 'src/app/utils/rsjx-operators';
 export class ComicSearchComponent {
   @Input({ required: true }) public comic!: ComicsSearch;
   @Input({ required: false }) public queryParams: any = null;
-  comicsService: ComicsService = inject(ComicsService);
+  private readonly comicsService = inject(ComicsService);
+  private readonly requestService = inject(ComicRequestsService);
 
   private readonly comicUpdated$: Observable<ComicsSearch>;
   private comicUpdated: ComicsSearch | undefined = undefined;
@@ -76,8 +77,8 @@ export class ComicSearchComponent {
       ),
     );
 
-    this.template$ = this.comicUpdated$.pipe(
-      switchMap((comic) => {
+    this.template$ = combineLatest([this.comicUpdated$, this.requestService.requests$]).pipe(
+      switchMap(([comic, requests]) => {
         if (comic.downloadingStatus === 'downloaded') {
           this.downloaded = true;
           return this.comicsService.getComicByidGc(comic.idGc).pipe(
@@ -85,6 +86,7 @@ export class ComicSearchComponent {
               url: ['/comics', comicDatabase.id, 'details'],
               checked: true,
               displayButton: false,
+              isRequested: false,
             })),
           );
         } else {
@@ -92,6 +94,7 @@ export class ComicSearchComponent {
             url: ['/comics-search', comic.idGc, 'details'],
             checked: false,
             displayButton: comic.currentBytes <= 0,
+            isRequested: requests.some((request) => request.comicRequest.idGc === comic.idGc),
           });
         }
       }),
@@ -103,4 +106,5 @@ type Template = {
   url: string[];
   checked: boolean;
   displayButton: boolean;
+  isRequested: boolean;
 };
