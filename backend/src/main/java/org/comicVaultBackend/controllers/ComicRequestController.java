@@ -85,7 +85,7 @@ public class ComicRequestController {
     public ComicRequestEntity getRequestMeByIdGc(@RequestParam(name = "idGc", required = true) String idGc)
             throws EntityNotFoundException {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        List<ComicRequestEntity> requestEntities = comicRequestService.getRequestForUserAndIdGc(idGc, username);
+        List<ComicRequestEntity> requestEntities = comicRequestService.getRequestForUserAndIdGc(username, idGc);
         return !requestEntities.isEmpty() ? requestEntities.get(0) : null;
     }
 

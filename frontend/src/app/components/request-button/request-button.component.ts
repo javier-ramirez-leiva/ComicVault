@@ -1,7 +1,17 @@
 import { Component, inject, input } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ComicsSearch } from 'interfaces';
-import { EMPTY, filter, map, Observable, Subject, switchMap, tap } from 'rxjs';
+import {
+  combineLatest,
+  EMPTY,
+  filter,
+  map,
+  Observable,
+  startWith,
+  Subject,
+  switchMap,
+  tap,
+} from 'rxjs';
 import { ComicRequestsService, ModalService, NotifierService } from 'services';
 import { CommonModule } from '@angular/common';
 import { ModalRequestComponent } from '../modal-request/modal-request.component';
@@ -17,6 +27,7 @@ import { toObservable } from '@angular/core/rxjs-interop';
 })
 export class RequestButtonComponent {
   private readonly triggerDialog$ = new Subject<void>();
+  private readonly triggerCompute$ = new Subject<void>();
   private readonly modalService = inject(ModalService);
   private readonly notifierService = inject(NotifierService);
   private readonly requestsService = inject(ComicRequestsService);
@@ -24,8 +35,11 @@ export class RequestButtonComponent {
   comic = input.required<ComicsSearch>();
   mini = input<boolean>(false);
 
-  isRequested$: Observable<boolean> = toObservable(this.comic).pipe(
-    switchMap((comic) => this.requestsService.getRequestMeByIdGc(comic.idGc)),
+  isRequested$: Observable<boolean> = combineLatest(
+    toObservable(this.comic),
+    this.triggerCompute$.pipe(startWith(null)),
+  ).pipe(
+    switchMap(([comic]) => this.requestsService.getRequestMeByIdGc(comic.idGc)),
     map(notNullOrUndefined()),
     tap(console.log),
   );
@@ -66,7 +80,7 @@ export class RequestButtonComponent {
         }),
         untilDestroyed(this),
       )
-      .subscribe();
+      .subscribe(() => this.triggerCompute$.next());
   }
 
   requestDialog(event: Event) {

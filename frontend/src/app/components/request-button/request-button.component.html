@@ -1,8 +1,5 @@
 @if (isRequested$ | async; as isRequested) {
-  <button
-    type="button"
-    aria-label="Request"
-    (click)="requestDialog($event)"
+  <span
     class="button-icon cv-action-button"
     [class.cv-action-compact]="mini()"
     [ngClass]="{
@@ -25,9 +22,9 @@
       />
     </svg>
     @if (!mini()) {
-      <span class="cv-action-label">Request</span>
+      <span class="cv-action-label">Requested</span>
     }
-  </button>
+  </span>
 } @else {
   <button
     type="button"
@@ -55,7 +52,7 @@
       />
     </svg>
     @if (!mini()) {
-      <span class="cv-action-label">Requested</span>
+      <span class="cv-action-label">Request</span>
     }
   </button>
 }

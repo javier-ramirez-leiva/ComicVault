@@ -98,13 +98,17 @@ public class ComicRequestServiceImpl implements ComicRequestService {
     @Override
     @CVReadTransaction
     public List<ComicRequestEntity> getRequestForUser(String username) {
-        return comicRequestRepository.findAllByUsersContaining(username);
+        return StreamSupport.stream(comicRequestRepository.findAll().spliterator(), false)
+                .filter(request -> request.getUsers() != null
+                        && request.getUsers().contains(username))
+                .toList();
     }
 
     @Override
     @CVReadTransaction
     public List<ComicRequestEntity> getRequestForUserAndIdGc(String username, String idGc) {
-        return comicRequestRepository.findAllByUsernameAndIdGc(username, idGc);
+        return comicRequestRepository.findAllByIdGc(idGc).stream()
+                .filter(request -> request.getUsers().contains(username)).toList();
     }
 
     @Override
