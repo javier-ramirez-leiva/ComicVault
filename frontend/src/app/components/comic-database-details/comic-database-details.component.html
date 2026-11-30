@@ -124,10 +124,11 @@
             appHideRoles
             [appHideForRoles]="[Role.Owner, Role.Contributor, Role.Requester, Role.Viewer]"
             title="Progress details"
+            [settingsStyle]="true"
             [upperBorder]="true"
             [bottomBorder]="true"
             (buttonClicked)="toggleDisplayProgressDetails()"
-            class="two-columns-table-placement"
+            description="Comic progresses per user"
           ></app-expander-button>
           @if (displayProgressDetails()) {
             <div class="container-5">

@@ -29,7 +29,7 @@
   color: var(--ui-text);
 }
 
-.action-button:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
+.action-button:where(:dir(rtl), [dir='rtl'], [dir='rtl'] *) {
   text-align: right;
 }
 
@@ -50,6 +50,7 @@
 }
 
 .cv-settings-expander {
+  background: var(--ui-surface);
   width: 100%;
   min-height: 4.25rem;
   display: flex;
@@ -61,7 +62,9 @@
   color: var(--ui-text);
   border-radius: var(--cv-navigation-radius);
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
 }
 
 .cv-settings-expander:hover {
