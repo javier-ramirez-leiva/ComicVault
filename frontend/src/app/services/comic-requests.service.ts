@@ -1,13 +1,41 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpService } from './http.service';
-import { Observable } from 'rxjs';
-import { ComicRequest, ComicRequestAndComic, ComicRequestQuery } from 'interfaces';
+import { BehaviorSubject, catchError, EMPTY, exhaustMap, Observable, Subject, tap } from 'rxjs';
+import { ComicRequestAndComic, ComicRequestQuery } from 'interfaces';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Injectable({
   providedIn: 'root',
 })
 export class ComicRequestsService {
   private readonly httpService = inject(HttpService);
+
+  private readonly requestsCache$ = new BehaviorSubject<ComicRequestAndComic[]>([]);
+  private readonly refreshTrigger$ = new Subject<void>();
+
+  public readonly requests$: Observable<ComicRequestAndComic[]> =
+    this.requestsCache$.asObservable();
+
+  constructor() {
+    this.refreshTrigger$
+      .pipe(
+        exhaustMap(() =>
+          this.requestsMe().pipe(
+            tap((requests) => this.requestsCache$.next(requests)),
+            catchError(() => EMPTY),
+          ),
+        ),
+        untilDestroyed(this),
+      )
+      .subscribe();
+
+    this.refreshRequests();
+  }
+
+  refreshRequests(): void {
+    this.refreshTrigger$.next();
+  }
 
   allRequests(): Observable<ComicRequestAndComic[]> {
     return this.httpService.request<ComicRequestAndComic[]>('POST', `/requests/all`);

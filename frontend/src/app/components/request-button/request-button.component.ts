@@ -1,22 +1,12 @@
 import { Component, inject, input } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ComicsSearch } from 'interfaces';
-import {
-  combineLatest,
-  EMPTY,
-  filter,
-  map,
-  Observable,
-  startWith,
-  Subject,
-  switchMap,
-  tap,
-} from 'rxjs';
+import { combineLatest, filter, map, Observable, Subject, switchMap, tap } from 'rxjs';
 import { ComicRequestsService, ModalService, NotifierService } from 'services';
 import { CommonModule } from '@angular/common';
 import { ModalRequestComponent } from '../modal-request/modal-request.component';
 import { notNullOrUndefined } from 'src/app/utils/rsjx-operators';
-import { toObservable } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 
 @UntilDestroy()
 @Component({
@@ -27,7 +17,6 @@ import { toObservable } from '@angular/core/rxjs-interop';
 })
 export class RequestButtonComponent {
   private readonly triggerDialog$ = new Subject<void>();
-  private readonly triggerCompute$ = new Subject<void>();
   private readonly modalService = inject(ModalService);
   private readonly notifierService = inject(NotifierService);
   private readonly requestsService = inject(ComicRequestsService);
@@ -35,29 +24,31 @@ export class RequestButtonComponent {
   comic = input.required<ComicsSearch>();
   mini = input<boolean>(false);
 
-  isRequested$: Observable<boolean> = combineLatest(
+  isRequested$: Observable<boolean> = combineLatest([
     toObservable(this.comic),
-    this.triggerCompute$.pipe(startWith(null)),
-  ).pipe(
-    switchMap(([comic]) => this.requestsService.getRequestMeByIdGc(comic.idGc)),
-    map(notNullOrUndefined()),
-    tap(console.log),
+    this.requestsService.requests$,
+  ]).pipe(
+    map(([comic, requests]) =>
+      requests.some((request) => request.comicRequest.idGc === comic.idGc),
+    ),
   );
+
+  // Optional signal alternative if you prefer `isRequested()` over `isRequested$ | async` in the template:
+  readonly isRequested = toSignal(this.isRequested$, { initialValue: false });
 
   constructor() {
     this.triggerDialog$
       .pipe(
         switchMap(() => {
+          const comic = this.comic();
           return this.modalService
-            .open<
-              string,
-              { comicTitle: string }
-            >(ModalRequestComponent, { comicTitle: this.comic().title })
+            .open<string, { comicTitle: string }>(ModalRequestComponent, {
+              comicTitle: comic.title,
+            })
             .pipe(
               filter(notNullOrUndefined()),
-              switchMap((message) => {
-                const comic = this.comic();
-                return this.requestsService.createRequest({
+              switchMap((message) =>
+                this.requestsService.createRequest({
                   idGc: comic.idGc,
                   title: comic.title,
                   category: comic.category,
@@ -66,13 +57,14 @@ export class RequestButtonComponent {
                   size: comic.size,
                   comment: message,
                   link: comic.link,
-                });
-              }),
-              tap((_) => {
+                }),
+              ),
+              tap(() => {
+                this.requestsService.refreshRequests();
                 this.notifierService.appendNotification({
                   id: 0,
-                  title: `${this.comic().title}`,
-                  message: `Comic requested`,
+                  title: comic.title,
+                  message: 'Comic requested',
                   type: 'info',
                 });
               }),
@@ -80,10 +72,10 @@ export class RequestButtonComponent {
         }),
         untilDestroyed(this),
       )
-      .subscribe(() => this.triggerCompute$.next());
+      .subscribe();
   }
 
-  requestDialog(event: Event) {
+  requestDialog(event: Event): void {
     event.stopPropagation();
     this.triggerDialog$.next();
   }
