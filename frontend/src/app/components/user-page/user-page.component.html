@@ -2,7 +2,11 @@
   <div class="cv-settings-layout cv-account-layout">
     <app-page-title
       [title]="'User profile'"
-      [subtitle]="showRequestsTab ? 'Review account information, reading history and comic requests.' : 'Review account information and reading history.'"
+      [subtitle]="
+        showRequestsTab
+          ? 'Review account information, reading history and comic requests.'
+          : 'Review account information and reading history.'
+      "
     ></app-page-title>
     @if (user$ | async; as user) {
       <section class="cv-account-panel cv-profile" aria-label="Account information">
@@ -37,19 +41,45 @@
       </section>
     }
     @if (showRequestsTab) {
-      <div class="profile-tabs" role="tablist" aria-label="User activity" (keydown)="onTabKeydown($event)">
-        <button type="button" id="history-tab" role="tab" aria-controls="history-panel"
-          [attr.aria-selected]="activeTab === 'history'" [attr.tabindex]="activeTab === 'history' ? 0 : -1"
-          (click)="selectTab('history')">Reading history</button>
-        <button type="button" id="requests-tab" role="tab" aria-controls="requests-panel"
-          [attr.aria-selected]="activeTab === 'requests'" [attr.tabindex]="activeTab === 'requests' ? 0 : -1"
-          (click)="selectTab('requests')">Requests</button>
+      <div
+        class="profile-tabs"
+        role="tablist"
+        aria-label="User activity"
+        (keydown)="onTabKeydown($event)"
+      >
+        <button
+          type="button"
+          id="history-tab"
+          role="tab"
+          aria-controls="history-panel"
+          [attr.aria-selected]="activeTab === 'history'"
+          [attr.tabindex]="activeTab === 'history' ? 0 : -1"
+          (click)="selectTab('history')"
+        >
+          Reading history
+        </button>
+        <button
+          appHideRoles
+          [appHideForRoles]="[Role.Viewer]"
+          type="button"
+          id="requests-tab"
+          role="tab"
+          aria-controls="requests-panel"
+          [attr.aria-selected]="activeTab === 'requests'"
+          [attr.tabindex]="activeTab === 'requests' ? 0 : -1"
+          (click)="selectTab('requests')"
+        >
+          Requests
+        </button>
       </div>
     }
-    <section class="cv-account-panel" id="history-panel"
+    <section
+      class="cv-account-panel"
+      id="history-panel"
       [attr.role]="showRequestsTab ? 'tabpanel' : null"
       [attr.aria-labelledby]="showRequestsTab ? 'history-tab' : 'history-heading'"
-      [hidden]="activeTab !== 'history'">
+      [hidden]="activeTab !== 'history'"
+    >
       <div class="cv-account-panel-header">
         <div>
           <h2 id="history-heading">Reading history</h2>
@@ -69,8 +99,13 @@
       }
     </section>
     @if (showRequestsTab) {
-      <section id="requests-panel" role="tabpanel" aria-labelledby="requests-tab"
-        class="requests-panel" [hidden]="activeTab !== 'requests'">
+      <section
+        id="requests-panel"
+        role="tabpanel"
+        aria-labelledby="requests-tab"
+        class="requests-panel"
+        [hidden]="activeTab !== 'requests'"
+      >
         @if (activeTab === 'requests') {
           <div class="requests-heading">
             <h2>Comic requests</h2>
@@ -85,15 +120,21 @@
               }
               @case ('loaded') {
                 @if (state.requests.length) {
-                  <app-comic-requests-table-card [requests]="state.requests"></app-comic-requests-table-card>
+                  <app-comic-requests-table-card
+                    [requests]="state.requests"
+                  ></app-comic-requests-table-card>
                 } @else {
-                  <p class="cv-account-panel cv-account-empty">You have not requested any comics yet.</p>
+                  <p class="cv-account-panel cv-account-empty">
+                    You have not requested any comics yet.
+                  </p>
                 }
               }
               @case ('error') {
                 <div class="cv-account-panel cv-account-empty requests-error" role="alert">
                   <p>Unable to load your requests.</p>
-                  <button type="button" class="cv-account-action" (click)="retryRequests()">Try again</button>
+                  <button type="button" class="cv-account-action" (click)="retryRequests()">
+                    Try again
+                  </button>
                 </div>
               }
             }

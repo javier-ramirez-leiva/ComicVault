@@ -1,8 +1,19 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpService } from './http.service';
-import { BehaviorSubject, catchError, EMPTY, exhaustMap, Observable, Subject, tap } from 'rxjs';
-import { ComicRequestAndComic, ComicRequestQuery } from 'interfaces';
+import {
+  BehaviorSubject,
+  catchError,
+  EMPTY,
+  exhaustMap,
+  filter,
+  Observable,
+  Subject,
+  switchMap,
+  tap,
+} from 'rxjs';
+import { ComicRequestAndComic, ComicRequestQuery, Role, UserInfoResponse } from 'interfaces';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { UsersService } from 'services';
 
 @UntilDestroy()
 @Injectable({
@@ -10,6 +21,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 })
 export class ComicRequestsService {
   private readonly httpService = inject(HttpService);
+  private readonly usersService = inject(UsersService);
 
   private readonly requestsCache$ = new BehaviorSubject<ComicRequestAndComic[]>([]);
   private readonly refreshTrigger$ = new Subject<void>();
@@ -20,6 +32,8 @@ export class ComicRequestsService {
   constructor() {
     this.refreshTrigger$
       .pipe(
+        switchMap(() => this.usersService.getMeUser()),
+        filter((user) => user.role !== Role.Viewer),
         exhaustMap(() =>
           this.requestsMe().pipe(
             tap((requests) => this.requestsCache$.next(requests)),

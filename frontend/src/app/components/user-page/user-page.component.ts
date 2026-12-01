@@ -12,7 +12,7 @@ import { Observable, Subject, catchError, filter, map, of, startWith, switchMap,
 import { HistoryTableComponent } from '../history-table/history-table.component';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { ComicRequestAndComic, History } from 'interfaces';
+import { ComicRequestAndComic, History, Role } from 'interfaces';
 import { RegisterRequest, UserInfoResponse } from 'interfaces';
 import { notNullOrUndefined } from 'src/app/utils/rsjx-operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -25,6 +25,7 @@ import { FunnelButtonHistoryComponent } from '../funnel-button-history/funnel-bu
 import { ComicRequestsTableCardComponent } from '../comic-requests-table-card/comic-requests-table-card.component';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 import { PageTitleComponent } from '../page-title/page-title.component';
+import { HideRolesDirective } from 'directives';
 
 @Component({
   selector: 'app-user-me',
@@ -36,6 +37,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
     RouterModule,
     FunnelButtonHistoryComponent,
     PageTitleComponent,
+    HideRolesDirective,
   ],
   templateUrl: './user-page.component.html',
   styleUrl: './user-page.component.less',
@@ -51,11 +53,13 @@ export class UserPageComponent implements OnInit {
 
   protected readonly requestsState$: Observable<RequestsState> = this.requestsRefresh$.pipe(
     startWith(undefined),
-    switchMap(() => this.comicRequestsService.requestsMe().pipe(
-      map((requests): RequestsState => ({ kind: 'loaded', requests })),
-      startWith({ kind: 'loading' } as RequestsState),
-      catchError(() => of<RequestsState>({ kind: 'error' })),
-    )),
+    switchMap(() =>
+      this.comicRequestsService.requestsMe().pipe(
+        map((requests): RequestsState => ({ kind: 'loaded', requests })),
+        startWith({ kind: 'loading' } as RequestsState),
+        catchError(() => of<RequestsState>({ kind: 'error' })),
+      ),
+    ),
   );
 
   protected retryRequests(): void {
@@ -70,8 +74,14 @@ export class UserPageComponent implements OnInit {
   protected onTabKeydown(event: KeyboardEvent): void {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
-    const next = event.key === 'Home' ? 'history' : event.key === 'End' ? 'requests'
-      : this.activeTab === 'history' ? 'requests' : 'history';
+    const next =
+      event.key === 'Home'
+        ? 'history'
+        : event.key === 'End'
+          ? 'requests'
+          : this.activeTab === 'history'
+            ? 'requests'
+            : 'history';
     this.selectTab(next);
     const tablist = event.currentTarget as HTMLElement;
     tablist.querySelector<HTMLElement>(`#${next}-tab`)?.focus();
@@ -98,6 +108,8 @@ export class UserPageComponent implements OnInit {
     readStatusOnGoing: true,
     readStatusRead: true,
   };
+
+  protected readonly Role = Role;
 
   constructor() {}
 
