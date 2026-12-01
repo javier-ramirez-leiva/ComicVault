@@ -1,17 +1,18 @@
 import { Component, OnInit, inject } from '@angular/core';
 import {
   HistoryService,
+  ComicRequestsService,
   AuthService,
   UsersService,
   ModalService,
   NotifierService,
   TopBarService,
 } from 'services';
-import { Observable, filter, map, switchMap, tap } from 'rxjs';
+import { Observable, Subject, catchError, filter, map, of, startWith, switchMap, tap } from 'rxjs';
 import { HistoryTableComponent } from '../history-table/history-table.component';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { History } from 'interfaces';
+import { ComicRequestAndComic, History } from 'interfaces';
 import { RegisterRequest, UserInfoResponse } from 'interfaces';
 import { notNullOrUndefined } from 'src/app/utils/rsjx-operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -20,14 +21,17 @@ import {
   ModalUsersComponentInput,
 } from '../modal-users/modal-users.component';
 import { FilterHistory } from 'interfaces';
-import { NoResultsComponent } from '../no-results/no-results.component';
 import { FunnelButtonHistoryComponent } from '../funnel-button-history/funnel-button-history.component';
+import { ComicRequestsTableCardComponent } from '../comic-requests-table-card/comic-requests-table-card.component';
+import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-user-me',
   imports: [
     HistoryTableComponent,
+    ComicRequestsTableCardComponent,
+    LoadingSpinnerPageComponent,
     CommonModule,
     RouterModule,
     FunnelButtonHistoryComponent,
@@ -38,6 +42,41 @@ import { PageTitleComponent } from '../page-title/page-title.component';
 })
 @UntilDestroy()
 export class UserPageComponent implements OnInit {
+  private readonly comicRequestsService = inject(ComicRequestsService);
+  private readonly requestsRefresh$ = new Subject<void>();
+  protected activeTab: 'history' | 'requests' = 'history';
+  protected get showRequestsTab(): boolean {
+    return !this.userParamID;
+  }
+
+  protected readonly requestsState$: Observable<RequestsState> = this.requestsRefresh$.pipe(
+    startWith(undefined),
+    switchMap(() => this.comicRequestsService.requestsMe().pipe(
+      map((requests): RequestsState => ({ kind: 'loaded', requests })),
+      startWith({ kind: 'loading' } as RequestsState),
+      catchError(() => of<RequestsState>({ kind: 'error' })),
+    )),
+  );
+
+  protected retryRequests(): void {
+    this.requestsRefresh$.next();
+  }
+
+  protected selectTab(tab: 'history' | 'requests'): void {
+    if (tab === 'requests' && !this.showRequestsTab) return;
+    this.activeTab = tab;
+  }
+
+  protected onTabKeydown(event: KeyboardEvent): void {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const next = event.key === 'Home' ? 'history' : event.key === 'End' ? 'requests'
+      : this.activeTab === 'history' ? 'requests' : 'history';
+    this.selectTab(next);
+    const tablist = event.currentTarget as HTMLElement;
+    tablist.querySelector<HTMLElement>(`#${next}-tab`)?.focus();
+  }
+
   private readonly historyService = inject(HistoryService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -160,3 +199,8 @@ export class UserPageComponent implements OnInit {
       });
   }
 }
+
+type RequestsState =
+  | { kind: 'loading' }
+  | { kind: 'loaded'; requests: ComicRequestAndComic[] }
+  | { kind: 'error' };

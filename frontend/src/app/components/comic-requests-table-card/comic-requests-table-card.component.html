@@ -1,0 +1,35 @@
+<ul class="comic-list" aria-label="Requested comics">
+  @for (request of requests; track request.comicRequest.requestId) {
+    @let title = request.comic?.title ?? request.comicRequest.title;
+    @let image = coverUrl(request);
+    @let link = detailsLink(request);
+    <li class="comic-card">
+      <div class="card-artwork" aria-hidden="true">
+        <img [src]="image" alt="" loading="lazy" />
+      </div>
+      <div class="comic-identity">
+        <a class="cover-link" [routerLink]="link" [attr.aria-label]="title">
+          <img class="cover" [src]="image" [alt]="title" loading="lazy" />
+        </a>
+        <div class="comic-information">
+          <div class="comic-metadata">
+            <span>{{ request.comic?.year ?? request.comicRequest.year }}</span>
+            <span>{{ request.comic?.size ?? request.comicRequest.size }}</span>
+          </div>
+          <a class="comic-title" [routerLink]="link">{{ title }}</a>
+          <div class="comic-category">
+            <app-publisher-cell [category]="publisherCategory(request)"></app-publisher-cell>
+          </div>
+        </div>
+      </div>
+      <div class="comic-status">
+        <span class="status-label">Status</span>
+        @if (request.comic) {
+          <span class="chip chip-success status-chip">DOWNLOADED</span>
+        } @else {
+          <span class="chip chip-viewer status-chip">REQUESTED</span>
+        }
+      </div>
+    </li>
+  }
+</ul>

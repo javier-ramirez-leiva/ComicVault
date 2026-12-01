@@ -1,0 +1,17 @@
+@import '../../../styles/shared/comic-list-card.less';
+
+.comic-card {
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.25fr);
+}
+
+@container (max-width: 850px) {
+  .comic-card {
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.5fr);
+  }
+}
+
+@container (max-width: 480px) {
+  .comic-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
