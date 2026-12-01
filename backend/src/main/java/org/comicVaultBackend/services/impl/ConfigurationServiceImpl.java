@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.io.File;
@@ -120,8 +121,9 @@ public class ConfigurationServiceImpl implements ConfigurationService {
     @Override
     public void setSlackConfiguration(SlackConfigurationDTO slackConfiguration) throws SlackNotifyException, ConfigurationArgumentException {
         SlackNotifyService slackNotifyService = new SlackNotifyServiceImpl();
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
         try {
-            slackNotifyService.sendNotification("Test", getNotificationFile(), slackConfiguration.getSlackWebHook(), slackConfiguration.getComicVaultBaseUrl(), null, null);
+            slackNotifyService.sendGenericNotification("Test", getNotificationFile(), slackConfiguration.getSlackWebHook(), slackConfiguration.getComicVaultBaseUrl(), username);
         } catch (SlackNotifyException ex) {
             logger.error("Invalid slackConfiguration: {}", slackConfiguration);
             throw ex;

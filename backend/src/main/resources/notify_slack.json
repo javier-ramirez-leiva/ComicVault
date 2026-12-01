@@ -13,7 +13,7 @@
         "type": "section",
         "text": {
           "type": "mrkdwn",
-          "text": "Scan finished on *<$comicVaultBaseUrl|ComicVault>*\n"
+          "text": "Scan finished on *<$comicVaultBaseUrl|ComicVault>*\n *Contributor: $username* \n"
         }
       }
     ]
@@ -32,7 +32,7 @@
         "type": "section",
         "text": {
           "type": "mrkdwn",
-          "text": "$comic.description \n\n *Link: <$comicVaultBaseUrl/comics/$comic.id/details|$comic.title>* \n *Year: $comic.year* \n *Size: $comic.size*"
+          "text": "$comic.description \n\n *Link: <$comic.internalLink|$comic.title>* \n *Contributor: $username* \n  *Year: $comic.year* \n *Size: $comic.size*"
         },
         "accessory": {
           "type": "image",
@@ -56,7 +56,31 @@
         "type": "section",
         "text": {
           "type": "mrkdwn",
-          "text": "$comic.description \n *Year: $comic.year* \n *Size: $comic.size*"
+          "text": "$comic.description \n *Contributor: $username* \n *Year: $comic.year* \n *Size: $comic.size*"
+        },
+        "accessory": {
+          "type": "image",
+          "image_url": "$comic.image",
+          "alt_text": "$comic.title"
+        }
+      }
+    ]
+  },
+  "Request": {
+    "blocks": [
+      {
+        "type": "header",
+        "text": {
+          "type": "plain_text",
+          "text": "Added: $comic.title",
+          "emoji": true
+        }
+      },
+      {
+        "type": "section",
+        "text": {
+          "type": "mrkdwn",
+          "text": "$comment \n\n *Link: <$comic.internalLink|$comic.title>* \n *Contributor: $username* \n  *Year: $comic.year* \n *Size: $comic.size*"
         },
         "accessory": {
           "type": "image",
@@ -80,7 +104,7 @@
         "type": "section",
         "text": {
           "type": "mrkdwn",
-          "text": "Here you will have the details \n *Link: <$comicVaultBaseUrl|ComicVault>* \n *Year: year* \n *Size: size*"
+          "text": "Here you will have the details \n *Link: <$comicVaultBaseUrl|ComicVault>* \n *Contributor: username* \n *Year: year* \n *Size: size*"
         },
         "accessory": {
           "type": "image",

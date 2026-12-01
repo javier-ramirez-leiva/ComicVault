@@ -5,7 +5,10 @@ import org.comicVaultBackend.domain.regular.ComicRequestAndComic;
 import org.comicVaultBackend.domain.regular.ComicRequestQuery;
 import org.comicVaultBackend.exceptions.EntityAlreadyExistringException;
 import org.comicVaultBackend.exceptions.EntityNotFoundException;
+import org.comicVaultBackend.exceptions.SlackNotifyException;
 import org.comicVaultBackend.services.ComicRequestService;
+import org.comicVaultBackend.services.ConfigurationService;
+import org.comicVaultBackend.services.SlackNotifyService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.Nullable;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -23,6 +26,12 @@ public class ComicRequestController {
 
     @Autowired
     private ComicRequestService comicRequestService;
+
+    @Autowired
+    private SlackNotifyService slackNotifyService;
+
+    @Autowired
+    private ConfigurationService configurationService;
 
     @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
     @PostMapping(path = "/requests/me/all")
@@ -53,13 +62,16 @@ public class ComicRequestController {
 
     @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
     @PostMapping(path = "/requests/create")
-    public void createRequest(@RequestBody ComicRequestQuery requestQuery) throws EntityAlreadyExistringException {
+    public void createRequest(@RequestBody ComicRequestQuery requestQuery) throws EntityAlreadyExistringException, SlackNotifyException {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
         // Check if the username and idgc already exists
         if (!comicRequestService.getRequestForUserAndIdGc(username, requestQuery.getIdGc()).isEmpty()) {
             //throw new EntityAlreadyExistringException(requestQuery.getIdGc(), EntityNotFoundException.Entity.REQUEST);
         }
-        comicRequestService.createRequest(requestQuery, username);
+        ComicRequestEntity comicRequestEntity = comicRequestService.createRequest(requestQuery, username);
+        slackNotifyService.sendRequestNotification("Request", configurationService.getNotificationFile(), configurationService.getConfiguration().getSlackConfiguration().getSlackWebHook(), configurationService.getConfiguration().getSlackConfiguration().getComicVaultBaseUrl(),
+                comicRequestEntity,
+                username);
     }
 
     @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")

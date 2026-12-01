@@ -273,7 +273,8 @@ public class ComicController {
 
         if (configurationService.getConfiguration().getSlackConfiguration().isEnableNotifications()) {
             try {
-                slackNotifyService.sendNotification("Scan", configurationService.getNotificationFile(), configurationService.getConfiguration().getSlackConfiguration().getSlackWebHook(), configurationService.getConfiguration().getSlackConfiguration().getComicVaultBaseUrl(), null, null);
+                String username = SecurityContextHolder.getContext().getAuthentication().getName();
+                slackNotifyService.sendGenericNotification("Scan", configurationService.getNotificationFile(), configurationService.getConfiguration().getSlackConfiguration().getSlackWebHook(), configurationService.getConfiguration().getSlackConfiguration().getComicVaultBaseUrl(), username);
             } catch (SlackNotifyException e) {
                 logger.error("Error sending slack notification :{}", e.getMessage());
             }
@@ -914,7 +915,8 @@ public class ComicController {
         if (configurationService.getConfiguration().getSlackConfiguration().isEnableNotifications()) {
             String Template = (Success) ? "Success" : "Error";
             try {
-                slackNotifyService.sendNotification(Template, configurationService.getNotificationFile(), configurationService.getConfiguration().getSlackConfiguration().getSlackWebHook(), configurationService.getConfiguration().getSlackConfiguration().getComicVaultBaseUrl(), comicSearchDetailsDto, comicEntity);
+                String username = SecurityContextHolder.getContext().getAuthentication().getName();
+                slackNotifyService.sendDownloadNotification(Template, configurationService.getNotificationFile(), configurationService.getConfiguration().getSlackConfiguration().getSlackWebHook(), configurationService.getConfiguration().getSlackConfiguration().getComicVaultBaseUrl(), comicSearchDetailsDto, comicEntity, username);
             } catch (SlackNotifyException e) {
                 logger.error("Error sending slack notification :{}", e.getMessage());
             }
