@@ -1,12 +1,4 @@
-<a
-  [ngClass]="{
-    'is-active': (activePageService.activePage$ | async) === activeRoute,
-  }"
-  class="left-menu-button left-menu-button-layout"
-  [attr.aria-current]="(activePageService.activePage$ | async) === activeRoute ? 'page' : null"
-  [routerLink]="route"
-  [queryParams]="queryParams"
->
+<ng-template #buttonContent>
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
@@ -18,4 +10,29 @@
     <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="svgPath"></path>
   </svg>
   <span class="label">{{ label }}</span>
-</a>
+</ng-template>
+
+@if (reloadBrowser) {
+  <a
+    [ngClass]="{
+      'is-active': (activePageService.activePage$ | async) === activeRoute,
+    }"
+    class="left-menu-button left-menu-button-layout"
+    [attr.aria-current]="(activePageService.activePage$ | async) === activeRoute ? 'page' : null"
+    [href]="reloadHref"
+  >
+    <ng-container [ngTemplateOutlet]="buttonContent"></ng-container>
+  </a>
+} @else {
+  <a
+    [ngClass]="{
+      'is-active': (activePageService.activePage$ | async) === activeRoute,
+    }"
+    class="left-menu-button left-menu-button-layout"
+    [attr.aria-current]="(activePageService.activePage$ | async) === activeRoute ? 'page' : null"
+    [routerLink]="route"
+    [queryParams]="queryParams"
+  >
+    <ng-container [ngTemplateOutlet]="buttonContent"></ng-container>
+  </a>
+}

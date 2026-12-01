@@ -37,4 +37,8 @@ export class AvatarDropdownComponent {
   toggleDarkMode() {
     this.darkModeService.toggleDarkMode();
   }
+
+  signOut(): void {
+    window.location.replace('/login');
+  }
 }

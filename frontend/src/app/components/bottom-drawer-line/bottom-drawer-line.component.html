@@ -1,9 +1,20 @@
-<a
-  [routerLink]="route"
-  [queryParams]="queryParams"
-  [class.is-active-label]="(activePageService.activePage$ | async) === activeRoute"
-  [attr.aria-current]="(activePageService.activePage$ | async) === activeRoute ? 'page' : null"
-  class="cv-menu-item"
->
-  {{ label }}
-</a>
+@if (reloadBrowser) {
+  <a
+    [href]="reloadHref"
+    [class.is-active-label]="(activePageService.activePage$ | async) === activeRoute"
+    [attr.aria-current]="(activePageService.activePage$ | async) === activeRoute ? 'page' : null"
+    class="cv-menu-item"
+  >
+    {{ label }}
+  </a>
+} @else {
+  <a
+    [routerLink]="route"
+    [queryParams]="queryParams"
+    [class.is-active-label]="(activePageService.activePage$ | async) === activeRoute"
+    [attr.aria-current]="(activePageService.activePage$ | async) === activeRoute ? 'page' : null"
+    class="cv-menu-item"
+  >
+    {{ label }}
+  </a>
+}
