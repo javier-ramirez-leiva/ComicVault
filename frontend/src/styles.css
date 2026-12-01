@@ -45,11 +45,14 @@
   --ui-request-badge-background: oklch(96% 0.008 var(--surface-hue));
   --ui-request-badge-border: oklch(60% 0.015 var(--surface-hue));
   --ui-request-badge-icon: oklch(43% 0.015 var(--surface-hue));
+  --ui-search-card-art-opacity: 0.20;
+  --ui-search-card-scrim: color-mix(in srgb, var(--ui-surface) 55%, transparent);
   --ui-on-action: #ffffff;
 }
 
 html.dark {
   color-scheme: dark;
+  --ui-search-card-art-opacity: 0.32;
   --ui-canvas: oklch(19.5% calc(0.0199 * var(--surface-tint)) var(--surface-hue));
   --ui-surface: oklch(23.34% calc(0.0237 * var(--surface-tint)) var(--surface-hue));
   --ui-raised: oklch(27.84% calc(0.0273 * var(--surface-tint)) var(--surface-hue));

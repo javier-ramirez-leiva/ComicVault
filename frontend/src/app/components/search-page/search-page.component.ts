@@ -26,7 +26,7 @@ import { NoResultsComponent } from '../no-results/no-results.component';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 import { notNullOrUndefined } from 'src/app/utils/rsjx-operators';
 import { ErrorPageComponent } from '../error-page/error-page.component';
-import { ComicSearchTableComponent } from '../comic-search-table/comic-search-table.component';
+import { ComicSearchTableCardsComponent } from '../comic-search-table-cards/comic-search-table-cards.component';
 import { PageNavigatorComponent } from '../page-navigator/page-navigator.component';
 import { PageTitleComponent } from '../page-title/page-title.component';
 
@@ -39,7 +39,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
     NoResultsComponent,
     LoadingSpinnerPageComponent,
     ErrorPageComponent,
-    ComicSearchTableComponent,
+    ComicSearchTableCardsComponent,
     PageNavigatorComponent,
     PageTitleComponent,
   ],

@@ -6,7 +6,7 @@ import { CommonModule } from '@angular/common';
 import { ComicsDownloadGridComponent } from '../comics-download-grid/comics-download-grid.component';
 import { ComicsDatabaseWithDownload, DownloadService } from 'services';
 import { NoResultsComponent } from '../no-results/no-results.component';
-import { ComicSearchTableComponent } from '../comic-search-table/comic-search-table.component';
+import { ComicSearchTableCardsComponent } from '../comic-search-table-cards/comic-search-table-cards.component';
 import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
@@ -15,7 +15,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
     ComicsDownloadGridComponent,
     CommonModule,
     NoResultsComponent,
-    ComicSearchTableComponent,
+    ComicSearchTableCardsComponent,
     PageTitleComponent,
   ],
   templateUrl: './downloads-page.component.html',

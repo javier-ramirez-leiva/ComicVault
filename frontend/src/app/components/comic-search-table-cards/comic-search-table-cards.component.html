@@ -1,0 +1,59 @@
+@let role = (role$ | async) ?? Role.Viewer;
+<ul class="comic-list" aria-label="Comics">
+  @for (row of rows; track row.id) {
+    @if (row.comic$ | async; as comic) {
+      <li class="comic-card">
+        <div class="card-artwork" aria-hidden="true">
+          <img [src]="comic.image" alt="" loading="lazy" />
+        </div>
+        <div class="comic-identity">
+          <a class="cover-link" [routerLink]="comic.url" [attr.aria-label]="comic.title">
+            <img class="cover" [src]="comic.image" [alt]="comic.title" loading="lazy" />
+          </a>
+          <div class="comic-information">
+            <div class="comic-metadata">
+              <span>{{ comic.year }}</span>
+              <span>{{ comic.size }}</span>
+            </div>
+            <a class="comic-title" [routerLink]="comic.url">{{ comic.title }}</a>
+            <div class="comic-category">
+              <app-publisher-cell [category]="comic.category"></app-publisher-cell>
+            </div>
+          </div>
+        </div>
+        <div class="comic-status">
+          <span class="status-label">Status</span>
+          @if (comic.status === 'downloading') {
+            <div class="download-progress">
+              <div class="progress-caption">
+                <span>Downloading</span>
+                @if (comic.progress !== null) {
+                  <span>{{ comic.progress | number: '1.0-0' }}%</span>
+                }
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="Download progress"
+                aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="comic.progress">
+                <div class="progress-fill" [class.indeterminate]="comic.progress === null"
+                  [style.width.%]="comic.progress ?? 35"></div>
+              </div>
+            </div>
+          } @else if (comic.status === 'downloaded') {
+            <span class="chip chip-success status-chip">DOWNLOADED</span>
+          } @else if (comic.requested) {
+            <span class="chip chip-viewer status-chip">REQUESTED</span>
+          } @else {
+            <span class="chip chip-no status-chip">NOT AVAILABLE</span>
+          }
+        </div>
+        @if (displayAddButton && comic.status === 'not-downloaded' && canRequest(role)) {
+          <div class="comic-actions">
+            @if (canDownload(role)) {
+              <app-download-button [comic]="comic.original" [mini]="false"></app-download-button>
+            }
+            <app-request-button [comic]="comic.original" [mini]="false"></app-request-button>
+          </div>
+        }
+      </li>
+    }
+  }
+</ul>

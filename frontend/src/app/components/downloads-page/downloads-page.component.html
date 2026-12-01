@@ -8,10 +8,10 @@
       @if (gridService.gridOptionActivePage$ | async) {
         <app-comics-download-grid [comics]="comics"></app-comics-download-grid>
       } @else {
-        <app-comic-search-table
+        <app-comic-search-table-cards
           [comics]="comics"
           [displayAddButton]="false"
-        ></app-comic-search-table>
+        ></app-comic-search-table-cards>
       }
     }
   }
