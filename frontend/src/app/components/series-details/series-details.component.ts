@@ -36,7 +36,7 @@ import { SeriesNotFoundComponent } from '../series-not-found/series-not-found.co
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 import { Row, TwoColumnsTableComponent } from '../two-columns-table/two-columns-table.component';
 import { fromCategoryToRow } from '../comic-database-details/comic-database-details.component';
-import { ComicDatabaseTableComponent } from '../comic-database-table/comic-database-table.component';
+import { ComicDatabaseTableCardComponent } from '../comic-database-table-card/comic-database-table-card.component';
 import { EditMetadataButtonComponent } from '../edit-metadata-button/edit-metadata-button.component';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
@@ -59,7 +59,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
     SeriesNotFoundComponent,
     LoadingSpinnerPageComponent,
     TwoColumnsTableComponent,
-    ComicDatabaseTableComponent,
+    ComicDatabaseTableCardComponent,
     EditMetadataButtonComponent,
     PageTitleComponent,
   ],

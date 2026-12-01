@@ -83,11 +83,11 @@
             (onComicsChange)="onComicsChange($event)"
           ></app-comics-database-grid>
         } @else {
-          <app-comic-database-table
+          <app-comic-database-table-card
             [comics]="comics"
             [editStatus]="editStatus"
             (onComicsChange)="onComicsChange($event)"
-          ></app-comic-database-table>
+          ></app-comic-database-table-card>
         }
       </div>
     }

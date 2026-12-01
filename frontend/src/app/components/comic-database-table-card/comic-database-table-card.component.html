@@ -1,0 +1,58 @@
+<ul class="comic-list" aria-label="Comics" cdkDropList (cdkDropListDropped)="drop($event)">
+  @for (rowComic of rowComics; track rowComic.comic.id) {
+    @let comic = rowComic.comic;
+    @let selecting = coverCardClickCollector.getMultiSelect();
+    <li class="comic-card database-card" cdkDrag [cdkDragDisabled]="!editStatus"
+      [class.is-selected]="rowComic.hovered" [class.is-selecting]="selecting"
+      (click)="onClickRow(rowComic)">
+      <div class="card-artwork" aria-hidden="true">
+        <img [src]="coverUrl(comic)" alt="" loading="lazy" />
+      </div>
+      <div class="comic-identity">
+        @if (selecting) {
+          <div class="selection-control" (click)="$event.stopPropagation()">
+            <app-boolean-checkbox [value]="rowComic.hovered"
+              (valueChange)="onClickRowCheckbox(rowComic, $event)"></app-boolean-checkbox>
+          </div>
+        }
+        @if (editStatus) {
+          <button type="button" class="drag-handle" cdkDragHandle aria-label="Reorder issue"
+            (click)="$event.stopPropagation()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+              stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 9h16.5m-16.5 6h16.5" />
+            </svg>
+          </button>
+        }
+        <a class="cover-link" [routerLink]="selecting ? null : ['/comics', comic.id, 'details']"
+          [attr.aria-label]="comic.title" [attr.tabindex]="selecting ? -1 : null">
+          <img class="cover" [src]="coverUrl(comic)" [alt]="comic.title" loading="lazy" />
+        </a>
+        <div class="comic-information">
+          <div class="comic-metadata">
+            <span>{{ comic.year.trim().length > 0 ? comic.year : 'N/A' }}</span>
+            <span>{{ comic.size }}</span>
+          </div>
+          <a class="comic-title" [routerLink]="selecting ? null : ['/comics', comic.id, 'details']"
+            [attr.tabindex]="selecting ? -1 : null">{{ comic.title }}</a>
+          <div class="comic-category series-metadata">
+            <app-publisher-cell [category]="comic.category"></app-publisher-cell>
+            @if (comic.seriesTitle) {
+              <a class="series-link" [routerLink]="selecting ? null : ['/series', comic.seriesID, 'details']"
+                [attr.tabindex]="selecting ? -1 : null">{{ comic.seriesTitle }}</a>
+            }
+            <span class="issue-number">#{{ comic.issue }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="comic-status">
+        <span class="status-label">Status</span>
+        <app-status-cell [comic]="comic"></app-status-cell>
+      </div>
+      <div class="comic-added">
+        <span class="status-label">Added</span>
+        <span>{{ comic.createdAt | date: 'mediumDate' }}</span>
+      </div>
+    </li>
+  }
+</ul>

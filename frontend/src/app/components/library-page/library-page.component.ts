@@ -10,7 +10,7 @@ import { FilterFunnel } from '../funnel-button/funnel-button.component';
 import { MultiSelectService } from 'services';
 import { NoResultsComponent } from '../no-results/no-results.component';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
-import { ComicDatabaseTableComponent } from '../comic-database-table/comic-database-table.component';
+import { ComicDatabaseTableCardComponent } from '../comic-database-table-card/comic-database-table-card.component';
 import { SeriesTableComponent } from '../series-table/series-table.component';
 import { ActivatedRoute } from '@angular/router';
 import { PageTitleComponent } from '../page-title/page-title.component';
@@ -23,7 +23,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
     SeriesGridComponent,
     NoResultsComponent,
     LoadingSpinnerPageComponent,
-    ComicDatabaseTableComponent,
+    ComicDatabaseTableCardComponent,
     SeriesTableComponent,
     PageTitleComponent,
   ],

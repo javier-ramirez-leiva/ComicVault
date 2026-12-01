@@ -1,138 +1,7 @@
-/* Responsive search cards. Theme colors and shared controls remain global. */
-:host {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  container-type: inline-size;
-}
+@import '../../../styles/shared/comic-list-card.less';
 
-.comic-list {
-  display: grid;
-  gap: var(--cv-collection-gap);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.comic-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.4fr) minmax(10rem, 0.34fr);
-  align-items: center;
-  gap: 1.25rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--cv-radius-xl);
-  background: var(--ui-surface);
-  color: var(--ui-text);
-
-  &:not(:has(.comic-actions)) {
-    grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.4fr);
-  }
-}
-
-@media (max-width: 767.98px) {
-  .card-artwork img {
-    width: 100%;
-    mask-image: linear-gradient(to right, black 0%, transparent 100%);
-  }
-}
-
-.card-artwork {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-
-  img {
-    width: clamp(18rem, 30%, 40rem);
-    height: 100%;
-    object-fit: cover;
-    object-position: center 35%;
-    opacity: var(--ui-search-card-art-opacity);
-
-    mask-image: linear-gradient(to right, black 0%, black 20%, transparent 100%);
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--ui-search-card-scrim), var(--ui-surface) 66%);
-  }
-}
-
-.comic-identity {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  gap: 0.85rem;
-}
-
-.cover-link {
-  display: block;
-  flex: 0 0 4.5rem;
-}
-
-.cover {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: contain;
-  border: 1px solid var(--ui-border);
-  border-radius: var(--cv-radius-md);
-  background: var(--ui-raised);
-}
-
-.comic-information {
-  display: grid;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.comic-metadata {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.85rem;
-  color: var(--ui-muted);
-  font-size: 0.8125rem;
-  font-weight: 550;
-}
-
-.comic-title {
-  color: var(--ui-text);
-  font-size: 1.05rem;
-  font-weight: 650;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
-  text-decoration: none;
-
-  &:hover {
-    text-decoration: underline;
-  }
-}
-
-.comic-category {
-  display: flex;
-  align-items: center;
-  color: var(--ui-muted);
-  font-size: 0.8125rem;
-}
-
-.comic-status {
-  display: grid;
-  justify-items: start;
-  gap: 0.4rem;
-  min-width: 0;
-}
-
-.status-label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--ui-muted);
+.comic-card:not(:has(.comic-actions)) {
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.25fr);
 }
 
 .status-chip {
@@ -169,18 +38,12 @@
   background: var(--ui-action);
   transition: width 150ms ease;
 
-  &.indeterminate {
-    animation: card-progress 1.5s ease-in-out infinite alternate;
-  }
+  &.indeterminate { animation: card-progress 1.5s ease-in-out infinite alternate; }
 }
 
 @keyframes card-progress {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(185%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(185%); }
 }
 
 .comic-actions {
@@ -188,50 +51,21 @@
   gap: 0.5rem;
   min-width: 0;
 
-  > * {
-    display: block;
-    min-width: 0;
-  }
+  > * { display: block; min-width: 0; }
 }
 
-/* Use available content width, not device width (the sidebar takes space). */
 @container (max-width: 850px) {
-  .comic-card,
   .comic-card:not(:has(.comic-actions)) {
     grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.5fr);
-    gap: 0.85rem;
   }
-  .comic-actions {
-    grid-column: 1 / -1;
-  }
+  .comic-actions { grid-column: 1 / -1; }
 }
 
 @container (max-width: 480px) {
-  .comic-card,
-  .comic-card:not(:has(.comic-actions)) {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 0.85rem;
-    gap: 0.85rem;
-  }
-  .card-artwork img {
-    width: 100%;
-  }
-  .card-artwork::after {
-    background: linear-gradient(90deg, var(--ui-search-card-scrim), var(--ui-surface));
-  }
-  .cover-link {
-    flex-basis: 3.75rem;
-  }
-  .comic-status {
-    width: 100%;
-  }
+  .comic-card:not(:has(.comic-actions)) { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .progress-fill {
-    transition: none;
-  }
-  .progress-fill.indeterminate {
-    animation: none;
-  }
+  .progress-fill { transition: none; }
+  .progress-fill.indeterminate { animation: none; }
 }

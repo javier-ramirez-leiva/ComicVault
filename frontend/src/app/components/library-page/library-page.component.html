@@ -8,7 +8,7 @@
         @if (gridService.gridOptionActivePage$ | async) {
           <app-comics-database-grid [comics]="filteredComics"></app-comics-database-grid>
         } @else {
-          <app-comic-database-table [comics]="filteredComics"></app-comic-database-table>
+          <app-comic-database-table-card [comics]="filteredComics"></app-comic-database-table-card>
         }
       }
     } @else {

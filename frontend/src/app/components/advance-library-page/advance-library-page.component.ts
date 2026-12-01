@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { NoResultsComponent } from '../no-results/no-results.component';
 import { ComicsDatabaseGridComponent } from '../comics-database-grid/comics-database-grid.component';
-import { ComicDatabaseTableComponent } from '../comic-database-table/comic-database-table.component';
+import { ComicDatabaseTableCardComponent } from '../comic-database-table-card/comic-database-table-card.component';
 import { SeriesGridComponent } from '../series-grid/series-grid.component';
 import { SeriesTableComponent } from '../series-table/series-table.component';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
@@ -18,7 +18,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
   imports: [
     NoResultsComponent,
     ComicsDatabaseGridComponent,
-    ComicDatabaseTableComponent,
+    ComicDatabaseTableCardComponent,
     SeriesGridComponent,
     SeriesTableComponent,
     LoadingSpinnerPageComponent,
