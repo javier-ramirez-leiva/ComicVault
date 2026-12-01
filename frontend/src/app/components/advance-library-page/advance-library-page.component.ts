@@ -3,7 +3,7 @@ import { NoResultsComponent } from '../no-results/no-results.component';
 import { ComicsDatabaseGridComponent } from '../comics-database-grid/comics-database-grid.component';
 import { ComicDatabaseTableCardComponent } from '../comic-database-table-card/comic-database-table-card.component';
 import { SeriesGridComponent } from '../series-grid/series-grid.component';
-import { SeriesTableComponent } from '../series-table/series-table.component';
+import { SeriesTableCardComponent } from '../series-table-card/series-table-card.component';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 import { CommonModule } from '@angular/common';
 import { combineLatest, filter, map, Observable, startWith, switchMap } from 'rxjs';
@@ -20,7 +20,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
     ComicsDatabaseGridComponent,
     ComicDatabaseTableCardComponent,
     SeriesGridComponent,
-    SeriesTableComponent,
+    SeriesTableCardComponent,
     LoadingSpinnerPageComponent,
     CommonModule,
     PageTitleComponent,

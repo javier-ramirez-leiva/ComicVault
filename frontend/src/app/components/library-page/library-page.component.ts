@@ -11,7 +11,7 @@ import { MultiSelectService } from 'services';
 import { NoResultsComponent } from '../no-results/no-results.component';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 import { ComicDatabaseTableCardComponent } from '../comic-database-table-card/comic-database-table-card.component';
-import { SeriesTableComponent } from '../series-table/series-table.component';
+import { SeriesTableCardComponent } from '../series-table-card/series-table-card.component';
 import { ActivatedRoute } from '@angular/router';
 import { PageTitleComponent } from '../page-title/page-title.component';
 
@@ -24,7 +24,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
     NoResultsComponent,
     LoadingSpinnerPageComponent,
     ComicDatabaseTableCardComponent,
-    SeriesTableComponent,
+    SeriesTableCardComponent,
     PageTitleComponent,
   ],
   templateUrl: './library-page.component.html',

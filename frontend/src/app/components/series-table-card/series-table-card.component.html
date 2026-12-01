@@ -1,0 +1,38 @@
+<ul class="comic-list" aria-label="Series">
+  @for (serie of series; track serie.id) {
+    <li class="comic-card">
+      <div class="card-artwork" aria-hidden="true">
+        <img [src]="coverUrl(serie)" alt="" loading="lazy" />
+      </div>
+      <div class="comic-identity">
+        <a class="cover-link" [routerLink]="['/series', serie.id, 'details']" [attr.aria-label]="serie.title">
+          <img class="cover" [src]="coverUrl(serie)" [alt]="serie.title" loading="lazy" />
+        </a>
+        <div class="comic-information">
+          <div class="comic-metadata">
+            <span>{{ serie.year.trim().length > 0 ? serie.year : 'N/A' }}</span>
+          </div>
+          <a class="comic-title" [routerLink]="['/series', serie.id, 'details']">{{ serie.title }}</a>
+          <div class="comic-category">
+            <app-publisher-cell [category]="serie.category"></app-publisher-cell>
+          </div>
+        </div>
+      </div>
+      <div class="comic-status">
+        <span class="status-label">Issues read</span>
+        <span class="issue-count">{{ serie.readIssues }} / {{ serie.totalIssues }}</span>
+        @if (serie.totalIssues > 0) {
+          <div class="reading-progress" role="progressbar" aria-label="Issues read"
+            [attr.aria-valuemin]="0" [attr.aria-valuemax]="serie.totalIssues"
+            [attr.aria-valuenow]="serie.readIssues">
+            <span [style.width.%]="readingProgress(serie)"></span>
+          </div>
+        }
+      </div>
+      <div class="latest-addition">
+        <span class="status-label">Latest addition</span>
+        <span>{{ serie.modifiedAt | date: 'mediumDate' }}</span>
+      </div>
+    </li>
+  }
+</ul>
