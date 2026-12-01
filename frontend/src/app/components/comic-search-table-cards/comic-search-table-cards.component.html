@@ -31,14 +31,23 @@
                   <span>{{ comic.progress | number: '1.0-0' }}%</span>
                 }
               </div>
-              <div class="progress-track" role="progressbar" aria-label="Download progress"
-                aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="comic.progress">
-                <div class="progress-fill" [class.indeterminate]="comic.progress === null"
-                  [style.width.%]="comic.progress ?? 35"></div>
+              <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="Download progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                [attr.aria-valuenow]="comic.progress"
+              >
+                <div
+                  class="progress-fill"
+                  [class.indeterminate]="comic.progress === null"
+                  [style.width.%]="comic.progress ?? 35"
+                ></div>
               </div>
             </div>
           } @else if (comic.status === 'downloaded') {
-            <span class="chip chip-success status-chip">DOWNLOADED</span>
+            <span class="chip chip-success status-chip">AVAILABLE</span>
           } @else if (comic.requested) {
             <span class="chip chip-viewer status-chip">REQUESTED</span>
           } @else {

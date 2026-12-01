@@ -123,12 +123,12 @@
           <app-expander-button
             appHideRoles
             [appHideForRoles]="[Role.Owner, Role.Contributor, Role.Requester, Role.Viewer]"
-            title="Progress details"
+            title="Reading progress"
             [settingsStyle]="true"
             [upperBorder]="true"
             [bottomBorder]="true"
             (buttonClicked)="toggleDisplayProgressDetails()"
-            description="Comic progresses per user"
+            description="Breakdown by user"
           ></app-expander-button>
           @if (displayProgressDetails()) {
             <div class="container-5">
