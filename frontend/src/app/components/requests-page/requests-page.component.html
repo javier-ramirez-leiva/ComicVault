@@ -1,0 +1,30 @@
+<div class="whole-page-container cv-collection-page">
+  <app-page-title
+    [title]="'Requests'"
+    [subtitle]="'Review comic requests and their availability in the library'"
+  ></app-page-title>
+  @if (requestsState$ | async; as state) {
+    @switch (state.kind) {
+      @case ('loading') {
+        <app-loading-spinner-page></app-loading-spinner-page>
+      }
+      @case ('loaded') {
+        @if (state.requests.length) {
+          <app-comic-requests-table-card
+            [requests]="state.requests"
+          ></app-comic-requests-table-card>
+        } @else {
+          <app-no-results></app-no-results>
+        }
+      }
+      @case ('error') {
+        <div class="cv-account-panel cv-account-empty requests-error" role="alert">
+          <p>Unable to load comic requests.</p>
+          <button type="button" class="cv-account-action" (click)="retryRequests()">
+            Try again
+          </button>
+        </div>
+      }
+    }
+  }
+</div>

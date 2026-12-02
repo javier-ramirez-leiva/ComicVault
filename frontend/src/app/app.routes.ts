@@ -24,6 +24,7 @@ import { ExceptionsPageComponent } from 'components';
 import { ExceptionPageComponent } from 'components';
 import { AdvanceLibraryPageComponent } from 'components';
 import { advanceLibraryRedirectGuard } from './guard/advance-library-redirect-guard';
+import { RequestsPageComponent } from 'components';
 
 export const routes: Routes = [
   {
@@ -108,6 +109,12 @@ export const routes: Routes = [
     path: 'downloads',
     component: DownloadsPageComponent,
     title: 'Downloads',
+    canActivate: [authGuard],
+  },
+  {
+    path: 'requests',
+    component: RequestsPageComponent,
+    title: 'Requests',
     canActivate: [authGuard],
   },
   {

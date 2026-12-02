@@ -127,3 +127,5 @@ export * from './page-title/page-title.component';
 export * from './delete-request-button/delete-request-button.component';
 export * from './comment-button/comment-button.component';
 export * from './modal-comment/modal-comment.component';
+export * from './comic-requests-table-card/comic-requests-table-card.component';
+export * from './requests-page/requests-page.component';

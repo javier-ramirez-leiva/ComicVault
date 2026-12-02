@@ -28,6 +28,9 @@ export class ComicRequestsService {
   public readonly requests$: Observable<ComicRequestAndComic[]> =
     this.requestsCache$.asObservable();
 
+  /** Refresh notifications for views that load all requests. */
+  public readonly requestsChanged$ = this.refreshTrigger$.asObservable();
+
   constructor() {
     this.refreshTrigger$
       .pipe(
@@ -63,7 +66,9 @@ export class ComicRequestsService {
   }
 
   cleanRequests(): Observable<void> {
-    return this.httpService.request<void>('POST', `/requests/clean`);
+    return this.httpService.request<void>('POST', `/requests/clean`).pipe(
+      tap(() => this.refreshRequests()),
+    );
   }
 
   getRequest(idGc: string): Observable<ComicRequestAndComic> {
@@ -74,12 +79,9 @@ export class ComicRequestsService {
     return this.httpService
       .request<void>('DELETE', `/requests/delete?idGc=${encodeURIComponent(idGc)}`)
       .pipe(
-        tap(() => {
-          this.requestsCache$.next(
-            this.requestsCache$.value.filter((request) => request.comicRequest.idGc !== idGc),
-          );
-          this.refreshRequests();
-        }),
+        // The API identifies requests by idGc, not by requester. Reload the
+        // authoritative lists rather than guessing which rows were removed.
+        tap(() => this.refreshRequests()),
       );
   }
 }

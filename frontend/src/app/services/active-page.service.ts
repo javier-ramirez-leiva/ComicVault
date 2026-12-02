@@ -12,6 +12,7 @@ const pages = [
   'advanceLibrary',
   'search',
   'downloads',
+  'requests',
   'users',
   'devices',
   'settings',

@@ -5,6 +5,7 @@ import {
   WindowService,
   NotifierService,
   GridService,
+  ComicRequestsService,
 } from 'services';
 import {
   BehaviorSubject,
@@ -63,6 +64,7 @@ export class SearchPageComponent implements OnInit {
   private readonly windowService = inject(WindowService);
   private readonly notifierService = inject(NotifierService);
   protected readonly gridService = inject(GridService);
+  private readonly requestsService = inject(ComicRequestsService);
 
   constructor() {
     const pagesRatio = this.paginationRatioService.getPaginationRatio();
@@ -125,6 +127,7 @@ export class SearchPageComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.requestsService.refreshRequests();
     this.comicsQuery$.pipe(untilDestroyed(this)).subscribe((comics: ComicsSearch[]) => {
       const currentComics = this.comics$.getValue();
       if (currentComics === undefined) {
