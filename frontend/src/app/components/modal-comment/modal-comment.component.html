@@ -1,0 +1,31 @@
+<div class="cv-dialog" role="dialog" aria-modal="true" aria-label="Request comment">
+  <header class="cv-dialog-header">
+    <h2>Request comment</h2>
+    <app-cross-modal (onCloseClick)="cancel()"></app-cross-modal>
+  </header>
+  <div class="cv-dialog-body">
+    <dl class="request-metadata">
+      <div>
+        <dt>Requested by</dt>
+        <dd>{{ data?.username }}</dd>
+      </div>
+      @if (data?.date) {
+        <div>
+          <dt>Requested on</dt>
+          <dd>{{ data?.date | date: 'medium' }}</dd>
+        </div>
+      }
+    </dl>
+    <section class="comment-section" aria-label="Comment">
+      <h3>Comment</h3>
+      @if (data?.comment?.trim()) {
+        <p class="cv-dialog-message comment-content">{{ data?.comment }}</p>
+      } @else {
+        <p class="cv-dialog-message comment-content empty-comment">No comment provided.</p>
+      }
+    </section>
+  </div>
+  <footer class="cv-dialog-actions">
+    <button type="button" class="button-text button-deactivated" (click)="cancel()">Close</button>
+  </footer>
+</div>

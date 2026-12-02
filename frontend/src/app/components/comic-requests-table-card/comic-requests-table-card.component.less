@@ -1,17 +1,30 @@
 @import '../../../styles/shared/comic-list-card.less';
 
-.comic-card {
-  grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.25fr);
+.request-user {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.4rem;
+  color: var(--ui-muted);
+  font-size: 0.8125rem;
+  min-width: 0;
+}
+
+.request-username {
+  color: var(--ui-text);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.comic-actions {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
 }
 
 @container (max-width: 850px) {
-  .comic-card {
-    grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.5fr);
-  }
-}
-
-@container (max-width: 480px) {
-  .comic-card {
-    grid-template-columns: minmax(0, 1fr);
+  .comic-actions {
+    grid-column: 1 / -1;
   }
 }

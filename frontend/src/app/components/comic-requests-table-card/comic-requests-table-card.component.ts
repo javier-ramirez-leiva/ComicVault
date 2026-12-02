@@ -2,11 +2,13 @@ import { Component, inject, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Category, ComicRequestAndComic, isCategory } from 'interfaces';
 import { ConfigURLService } from 'services';
+import { CommentButtonComponent } from '../comment-button/comment-button.component';
+import { DeleteRequestButtonComponent } from '../delete-request-button/delete-request-button.component';
 import { PublisherCellComponent } from '../publisher-cell/publisher-cell.component';
 
 @Component({
   selector: 'app-comic-requests-table-card',
-  imports: [RouterLink, PublisherCellComponent],
+  imports: [RouterLink, PublisherCellComponent, CommentButtonComponent, DeleteRequestButtonComponent],
   templateUrl: './comic-requests-table-card.component.html',
   styleUrl: './comic-requests-table-card.component.less',
 })

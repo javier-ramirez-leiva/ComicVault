@@ -4,7 +4,6 @@ import {
   BehaviorSubject,
   catchError,
   EMPTY,
-  exhaustMap,
   filter,
   Observable,
   Subject,
@@ -32,10 +31,10 @@ export class ComicRequestsService {
   constructor() {
     this.refreshTrigger$
       .pipe(
-        switchMap(() => this.usersService.getMeUser()),
-        filter((user) => user.role !== Role.Viewer),
-        exhaustMap(() =>
-          this.requestsMe().pipe(
+        switchMap(() =>
+          this.usersService.getMeUser().pipe(
+            filter((user) => user.role !== Role.Viewer),
+            switchMap(() => this.requestsMe()),
             tap((requests) => this.requestsCache$.next(requests)),
             catchError(() => EMPTY),
           ),
@@ -72,6 +71,15 @@ export class ComicRequestsService {
   }
 
   deleteRequest(idGc: string): Observable<void> {
-    return this.httpService.request<void>('DELETE', `/requests/delete?idGc=${idGc}`);
+    return this.httpService
+      .request<void>('DELETE', `/requests/delete?idGc=${encodeURIComponent(idGc)}`)
+      .pipe(
+        tap(() => {
+          this.requestsCache$.next(
+            this.requestsCache$.value.filter((request) => request.comicRequest.idGc !== idGc),
+          );
+          this.refreshRequests();
+        }),
+      );
   }
 }

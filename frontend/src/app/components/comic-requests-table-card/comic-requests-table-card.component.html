@@ -1,5 +1,5 @@
 <ul class="comic-list" aria-label="Requested comics">
-  @for (request of requests; track request.comicRequest.requestId) {
+  @for (request of requests; track request.comicRequest.username + ":" + request.comicRequest.idGc) {
     @let title = request.comic?.title ?? request.comicRequest.title;
     @let image = coverUrl(request);
     @let link = detailsLink(request);
@@ -20,6 +20,10 @@
           <div class="comic-category">
             <app-publisher-cell [category]="publisherCategory(request)"></app-publisher-cell>
           </div>
+          <div class="request-user">
+            <span>Requested by</span>
+            <span class="request-username">{{ request.comicRequest.username }}</span>
+          </div>
         </div>
       </div>
       <div class="comic-status">
@@ -29,6 +33,10 @@
         } @else {
           <span class="chip chip-viewer status-chip">REQUESTED</span>
         }
+      </div>
+      <div class="comic-actions">
+        <app-comment-button [comic]="request.comicRequest"></app-comment-button>
+        <app-delete-request-button [comic]="request.comicRequest"></app-delete-request-button>
       </div>
     </li>
   }

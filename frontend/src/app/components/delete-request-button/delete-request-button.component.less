@@ -1,0 +1,15 @@
+/* Use the shared destructive action variant and centralized theme tokens. */
+:host {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.cv-action-button {
+  height: auto;
+
+  &:disabled {
+    cursor: not-allowed;
+    background: var(--ui-surface);
+  }
+}

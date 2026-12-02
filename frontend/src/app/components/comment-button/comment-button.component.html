@@ -1,0 +1,24 @@
+<button
+  type="button"
+  class="button-icon cv-action-button"
+  [attr.aria-label]="'View comment for ' + comic().title"
+  aria-haspopup="dialog"
+  (click)="displayComment($event)"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke-width="1.5"
+    stroke="currentColor"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25-9 3.694-9 8.25c0 2.103.865 4.022 2.287 5.48.32.328.548.745.456 1.194a5.97 5.97 0 0 1-1.03 2.323A5.97 5.97 0 0 0 8.52 19.63a9.72 9.72 0 0 0 3.48.62Z"
+    ></path>
+  </svg>
+  <span class="cv-action-label">View comment</span>
+</button>
