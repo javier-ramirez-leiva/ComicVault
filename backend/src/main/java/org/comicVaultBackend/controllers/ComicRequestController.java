@@ -12,7 +12,6 @@ import org.comicVaultBackend.services.ComicRequestService;
 import org.comicVaultBackend.services.ConfigurationService;
 import org.comicVaultBackend.services.SlackNotifyService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.Nullable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
@@ -70,8 +69,8 @@ public class ComicRequestController {
     public void createRequest(@RequestBody ComicRequestQuery requestQuery) throws EntityAlreadyExistringException, SlackNotifyException {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
         // Check if the username and idgc already exists
-        if (!comicRequestService.getRequestForUserAndIdGc(username, requestQuery.getIdGc()).isEmpty()) {
-            //throw new EntityAlreadyExistringException(requestQuery.getIdGc(), EntityNotFoundException.Entity.REQUEST);
+        if (comicRequestService.getRequestByIdGc(requestQuery.getIdGc()).isPresent()) {
+            throw new EntityAlreadyExistringException(requestQuery.getIdGc(), EntityNotFoundException.Entity.REQUEST);
         }
         ComicRequestDTO comicRequestDTO = comicRequestService.createRequest(requestQuery, username);
         slackNotifyService.sendRequestNotification("Request", configurationService.getNotificationFile(), configurationService.getConfiguration().getSlackConfiguration().getSlackWebHook(), configurationService.getConfiguration().getSlackConfiguration().getComicVaultBaseUrl(),
@@ -87,33 +86,12 @@ public class ComicRequestController {
 
     @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
     @GetMapping(path = "/requests/get")
-    public ComicRequestEntity getRequest(@RequestParam(name = "id", required = true) Long id)
+    public ComicRequestEntity getRequest(@RequestParam(name = "idGc", required = true) String idGc)
             throws EntityNotFoundException {
-        Optional<ComicRequestEntity> requestEntity = comicRequestService.getRequestById(id);
+        Optional<ComicRequestEntity> requestEntity = comicRequestService.getRequestByIdGc(idGc);
         if (requestEntity.isEmpty()) {
-            throw new EntityNotFoundException(id, EntityNotFoundException.Entity.REQUEST);
+            throw new EntityNotFoundException(idGc, EntityNotFoundException.Entity.REQUEST);
         }
         return requestEntity.get();
-    }
-
-    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
-    @GetMapping(path = "/requests/me/getByIdGc")
-    @Nullable
-    public ComicRequestDTO getRequestMeByIdGc(@RequestParam(name = "idGc", required = true) String idGc) {
-        String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        List<ComicRequestDTO> requestEntities = comicRequestService.getRequestForUserAndIdGc(username, idGc);
-        return !requestEntities.isEmpty() ? requestEntities.get(0) : null;
-    }
-
-    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
-    @GetMapping(path = "/requests/me/getById")
-    public ComicRequestDTO getRequestMeById(@RequestParam(name = "idGc", required = true) Long id)
-            throws EntityNotFoundException {
-        String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        ComicRequestDTO comicRequestDTO = comicRequestService.getRequestByIdAndUser(id, username);
-        if (comicRequestDTO == null) {
-            throw new EntityNotFoundException(id, EntityNotFoundException.Entity.REQUEST);
-        }
-        return comicRequestDTO;
     }
 }

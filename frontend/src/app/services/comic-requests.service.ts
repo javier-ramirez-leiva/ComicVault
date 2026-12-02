@@ -67,21 +67,7 @@ export class ComicRequestsService {
     return this.httpService.request<void>('POST', `/requests/clean`);
   }
 
-  getRequest(requestId: number): Observable<ComicRequestAndComic> {
-    return this.httpService.request<ComicRequestAndComic>('GET', `/requests/get?id=${requestId}`);
-  }
-
-  getRequestMeById(requestId: number): Observable<ComicRequestAndComic | undefined> {
-    return this.httpService.request<ComicRequestAndComic>(
-      'GET',
-      `/requests/me/getById?id=${requestId}`,
-    );
-  }
-
-  getRequestMeByIdGc(idGc: string): Observable<ComicRequestAndComic | undefined> {
-    return this.httpService.request<ComicRequestAndComic>(
-      'GET',
-      `/requests/me/getByIdGc?idGc=${idGc}`,
-    );
+  getRequest(idGc: string): Observable<ComicRequestAndComic> {
+    return this.httpService.request<ComicRequestAndComic>('GET', `/requests/get?idGc=${idGc}`);
   }
 }

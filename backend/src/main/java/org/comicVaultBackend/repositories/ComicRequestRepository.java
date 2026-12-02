@@ -5,8 +5,6 @@ import org.springframework.data.repository.CrudRepository;
 
 import java.util.List;
 
-public interface ComicRequestRepository extends CrudRepository<ComicRequestEntity, Long> {
-    List<ComicRequestEntity> findAllByIdGc(String idgc);
-
+public interface ComicRequestRepository extends CrudRepository<ComicRequestEntity, String> {
     List<ComicRequestEntity> findAllByOrderByCreatedAtDesc();
 }

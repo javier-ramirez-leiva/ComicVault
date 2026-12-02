@@ -13,10 +13,8 @@ import org.comicVaultBackend.repositories.ComicRequestRepository;
 import org.comicVaultBackend.services.ComicRequestService;
 import org.comicVaultBackend.services.ComicService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -40,26 +38,20 @@ public class ComicRequestServiceImpl implements ComicRequestService {
     @Override
     @CVWriteTransaction
     public ComicRequestDTO createRequest(ComicRequestQuery requestQuery, String username) {
-        List<ComicRequestEntity> listRequests = comicRequestRepository.findAllByIdGc(requestQuery.getIdGc());
-        ComicRequestEntity requestEntity = null;
-        // There should be only one match
-        if (listRequests.size() > 0) {
-            requestEntity = listRequests.get(0);
-        } else {
-            requestEntity = ComicRequestEntity.builder()
-                    .idGc(requestQuery.getIdGc())
-                    .title(requestQuery.getTitle())
-                    .link(requestQuery.getLink())
-                    .image(requestQuery.getImage())
-                    .category(requestQuery.getCategory())
-                    .year(requestQuery.getYear())
-                    .size(requestQuery.getSize())
-                    .comments(new ArrayList<>())
-                    .build();
-        }
-        requestEntity.getComments().add(new ComicRequestEntity.ComicRequestComment(username, requestQuery.getComment()));
+        ComicRequestEntity requestEntity = ComicRequestEntity.builder()
+                .idGc(requestQuery.getIdGc())
+                .title(requestQuery.getTitle())
+                .link(requestQuery.getLink())
+                .image(requestQuery.getImage())
+                .category(requestQuery.getCategory())
+                .year(requestQuery.getYear())
+                .size(requestQuery.getSize())
+                .build();
+
+        requestEntity.setComment(requestQuery.getComment());
+        requestEntity.setUsername(username);
         save(requestEntity);
-        return mapWithUsernameFilter(username, requestEntity);
+        return requestMapper.mapTo(requestEntity);
     }
 
     @Override
@@ -80,37 +72,17 @@ public class ComicRequestServiceImpl implements ComicRequestService {
 
     @Override
     @CVReadTransaction
-    public Optional<ComicRequestEntity> getRequestById(Long requestId) {
-        return comicRequestRepository.findById(requestId);
-    }
-
-    @Override
-    @CVReadTransaction
-    @Nullable
-    public ComicRequestDTO getRequestByIdAndUser(Long requestId, String username) {
-        Optional<ComicRequestEntity> requestEntity = getRequestById(requestId);
-        if (requestEntity.isEmpty() || requestEntity.get().getComments().stream().noneMatch(comment -> comment.getUser().equals(username))) {
-            return null;
-        }
-        return mapWithUsernameFilter(username, requestEntity.get());
-    }
-
-    @Override
-    @CVReadTransaction
     public List<ComicRequestDTO> getRequestForUser(String username) {
         return StreamSupport.stream(comicRequestRepository.findAll().spliterator(), false)
-                .filter(request -> request.getComments().stream().anyMatch(comment -> comment.getUser().equals(username)))
-                .map(requestEntity -> mapWithUsernameFilter(username, requestEntity))
+                .filter(request -> request.getUsername().equals(username))
+                .map(requestMapper::mapTo)
                 .toList();
     }
 
     @Override
     @CVReadTransaction
-    public List<ComicRequestDTO> getRequestForUserAndIdGc(String username, String idGc) {
-        return comicRequestRepository.findAllByIdGc(idGc).stream()
-                .filter(request -> request.getComments().stream().anyMatch(comment -> comment.getUser().equals(username)))
-                .map(requestEntity -> mapWithUsernameFilter(username, requestEntity))
-                .toList();
+    public Optional<ComicRequestEntity> getRequestByIdGc(String idGc) {
+        return comicRequestRepository.findById(idGc);
     }
 
     @Override
@@ -143,13 +115,6 @@ public class ComicRequestServiceImpl implements ComicRequestService {
             comicRequestAndComic.setComic(null);
         }
         return comicRequestAndComic;
-    }
-
-    private ComicRequestDTO mapWithUsernameFilter(String username, ComicRequestEntity requestEntity) {
-        ComicRequestDTO requestDTO = requestMapper.mapTo(requestEntity);
-        requestDTO.setComments(requestDTO.getComments().stream()
-                .filter(comment -> comment.getUser().equals(username)).toList());
-        return requestDTO;
     }
 
 }

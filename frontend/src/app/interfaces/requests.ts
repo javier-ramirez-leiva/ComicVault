@@ -10,8 +10,8 @@ export interface ComicRequest {
   category: string;
   year: string;
   size: string;
-  users: string[];
-  comments: string[];
+  username: string;
+  comment: string;
   createdAt: Date;
 }
 
