@@ -53,12 +53,10 @@ public class ComicRequestServiceImpl implements ComicRequestService {
                     .category(requestQuery.getCategory())
                     .year(requestQuery.getYear())
                     .size(requestQuery.getSize())
-                    .users(new ArrayList<>())
                     .comments(new ArrayList<>())
                     .build();
         }
-        requestEntity.getUsers().add(username);
-        requestEntity.getComments().add(requestQuery.getComment());
+        requestEntity.getComments().add(new ComicRequestEntity.ComicRequestComment(username, requestQuery.getComment()));
         save(requestEntity);
         return requestEntity;
     }
@@ -89,7 +87,7 @@ public class ComicRequestServiceImpl implements ComicRequestService {
     @CVReadTransaction
     public Optional<ComicRequestEntity> getRequestByIdAndUser(Long requestId, String username) {
         Optional<ComicRequestEntity> requestEntity = getRequestById(requestId);
-        if (requestEntity.isPresent() && !requestEntity.get().getUsers().contains(username)) {
+        if (requestEntity.isPresent() && requestEntity.get().getComments().stream().noneMatch(comment -> comment.getUser().equals(username))) {
             return Optional.empty();
         }
         return requestEntity;
@@ -99,8 +97,7 @@ public class ComicRequestServiceImpl implements ComicRequestService {
     @CVReadTransaction
     public List<ComicRequestEntity> getRequestForUser(String username) {
         return StreamSupport.stream(comicRequestRepository.findAll().spliterator(), false)
-                .filter(request -> request.getUsers() != null
-                        && request.getUsers().contains(username))
+                .filter(request -> request.getComments().stream().anyMatch(comment -> comment.getUser().equals(username)))
                 .toList();
     }
 
@@ -108,7 +105,7 @@ public class ComicRequestServiceImpl implements ComicRequestService {
     @CVReadTransaction
     public List<ComicRequestEntity> getRequestForUserAndIdGc(String username, String idGc) {
         return comicRequestRepository.findAllByIdGc(idGc).stream()
-                .filter(request -> request.getUsers().contains(username)).toList();
+                .filter(request -> request.getComments().stream().anyMatch(comment -> comment.getUser().equals(username))).toList();
     }
 
     @Override

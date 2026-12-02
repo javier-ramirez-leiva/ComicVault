@@ -71,7 +71,7 @@ public class SlackNotifyServiceImpl implements SlackNotifyService {
         payloadStr = payloadStr.replace("$comicVaultBaseUrl", comicVaultBaseUrl);
         payloadStr = payloadStr.replace("$username", username);
         //Get latests comment on the list
-        payloadStr = payloadStr.replace("$comment", comicRequestEntity.getComments().get(comicRequestEntity.getComments().size() - 1));
+        payloadStr = payloadStr.replace("$comment", comicRequestEntity.getComments().get(comicRequestEntity.getComments().size() - 1).getComment());
 
         payloadStr = payloadStr.replace("$comic.title", comicRequestEntity.getTitle());
         payloadStr = payloadStr.replace("$comic.image", comicRequestEntity.getImage());
