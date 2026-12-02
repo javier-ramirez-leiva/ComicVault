@@ -45,17 +45,16 @@ export class UserPageComponent implements OnInit {
   private readonly comicRequestsService = inject(ComicRequestsService);
   private readonly requestsRefresh$ = new Subject<void>();
   protected activeTab: 'history' | 'requests' = 'history';
-  protected get showRequestsTab(): boolean {
-    return !this.userParamID;
-  }
 
   protected readonly requestsState$: Observable<RequestsState> = this.requestsRefresh$.pipe(
     startWith(undefined),
-    switchMap(() => this.comicRequestsService.requestsMe().pipe(
-      map((requests): RequestsState => ({ kind: 'loaded', requests })),
-      startWith({ kind: 'loading' } as RequestsState),
-      catchError(() => of<RequestsState>({ kind: 'error' })),
-    )),
+    switchMap(() =>
+      this.comicRequestsService.requestsMe().pipe(
+        map((requests): RequestsState => ({ kind: 'loaded', requests })),
+        startWith({ kind: 'loading' } as RequestsState),
+        catchError(() => of<RequestsState>({ kind: 'error' })),
+      ),
+    ),
   );
 
   protected retryRequests(): void {
@@ -63,15 +62,20 @@ export class UserPageComponent implements OnInit {
   }
 
   protected selectTab(tab: 'history' | 'requests'): void {
-    if (tab === 'requests' && !this.showRequestsTab) return;
     this.activeTab = tab;
   }
 
   protected onTabKeydown(event: KeyboardEvent): void {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
-    const next = event.key === 'Home' ? 'history' : event.key === 'End' ? 'requests'
-      : this.activeTab === 'history' ? 'requests' : 'history';
+    const next =
+      event.key === 'Home'
+        ? 'history'
+        : event.key === 'End'
+          ? 'requests'
+          : this.activeTab === 'history'
+            ? 'requests'
+            : 'history';
     this.selectTab(next);
     const tablist = event.currentTarget as HTMLElement;
     tablist.querySelector<HTMLElement>(`#${next}-tab`)?.focus();
