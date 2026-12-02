@@ -2,9 +2,9 @@ package org.comicVaultBackend.services.impl;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.comicVaultBackend.domain.dto.ComicRequestDTO;
 import org.comicVaultBackend.domain.dto.ComicSearchDetailsDTO;
 import org.comicVaultBackend.domain.entities.ComicEntity;
-import org.comicVaultBackend.domain.entities.ComicRequestEntity;
 import org.comicVaultBackend.exceptions.SlackNotifyException;
 import org.comicVaultBackend.services.SlackNotifyService;
 import org.slf4j.Logger;
@@ -65,22 +65,22 @@ public class SlackNotifyServiceImpl implements SlackNotifyService {
     }
 
     @Override
-    public void sendRequestNotification(String template, Path notificationFile, String slackWebHook, String comicVaultBaseUrl, ComicRequestEntity comicRequestEntity, String username) throws SlackNotifyException {
+    public void sendRequestNotification(String template, Path notificationFile, String slackWebHook, String comicVaultBaseUrl, ComicRequestDTO comicRequest, String username) throws SlackNotifyException {
 
         String payloadStr = getTemplatePayloadStr(template, notificationFile);
         payloadStr = payloadStr.replace("$comicVaultBaseUrl", comicVaultBaseUrl);
         payloadStr = payloadStr.replace("$username", username);
         //Get latests comment on the list
-        payloadStr = payloadStr.replace("$comment", comicRequestEntity.getComments().get(comicRequestEntity.getComments().size() - 1).getComment());
+        payloadStr = payloadStr.replace("$comment", comicRequest.getComments().get(comicRequest.getComments().size() - 1).getComment());
 
-        payloadStr = payloadStr.replace("$comic.title", comicRequestEntity.getTitle());
-        payloadStr = payloadStr.replace("$comic.image", comicRequestEntity.getImage());
-        payloadStr = payloadStr.replace("$comic.year", comicRequestEntity.getYear());
-        payloadStr = payloadStr.replace("$comic.size", comicRequestEntity.getSize());
-        payloadStr = payloadStr.replace("$comic.link", comicRequestEntity.getLink());
-        payloadStr = payloadStr.replace("$comic.idGc", comicRequestEntity.getIdGc());
-        payloadStr = payloadStr.replace("$comic.url", comicRequestEntity.getLink());
-        payloadStr = payloadStr.replace("$comic.internalLink", comicVaultBaseUrl + "/comics-search/" + comicRequestEntity.getIdGc() + "/details");
+        payloadStr = payloadStr.replace("$comic.title", comicRequest.getTitle());
+        payloadStr = payloadStr.replace("$comic.image", comicRequest.getImage());
+        payloadStr = payloadStr.replace("$comic.year", comicRequest.getYear());
+        payloadStr = payloadStr.replace("$comic.size", comicRequest.getSize());
+        payloadStr = payloadStr.replace("$comic.link", comicRequest.getLink());
+        payloadStr = payloadStr.replace("$comic.idGc", comicRequest.getIdGc());
+        payloadStr = payloadStr.replace("$comic.url", comicRequest.getLink());
+        payloadStr = payloadStr.replace("$comic.internalLink", comicVaultBaseUrl + "/comics-search/" + comicRequest.getIdGc() + "/details");
 
 
         sendNotification(slackWebHook, payloadStr);

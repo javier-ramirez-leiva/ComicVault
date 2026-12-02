@@ -1,11 +1,13 @@
 package org.comicVaultBackend.controllers;
 
+import org.comicVaultBackend.domain.dto.ComicRequestDTO;
 import org.comicVaultBackend.domain.entities.ComicRequestEntity;
 import org.comicVaultBackend.domain.regular.ComicRequestAndComic;
 import org.comicVaultBackend.domain.regular.ComicRequestQuery;
 import org.comicVaultBackend.exceptions.EntityAlreadyExistringException;
 import org.comicVaultBackend.exceptions.EntityNotFoundException;
 import org.comicVaultBackend.exceptions.SlackNotifyException;
+import org.comicVaultBackend.mappers.Mapper;
 import org.comicVaultBackend.services.ComicRequestService;
 import org.comicVaultBackend.services.ConfigurationService;
 import org.comicVaultBackend.services.SlackNotifyService;
@@ -28,6 +30,9 @@ public class ComicRequestController {
     private ComicRequestService comicRequestService;
 
     @Autowired
+    private Mapper<ComicRequestEntity, ComicRequestDTO> requestMapper;
+
+    @Autowired
     private SlackNotifyService slackNotifyService;
 
     @Autowired
@@ -38,13 +43,13 @@ public class ComicRequestController {
     public List<ComicRequestAndComic> listRequestsForUser() {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
 
-        List<ComicRequestEntity> comicRequestEntities = comicRequestService.getRequestForUser(username);
+        List<ComicRequestDTO> comicRequestEntities = comicRequestService.getRequestForUser(username);
         return comicRequestEntities.stream()
                 // .filter(filterHistory::filterHistory)
                 // .sorted(Comparator.comparing(HistoryEntity::getProgress_date).reversed())
                 // .map(historyMapper::mapTo)
-                .sorted(Comparator.comparing(ComicRequestEntity::getCreatedAt).reversed())
-                .map(comicRequestService::mapComicRequestAndEntity)
+                .sorted(Comparator.comparing(ComicRequestDTO::getCreatedAt).reversed())
+                .map(comicRequestService::mapComicRequestAndDTO)
                 .collect(Collectors.toList());
     }
 
@@ -55,8 +60,8 @@ public class ComicRequestController {
         return comicRequestEntities.stream()
                 // .filter(filterHistory::filterHistory)
                 // .sorted(Comparator.comparing(HistoryEntity::getProgress_date).reversed())
-                // .map(historyMapper::mapTo)
-                .map(comicRequestService::mapComicRequestAndEntity)
+                .map(requestMapper::mapTo)
+                .map(comicRequestService::mapComicRequestAndDTO)
                 .collect(Collectors.toList());
     }
 
@@ -68,9 +73,9 @@ public class ComicRequestController {
         if (!comicRequestService.getRequestForUserAndIdGc(username, requestQuery.getIdGc()).isEmpty()) {
             //throw new EntityAlreadyExistringException(requestQuery.getIdGc(), EntityNotFoundException.Entity.REQUEST);
         }
-        ComicRequestEntity comicRequestEntity = comicRequestService.createRequest(requestQuery, username);
+        ComicRequestDTO comicRequestDTO = comicRequestService.createRequest(requestQuery, username);
         slackNotifyService.sendRequestNotification("Request", configurationService.getNotificationFile(), configurationService.getConfiguration().getSlackConfiguration().getSlackWebHook(), configurationService.getConfiguration().getSlackConfiguration().getComicVaultBaseUrl(),
-                comicRequestEntity,
+                comicRequestDTO,
                 username);
     }
 
@@ -94,22 +99,21 @@ public class ComicRequestController {
     @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
     @GetMapping(path = "/requests/me/getByIdGc")
     @Nullable
-    public ComicRequestEntity getRequestMeByIdGc(@RequestParam(name = "idGc", required = true) String idGc)
-            throws EntityNotFoundException {
+    public ComicRequestDTO getRequestMeByIdGc(@RequestParam(name = "idGc", required = true) String idGc) {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        List<ComicRequestEntity> requestEntities = comicRequestService.getRequestForUserAndIdGc(username, idGc);
+        List<ComicRequestDTO> requestEntities = comicRequestService.getRequestForUserAndIdGc(username, idGc);
         return !requestEntities.isEmpty() ? requestEntities.get(0) : null;
     }
 
     @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
     @GetMapping(path = "/requests/me/getById")
-    @Nullable
-    public ComicRequestEntity getRequestMeById(@RequestParam(name = "idGc", required = true) Long id)
+    public ComicRequestDTO getRequestMeById(@RequestParam(name = "idGc", required = true) Long id)
             throws EntityNotFoundException {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        Optional<ComicRequestEntity> requestEntity = comicRequestService.getRequestByIdAndUser(id, username);
-        return comicRequestService
-                .getRequestByIdAndUser(id, username)
-                .orElse(null);
+        ComicRequestDTO comicRequestDTO = comicRequestService.getRequestByIdAndUser(id, username);
+        if (comicRequestDTO == null) {
+            throw new EntityNotFoundException(id, EntityNotFoundException.Entity.REQUEST);
+        }
+        return comicRequestDTO;
     }
 }

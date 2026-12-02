@@ -1,11 +1,12 @@
 package org.comicVaultBackend.domain.dto;
 
-import java.util.Date;
-import java.util.List;
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.comicVaultBackend.domain.entities.ComicRequestEntity;
+
+import java.util.Date;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -19,7 +20,6 @@ public class ComicRequestDTO {
     private String category;
     private String year;
     private String size;
-    private List<String> users;
-    private List<String> comments;
+    List<ComicRequestEntity.ComicRequestComment> comments;
     private Date createdAt;
 }

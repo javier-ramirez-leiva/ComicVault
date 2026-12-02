@@ -13,6 +13,7 @@ import org.comicVaultBackend.repositories.ComicRequestRepository;
 import org.comicVaultBackend.services.ComicRequestService;
 import org.comicVaultBackend.services.ComicService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -38,7 +39,7 @@ public class ComicRequestServiceImpl implements ComicRequestService {
 
     @Override
     @CVWriteTransaction
-    public ComicRequestEntity createRequest(ComicRequestQuery requestQuery, String username) {
+    public ComicRequestDTO createRequest(ComicRequestQuery requestQuery, String username) {
         List<ComicRequestEntity> listRequests = comicRequestRepository.findAllByIdGc(requestQuery.getIdGc());
         ComicRequestEntity requestEntity = null;
         // There should be only one match
@@ -58,7 +59,7 @@ public class ComicRequestServiceImpl implements ComicRequestService {
         }
         requestEntity.getComments().add(new ComicRequestEntity.ComicRequestComment(username, requestQuery.getComment()));
         save(requestEntity);
-        return requestEntity;
+        return mapWithUsernameFilter(username, requestEntity);
     }
 
     @Override
@@ -85,27 +86,31 @@ public class ComicRequestServiceImpl implements ComicRequestService {
 
     @Override
     @CVReadTransaction
-    public Optional<ComicRequestEntity> getRequestByIdAndUser(Long requestId, String username) {
+    @Nullable
+    public ComicRequestDTO getRequestByIdAndUser(Long requestId, String username) {
         Optional<ComicRequestEntity> requestEntity = getRequestById(requestId);
-        if (requestEntity.isPresent() && requestEntity.get().getComments().stream().noneMatch(comment -> comment.getUser().equals(username))) {
-            return Optional.empty();
+        if (requestEntity.isEmpty() || requestEntity.get().getComments().stream().noneMatch(comment -> comment.getUser().equals(username))) {
+            return null;
         }
-        return requestEntity;
+        return mapWithUsernameFilter(username, requestEntity.get());
     }
 
     @Override
     @CVReadTransaction
-    public List<ComicRequestEntity> getRequestForUser(String username) {
+    public List<ComicRequestDTO> getRequestForUser(String username) {
         return StreamSupport.stream(comicRequestRepository.findAll().spliterator(), false)
                 .filter(request -> request.getComments().stream().anyMatch(comment -> comment.getUser().equals(username)))
+                .map(requestEntity -> mapWithUsernameFilter(username, requestEntity))
                 .toList();
     }
 
     @Override
     @CVReadTransaction
-    public List<ComicRequestEntity> getRequestForUserAndIdGc(String username, String idGc) {
+    public List<ComicRequestDTO> getRequestForUserAndIdGc(String username, String idGc) {
         return comicRequestRepository.findAllByIdGc(idGc).stream()
-                .filter(request -> request.getComments().stream().anyMatch(comment -> comment.getUser().equals(username))).toList();
+                .filter(request -> request.getComments().stream().anyMatch(comment -> comment.getUser().equals(username)))
+                .map(requestEntity -> mapWithUsernameFilter(username, requestEntity))
+                .toList();
     }
 
     @Override
@@ -128,16 +133,23 @@ public class ComicRequestServiceImpl implements ComicRequestService {
 
     @Override
     @CVReadTransaction
-    public ComicRequestAndComic mapComicRequestAndEntity(ComicRequestEntity comicRequestEntity) {
+    public ComicRequestAndComic mapComicRequestAndDTO(ComicRequestDTO comicRequestDTO) {
         ComicRequestAndComic comicRequestAndComic = new ComicRequestAndComic();
-        comicRequestAndComic.setComicRequest(requestMapper.mapTo(comicRequestEntity));
-        Optional<ComicEntity> comicEntity = comicService.getcomicbyidGc(comicRequestEntity.getIdGc());
+        comicRequestAndComic.setComicRequest(requestMapper.mapTo(comicRequestDTO));
+        Optional<ComicEntity> comicEntity = comicService.getcomicbyidGc(comicRequestDTO.getIdGc());
         if (comicEntity.isPresent()) {
             comicRequestAndComic.setComic(comicMapper.mapTo(comicEntity.get()));
         } else {
             comicRequestAndComic.setComic(null);
         }
         return comicRequestAndComic;
+    }
+
+    private ComicRequestDTO mapWithUsernameFilter(String username, ComicRequestEntity requestEntity) {
+        ComicRequestDTO requestDTO = requestMapper.mapTo(requestEntity);
+        requestDTO.setComments(requestDTO.getComments().stream()
+                .filter(comment -> comment.getUser().equals(username)).toList());
+        return requestDTO;
     }
 
 }
