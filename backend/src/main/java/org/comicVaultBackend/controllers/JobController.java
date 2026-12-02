@@ -8,6 +8,7 @@ import org.comicVaultBackend.exceptions.EntityNotFoundException;
 import org.comicVaultBackend.mappers.Mapper;
 import org.comicVaultBackend.services.JobService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.Nullable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -31,7 +32,7 @@ public class JobController {
     @PostMapping("/jobs")
     public List<JobDTO> jobs(
             @RequestParam(name = "page", required = false, defaultValue = "1") int page,
-            @RequestBody(required = false) JobFilter filter) {
+            @RequestBody(required = false) @Nullable JobFilter filter) {
 
         List<JobEntity> jobs = jobService.filterJobs(page - 1, filter);
         List<JobDTO> listJobs = jobs.stream()

@@ -15,6 +15,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -88,7 +89,14 @@ public class JobServiceImpl implements JobService {
 
     @Override
     @CVReadTransaction
-    public List<JobEntity> filterJobs(int page, JobFilter jobFilter) {
+    public List<JobEntity> filterJobs(int page, @Nullable JobFilter jobFilter) {
+        if (jobFilter == null) {
+            Pageable pageable = PageRequest.of(
+                    page,
+                    25
+            );
+            return jobRepositoryPage.findAll(pageable).getContent();
+        }
         Specification<JobEntity> specification = buildSpecification(jobFilter);
         Sort sort = buildSort(jobFilter);
         Pageable pageable = PageRequest.of(
@@ -96,8 +104,7 @@ public class JobServiceImpl implements JobService {
                 25,
                 sort
         );
-        Page<JobEntity> jobs = jobRepositoryPage.findAll(specification, pageable);
-        return jobs.getContent();
+        return jobRepositoryPage.findAll(specification, pageable).getContent();
     }
 
 

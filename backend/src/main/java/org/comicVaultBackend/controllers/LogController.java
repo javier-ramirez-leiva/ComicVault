@@ -7,6 +7,7 @@ import org.comicVaultBackend.domain.regular.LogFilter;
 import org.comicVaultBackend.mappers.Mapper;
 import org.comicVaultBackend.services.LogService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.Nullable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,7 +30,7 @@ public class LogController {
     @PreAuthorize("hasAnyAuthority('ADMIN')")
     @PostMapping("/logs")
     public List<LogDTO> logs(@RequestParam(name = "page", required = false, defaultValue = "1") int page,
-                             @RequestBody(required = false) LogFilter filter) {
+                             @RequestBody(required = false) @Nullable LogFilter filter) {
 
         List<LogEntity> logs = logService.filterLogs(page - 1, filter);
         List<LogDTO> listLogs = logs.stream()

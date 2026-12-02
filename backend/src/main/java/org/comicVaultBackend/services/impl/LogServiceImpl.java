@@ -13,6 +13,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -36,7 +37,14 @@ public class LogServiceImpl implements LogService {
 
     @Override
     @CVReadTransaction
-    public List<LogEntity> filterLogs(int page, LogFilter logFilter) {
+    public List<LogEntity> filterLogs(int page, @Nullable LogFilter logFilter) {
+        if (logFilter == null) {
+            Pageable pageable = PageRequest.of(
+                    page,
+                    25
+            );
+            return logRepositoryPage.findAll(pageable).getContent();
+        }
         Specification<LogEntity> specification = buildSpecification(logFilter);
         Sort sort = buildSort(logFilter);
         Pageable pageable = PageRequest.of(
