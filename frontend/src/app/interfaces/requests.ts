@@ -1,7 +1,6 @@
 import { ComicsDatabase } from 'interfaces';
 
 export interface ComicRequest {
-  requestId: number;
   idGc: string;
   idGcIssue: string;
   title: string;
