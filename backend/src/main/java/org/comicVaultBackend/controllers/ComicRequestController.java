@@ -94,4 +94,15 @@ public class ComicRequestController {
         }
         return requestEntity.get();
     }
+
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
+    @DeleteMapping(path = "/requests/delete")
+    public void deleteRequest(@RequestParam(name = "idGc", required = true) String idGc)
+            throws EntityNotFoundException {
+        Optional<ComicRequestEntity> requestEntity = comicRequestService.getRequestByIdGc(idGc);
+        if (requestEntity.isEmpty()) {
+            throw new EntityNotFoundException(idGc, EntityNotFoundException.Entity.REQUEST);
+        }
+        comicRequestService.delete(requestEntity.get());
+    }
 }

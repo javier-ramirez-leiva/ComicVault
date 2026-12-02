@@ -70,4 +70,8 @@ export class ComicRequestsService {
   getRequest(idGc: string): Observable<ComicRequestAndComic> {
     return this.httpService.request<ComicRequestAndComic>('GET', `/requests/get?idGc=${idGc}`);
   }
+
+  deleteRequest(idGc: string): Observable<void> {
+    return this.httpService.request<void>('DELETE', `/requests/delete?idGc=${idGc}`);
+  }
 }
