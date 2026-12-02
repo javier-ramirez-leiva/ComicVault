@@ -12,7 +12,7 @@ import { Observable, Subject, catchError, filter, map, of, startWith, switchMap,
 import { HistoryTableComponent } from '../history-table/history-table.component';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
-import { ComicRequestAndComic, History } from 'interfaces';
+import { ComicRequestAndComic, History, Role } from 'interfaces';
 import { RegisterRequest, UserInfoResponse } from 'interfaces';
 import { notNullOrUndefined } from 'src/app/utils/rsjx-operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -25,6 +25,8 @@ import { FunnelButtonHistoryComponent } from '../funnel-button-history/funnel-bu
 import { ComicRequestsTableCardComponent } from '../comic-requests-table-card/comic-requests-table-card.component';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 import { PageTitleComponent } from '../page-title/page-title.component';
+import { HideRolesDirective } from 'directives';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-user-me',
@@ -36,6 +38,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
     RouterModule,
     FunnelButtonHistoryComponent,
     PageTitleComponent,
+    HideRolesDirective,
   ],
   templateUrl: './user-page.component.html',
   styleUrl: './user-page.component.less',
@@ -43,13 +46,20 @@ import { PageTitleComponent } from '../page-title/page-title.component';
 @UntilDestroy()
 export class UserPageComponent implements OnInit {
   private readonly comicRequestsService = inject(ComicRequestsService);
+  private readonly usersService = inject(UsersService);
   private readonly requestsRefresh$ = new Subject<void>();
   protected activeTab: 'history' | 'requests' = 'history';
+
+  protected readonly Role = Role;
+
+  protected readonly showRequestsTab = toSignal(
+    this.usersService.getMeUser().pipe(map((user) => user.role !== Role.Viewer)),
+  );
 
   protected readonly requestsState$: Observable<RequestsState> = this.requestsRefresh$.pipe(
     startWith(undefined),
     switchMap(() =>
-      this.comicRequestsService.requestsMe().pipe(
+      this.comicRequestsService.requests$.pipe(
         map((requests): RequestsState => ({ kind: 'loaded', requests })),
         startWith({ kind: 'loading' } as RequestsState),
         catchError(() => of<RequestsState>({ kind: 'error' })),
@@ -62,6 +72,7 @@ export class UserPageComponent implements OnInit {
   }
 
   protected selectTab(tab: 'history' | 'requests'): void {
+    if (tab === 'requests' && !this.showRequestsTab()) return;
     this.activeTab = tab;
   }
 
