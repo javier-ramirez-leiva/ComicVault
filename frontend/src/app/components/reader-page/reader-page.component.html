@@ -1,35 +1,18 @@
 @if (comic) {
-  <div
-    class="reader-viewport"
-    swipe
-    (next)="swipeNext()"
-    (previous)="swipePrevious()"
-  >
+  <div class="reader-viewport" swipe (next)="swipeNext()" (previous)="swipePrevious()">
     <div class="reading-area">
       @if (navigationDisplay) {
-        <div
-          class="navigation-scrim"
-        ></div>
+        <div class="navigation-scrim"></div>
       }
-      <img
-        (click)="toggleNavigation()"
-        id="comicImage"
-        class="page-image"
-      />
+      <img (click)="toggleNavigation()" id="comicImage" class="page-image" />
       @if (displayLoader$ | async; as isLoading) {
-        <app-loading-spinner-page
-          class="loading-layer"
-        ></app-loading-spinner-page>
+        <app-loading-spinner-page></app-loading-spinner-page>
       }
       @if (navigationDisplay) {
-        <div
-          class="reader-toolbar"
-        >
+        <div class="reader-toolbar">
           <app-back-button class="back-control"></app-back-button>
           <div class="title-area">
-            <h3
-              class="comic-title"
-            >
+            <h3 class="comic-title">
               {{ comic.title }}
             </h3>
           </div>
@@ -42,10 +25,7 @@
         </div>
       }
       @if (readerSettingsService.getValue('thumbnailNavigation')) {
-        <div
-          class="page-navigation"
-          [class.is-hidden]="!navigationDisplay"
-        >
+        <div class="page-navigation" [class.is-hidden]="!navigationDisplay">
           @if (doublePage$ | async; as doublePage) {
             <app-minipages-carousel
               [comic]="comic"
@@ -72,9 +52,7 @@
           />
           <div class="page-indicators">
             <span class="current-page">{{ page }}</span>
-            <span class="last-page">{{
-              comic.pages - 1
-            }}</span>
+            <span class="last-page">{{ comic.pages - 1 }}</span>
           </div>
         </div>
       }

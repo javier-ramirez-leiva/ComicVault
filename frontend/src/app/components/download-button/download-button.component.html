@@ -1,4 +1,6 @@
-<button type="button" aria-label="Download"
+<button
+  type="button"
+  aria-label="Download"
   (click)="downloadDialog($event)"
   class="button-icon button-download cv-action-button"
   [class.cv-action-compact]="mini"
@@ -7,7 +9,6 @@
     'has-no-border': !mini,
   }"
 >
-  
   <svg
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
@@ -18,5 +19,10 @@
   >
     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"></path>
   </svg>
-  @if (!mini) { <span class="cv-action-label">Download</span> }
+  @if (!mini) {
+    <span class="cv-action-label">Download</span>
+  }
 </button>
+@if (isLoading()) {
+  <app-loading-spinner-page></app-loading-spinner-page>
+}

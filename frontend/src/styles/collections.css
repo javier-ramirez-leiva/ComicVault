@@ -71,8 +71,7 @@
   margin-top: auto;
 }
 
-.cv-collection-page app-no-results,
-.cv-collection-page app-loading-spinner-page {
+.cv-collection-page app-no-results {
   display: grid;
   flex: 1;
   place-items: center;

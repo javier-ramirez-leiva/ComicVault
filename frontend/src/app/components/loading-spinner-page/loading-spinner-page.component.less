@@ -1,4 +1,25 @@
-/* loading spinner page component. Shared primitives and theme tokens live in src/styles. */
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.spinner-container {
+  display: grid;
+  place-items: center;
+}
+
+.spinner-icon {
+  display: block;
+  width: 4rem;
+  height: 4rem;
+  animation: spin 1s linear infinite;
+  fill: var(--ui-accent);
+  color: var(--ui-control-border);
+}
 
 .loading-label {
   position: absolute;
@@ -10,30 +31,4 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
-}
-
-.spinner-container {
-  width: 100%;
-  justify-content: center;
-  border-radius: 9999px;
-  padding: 1rem;
-}
-
-.spinner-icon {
-  display: inline;
-  animation: spin 1s linear infinite;
-  fill: var(--ui-accent);
-  color: var(--ui-control-border);
-}
-
-:host > div {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  min-height: 0;
-}
-
-:host svg {
-  width: 4rem;
-  height: 4rem;
 }
