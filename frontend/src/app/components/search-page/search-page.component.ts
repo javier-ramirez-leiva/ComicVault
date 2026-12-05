@@ -76,6 +76,7 @@ export class SearchPageComponent implements OnInit {
         this.page = params['page'] ?? 1;
         this.errorOrEmpty.set(false);
       }),
+      tap(() => this.requestsService.refreshRequests()),
       switchMap((params) => {
         this.errorMessage$.next(null);
         this.query = params['query'];

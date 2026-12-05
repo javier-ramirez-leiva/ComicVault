@@ -37,7 +37,7 @@ export class ComicRequestsService {
         switchMap(() =>
           this.usersService.getMeUser().pipe(
             filter((user) => user.role !== Role.Viewer),
-            switchMap(() => this.requestsMe()),
+            switchMap(() => this.allRequests()),
             tap((requests) => this.requestsCache$.next(requests)),
             catchError(() => EMPTY),
           ),
@@ -53,12 +53,8 @@ export class ComicRequestsService {
     this.refreshTrigger$.next();
   }
 
-  allRequests(): Observable<ComicRequestAndComic[]> {
+  private allRequests(): Observable<ComicRequestAndComic[]> {
     return this.httpService.request<ComicRequestAndComic[]>('POST', `/requests/all`);
-  }
-
-  private requestsMe(): Observable<ComicRequestAndComic[]> {
-    return this.httpService.request<ComicRequestAndComic[]>('POST', `/requests/me/all`);
   }
 
   createRequest(requestQuery: ComicRequestQuery): Observable<void> {
@@ -66,9 +62,9 @@ export class ComicRequestsService {
   }
 
   cleanRequests(): Observable<void> {
-    return this.httpService.request<void>('POST', `/requests/clean`).pipe(
-      tap(() => this.refreshRequests()),
-    );
+    return this.httpService
+      .request<void>('POST', `/requests/clean`)
+      .pipe(tap(() => this.refreshRequests()));
   }
 
   getRequest(idGc: string): Observable<ComicRequestAndComic> {

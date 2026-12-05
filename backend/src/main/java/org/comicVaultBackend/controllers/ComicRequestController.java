@@ -16,7 +16,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -36,21 +35,6 @@ public class ComicRequestController {
 
     @Autowired
     private ConfigurationService configurationService;
-
-    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
-    @PostMapping(path = "/requests/me/all")
-    public List<ComicRequestAndComic> listRequestsForUser() {
-        String username = SecurityContextHolder.getContext().getAuthentication().getName();
-
-        List<ComicRequestDTO> comicRequestEntities = comicRequestService.getRequestForUser(username);
-        return comicRequestEntities.stream()
-                // .filter(filterHistory::filterHistory)
-                // .sorted(Comparator.comparing(HistoryEntity::getProgress_date).reversed())
-                // .map(historyMapper::mapTo)
-                .sorted(Comparator.comparing(ComicRequestDTO::getCreatedAt).reversed())
-                .map(comicRequestService::mapComicRequestAndDTO)
-                .collect(Collectors.toList());
-    }
 
     @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
     @PostMapping(path = "/requests/all")

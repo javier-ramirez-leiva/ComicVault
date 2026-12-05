@@ -58,8 +58,17 @@ export class UserPageComponent implements OnInit {
 
   protected readonly requestsState$: Observable<RequestsState> = this.requestsRefresh$.pipe(
     startWith(undefined),
-    switchMap(() =>
+    tap(() => this.comicRequestsService.refreshRequests()),
+    switchMap(() => {
+      const username = this.route.snapshot.params['username'];
+      if (username) {
+        return of(username);
+      }
+      return this.usersService.getMeUser().pipe(map((user) => user.username));
+    }),
+    switchMap((username) =>
       this.comicRequestsService.requests$.pipe(
+        map((requests) => requests.filter((r) => r.comicRequest.username === username)),
         map((requests): RequestsState => ({ kind: 'loaded', requests })),
         startWith({ kind: 'loading' } as RequestsState),
         catchError(() => of<RequestsState>({ kind: 'error' })),
