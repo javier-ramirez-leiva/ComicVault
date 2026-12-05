@@ -90,8 +90,8 @@
 
 .chip-info,
 .chip-requester {
-  background-color: var(--ui-selected);
-  color: var(--ui-accent);
+  background-color: var(--ui-info-soft);
+  color: var(--ui-info);
 }
 
 .chip-viewer {
