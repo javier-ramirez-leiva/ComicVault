@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.Optional;
 
@@ -124,7 +125,8 @@ public class ComicCleanerServiceImpl implements ComicCleanerService {
     @Override
     public void deleteSeries(SeriesEntity seriesEntity, boolean deleteFiles, JobEntity jobEntity) throws FileManagerException {
         Path pathSeries = null;
-        for (ComicEntity comic : seriesEntity.getComics()) {
+        // Avoid ConcurrentModificationException
+        for (ComicEntity comic : new ArrayList<>(seriesEntity.getComics())) {
             if (pathSeries == null) {
                 String comicPath = comic.getPath();
                 Path path = Paths.get(comicPath);
@@ -133,6 +135,7 @@ public class ComicCleanerServiceImpl implements ComicCleanerService {
             deleteComic(comic, deleteFiles, false, jobEntity);
         }
         seriesService.deleteSeriesById(seriesEntity.getSeriesID());
+
         this.logService.removeSeriesIdFromLog(seriesEntity.getSeriesID());
         LogDTO logDTOSeries = LogDTO.builder().timeStamp(new Date()).severity(LogEntity.LogSeverity.Warning).severityMessage("Delete Series").username(jobEntity.getUsername()).message(seriesEntity.getTitle()).build();
         addLog(logDTOSeries, jobEntity);
