@@ -13,7 +13,7 @@
         "type": "section",
         "text": {
           "type": "mrkdwn",
-          "text": "Scan finished on *<$comicVaultBaseUrl|ComicVault>*\n *Contributor: $username* \n"
+          "text": "Scan finished on *<$comicVaultBaseUrl|ComicVault>*\n *Scanned by: $username* \n"
         }
       }
     ]
@@ -32,7 +32,7 @@
         "type": "section",
         "text": {
           "type": "mrkdwn",
-          "text": "$comic.description \n\n *Link: <$comic.internalLink|$comic.title>* \n *Contributor: $username* \n  *Year: $comic.year* \n *Size: $comic.size*"
+          "text": "$comic.description \n\n *Link: <$comic.internalLink|$comic.title>* \n *Added by: $username* \n  *Year: $comic.year* \n *Size: $comic.size*"
         },
         "accessory": {
           "type": "image",
@@ -56,7 +56,7 @@
         "type": "section",
         "text": {
           "type": "mrkdwn",
-          "text": "$comic.description \n *Contributor: $username* \n *Year: $comic.year* \n *Size: $comic.size*"
+          "text": "$comic.description \n *Added by: $username* \n *Year: $comic.year* \n *Size: $comic.size*"
         },
         "accessory": {
           "type": "image",
@@ -80,7 +80,7 @@
         "type": "section",
         "text": {
           "type": "mrkdwn",
-          "text": "$comment \n\n *Link: <$comic.internalLink|$comic.title>* \n *Contributor: $username* \n  *Year: $comic.year* \n *Size: $comic.size*"
+          "text": "$comment \n\n *Link: <$comic.internalLink|$comic.title>* \n *Requested by: $username* \n  *Year: $comic.year* \n *Size: $comic.size*"
         },
         "accessory": {
           "type": "image",
