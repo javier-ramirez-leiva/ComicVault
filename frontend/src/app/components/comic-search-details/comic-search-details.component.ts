@@ -1,7 +1,8 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ComicsService, NotifierService } from 'services';
+import { ComicRequestsService, ComicsService, NotifierService } from 'services';
 import {
+  ComicRequestAndComic,
   ComicSearchDetailsLinks,
   ComicsSearch,
   HttpResponseError,
@@ -41,6 +42,7 @@ import { MiniSpinnerComponent } from '../mini-spinner/mini-spinner.component';
 import { ErrorPageComponent } from '../error-page/error-page.component';
 import { CarouselScreenshotsComponent } from '../carousel-screenshots/carousel-screenshots.component';
 import { RequestButtonComponent } from '../request-button/request-button.component';
+import { DeleteRequestButtonComponent } from '../delete-request-button/delete-request-button.component';
 import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
@@ -60,6 +62,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
     CarouselScreenshotsComponent,
     RequestButtonComponent,
     PageTitleComponent,
+    DeleteRequestButtonComponent,
   ],
   templateUrl: './comic-search-details.component.html',
   styleUrl: './comic-search-details.component.less',
@@ -70,10 +73,12 @@ export class ComicSearchDetailsComponent implements OnInit {
   private readonly comicsService = inject(ComicsService);
   private readonly windowService = inject(WindowService);
   private readonly notifierService = inject(NotifierService);
+  private readonly requestsService = inject(ComicRequestsService);
   protected readonly comicSearchDetailsLinks$: Observable<ComicSearchDetailsLinks | undefined>;
   private comicSearchDetailsLinks: ComicSearchDetailsLinks | undefined = undefined;
   protected readonly comicsCarousel$: Observable<ComicsSearch[]>;
   protected readonly rows$: Observable<Row[]>;
+  protected readonly matchingRequests$: Observable<ComicRequestAndComic[]>;
   protected readonly notFoundID$ = new Subject<string>();
   private idGc: string | null = null;
   protected tag: Tag | null = null;
@@ -88,6 +93,7 @@ export class ComicSearchDetailsComponent implements OnInit {
   protected spinner = signal(false);
 
   constructor() {
+    this.requestsService.refreshRequests();
     const idGc$: Observable<string> = this.route.params.pipe(
       map((params) => params['idGc']),
       tap((idGc) => {
@@ -95,6 +101,10 @@ export class ComicSearchDetailsComponent implements OnInit {
         this.idGc = idGc;
       }),
       shareReplay({ bufferSize: 1, refCount: true }),
+    );
+
+    this.matchingRequests$ = combineLatest([idGc$, this.requestsService.requests$]).pipe(
+      map(([idGc, requests]) => requests.filter((request) => request.comicRequest.idGc === idGc)),
     );
 
     this.triggerFetch$ = this.comicsService.downloadingList$.pipe(

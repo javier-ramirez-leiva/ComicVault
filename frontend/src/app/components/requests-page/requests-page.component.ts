@@ -2,7 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { ComicRequestAndComic } from 'interfaces';
 import { ComicRequestsService } from 'services';
-import { catchError, map, merge, Observable, of, startWith, Subject, switchMap, tap } from 'rxjs';
+import { catchError, map, Observable, of, startWith, Subject, switchMap, tap } from 'rxjs';
 import { ComicRequestsTableCardComponent } from '../comic-requests-table-card/comic-requests-table-card.component';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 import { NoResultsComponent } from '../no-results/no-results.component';
@@ -29,10 +29,7 @@ export class RequestsPageComponent {
   private readonly comicRequestsService = inject(ComicRequestsService);
   private readonly retry$ = new Subject<void>();
 
-  protected readonly requestsState$: Observable<RequestsState> = merge(
-    this.comicRequestsService.requestsChanged$,
-    this.retry$,
-  ).pipe(
+  protected readonly requestsState$: Observable<RequestsState> = this.retry$.pipe(
     startWith(undefined),
     tap(() => this.comicRequestsService.refreshRequests()),
     switchMap(() =>
