@@ -74,7 +74,10 @@
               @if (requests.length > 0) {
                 <section class="cv-detail-panel request-panel" aria-labelledby="request-heading">
                   <h2 id="request-heading">{{ requests.length === 1 ? 'Request' : 'Requests' }}</h2>
-                  @for (request of requests; track request.comicRequest.username + ':' + request.comicRequest.idGc) {
+                  @for (
+                    request of requests;
+                    track request.comicRequest.username + ':' + request.comicRequest.idGc
+                  ) {
                     <div class="request-entry">
                       <div class="request-summary">
                         <dl class="request-metadata">
@@ -87,7 +90,10 @@
                             <dd>{{ request.comicRequest.createdAt | date: 'medium' }}</dd>
                           </div>
                         </dl>
-                        @if (request.comic || comicSearchDetailsLinks.downloadingStatus === 'downloaded') {
+                        @if (
+                          request.comic ||
+                          comicSearchDetailsLinks.downloadingStatus === 'downloaded'
+                        ) {
                           <span class="chip chip-success request-status">AVAILABLE</span>
                         } @else {
                           <span class="chip chip-viewer request-status">REQUESTED</span>
@@ -95,10 +101,17 @@
                       </div>
                       <div class="request-comment">
                         <h3>Comment</h3>
-                        @if (request.comicRequest.comment?.trim()) {
-                          <p class="cv-detail-prose request-comment-content">{{ request.comicRequest.comment }}</p>
+                        @if (
+                          request.comicRequest.comment &&
+                          request.comicRequest.comment.trim().length > 0
+                        ) {
+                          <p class="cv-detail-prose request-comment-content">
+                            {{ request.comicRequest.comment }}
+                          </p>
                         } @else {
-                          <p class="request-comment-content request-comment-empty">No comment provided.</p>
+                          <p class="request-comment-content request-comment-empty">
+                            No comment provided.
+                          </p>
                         }
                       </div>
                       <div class="cv-detail-actions cv-detail-primary-actions">
