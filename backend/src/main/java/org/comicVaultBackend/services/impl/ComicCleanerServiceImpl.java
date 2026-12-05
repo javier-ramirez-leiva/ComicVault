@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Date;
+import java.util.Optional;
 
 @Service
 public class ComicCleanerServiceImpl implements ComicCleanerService {
@@ -39,6 +40,9 @@ public class ComicCleanerServiceImpl implements ComicCleanerService {
 
     @Autowired
     private Mapper<LogEntity, LogDTO> logMapper;
+
+    @Autowired
+    private ComicRequestService comicRequestService;
 
     private static final Logger logger = LoggerFactory.getLogger(ComicCleanerServiceImpl.class);
 
@@ -91,6 +95,8 @@ public class ComicCleanerServiceImpl implements ComicCleanerService {
             progressService.delete(progressEntity);
         }
         seriesEntity.getComics().remove(comicEntity);
+        Optional<ComicRequestEntity> request = comicRequestService.getRequestByIdGc(comicEntity.getIdGc());
+        request.ifPresent(comicRequestEntity -> comicRequestService.delete(comicRequestEntity));
         seriesService.save(seriesEntity);
         comicService.deleteComicById(comicEntity.getId());
 
