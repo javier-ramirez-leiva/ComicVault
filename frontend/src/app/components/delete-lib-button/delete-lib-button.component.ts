@@ -45,7 +45,7 @@ export class DeleteLibButtonComponent {
             id: 0,
             title: 'Deleted',
             message: 'Comics read deleted!',
-            type: 'warning',
+            type: 'success',
           });
           this.routerService.reloadCurrentRoute();
         } else {
@@ -53,7 +53,7 @@ export class DeleteLibButtonComponent {
             id: 0,
             title: 'In progress',
             message: 'Delete was already in progress',
-            type: 'warning',
+            type: 'info',
           });
         }
       });

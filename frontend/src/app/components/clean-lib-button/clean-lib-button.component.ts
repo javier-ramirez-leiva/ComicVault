@@ -43,7 +43,7 @@ export class CleanLibButtonComponent {
             id: 0,
             title: 'Cleaned',
             message: 'Library cleaned!',
-            type: 'warning',
+            type: 'success',
           });
           this.routerService.reloadCurrentRoute();
         } else {
@@ -51,7 +51,7 @@ export class CleanLibButtonComponent {
             id: 0,
             title: 'In progress',
             message: 'Clean was already in progress',
-            type: 'warning',
+            type: 'info',
           });
         }
       });

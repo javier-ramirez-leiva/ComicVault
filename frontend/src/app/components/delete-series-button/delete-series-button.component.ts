@@ -43,7 +43,7 @@ export class DeleteSeriesButtonComponent {
           id: 0,
           title: 'Series deleted',
           message: this.series!.title,
-          type: 'warning',
+          type: 'success',
         });
         resetRouteCache();
 

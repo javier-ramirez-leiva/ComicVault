@@ -130,7 +130,7 @@ export class UsersPageComponent {
               id: 0,
               title: 'Success',
               message: 'User deleted!',
-              type: 'warning',
+              type: 'success',
             });
             this.users$ = this.usersService.allUsers();
           });

@@ -36,7 +36,7 @@ export class ScanLibButtonComponent {
           id: 0,
           title: 'In progress',
           message: 'Scan was already in progress',
-          type: 'success',
+          type: 'info',
         });
       }
     });
