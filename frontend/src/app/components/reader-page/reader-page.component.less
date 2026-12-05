@@ -75,12 +75,43 @@
   background-image: var(--ui-reader-scrim);
 }
 
-.page-image {
+.spread-stage {
+  position: absolute;
+  inset: 0;
   pointer-events: auto;
-  position: relative;
-  height: 100%;
-  width: 100%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.page-spread {
+  display: flex;
+  align-items: flex-start;
+  width: min(100cqw, calc(100cqh * var(--spread-ratio)));
+  height: min(100cqh, calc(100cqw / var(--spread-ratio)));
+}
+
+.page-image {
+  display: block;
+  flex: none;
   object-fit: contain;
+  min-width: 0;
+  min-height: 0;
+}
+
+.reader-error {
+  position: absolute;
+  z-index: 51;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-radius: var(--cv-radius-lg);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border);
 }
 
 .title-area {

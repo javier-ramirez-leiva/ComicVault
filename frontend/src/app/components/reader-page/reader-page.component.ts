@@ -14,7 +14,8 @@ import { FormsModule } from '@angular/forms';
 import {
   BehaviorSubject,
   combineLatest,
-  EMPTY,
+  catchError,
+  shareReplay,
   forkJoin,
   Observable,
   of,
@@ -24,13 +25,12 @@ import {
 } from 'rxjs';
 import {
   debounceTime,
-  delay,
   distinctUntilChanged,
   filter,
   map,
   startWith,
+  skip,
   switchMap,
-  tap,
 } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BackButtonComponent } from '../back-button/back-button.component';
@@ -42,7 +42,6 @@ import {
   MinipagesCarouselComponent,
 } from '../minipages-carousel/minipages-carousel.component';
 import { ReaderSettingsButtonComponent } from '../reader-settings-button/reader-settings-button.component';
-import { RouterService } from 'src/app/services/router.service';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 
 @UntilDestroy()
@@ -69,7 +68,6 @@ export class ReaderPageComponent implements OnDestroy {
   private readonly location = inject(Location);
   private readonly windowService = inject(WindowService);
   private readonly zoomService = inject(ZoomService);
-  private readonly routerService = inject(RouterService);
   protected readonly readerSettingsService = inject(ReaderSettingsService);
   protected readonly orientationService = inject(OrientationService);
   protected readonly comic$: Observable<ComicsDatabase>;
@@ -82,231 +80,192 @@ export class ReaderPageComponent implements OnDestroy {
     untilDestroyed(this),
   );
   private debouncer: Subject<number> = new Subject();
-  previousPageBlob: DoublePageBlob = undefined;
-  nextPageBlob: DoublePageBlob = undefined;
-  currentPageBlob: DoublePageBlob = undefined;
-  lockNextPrevious: boolean = false;
-  private incognito: boolean = false;
-
-  private activatedDoublePage = false;
+  private incognito = false;
   readonly doublePage$: Observable<'single' | 'double'>;
-
   private rangePages: number[][] = [];
-  private imageUrl?: string;
+  private readonly pageCache = new Map<number, Observable<Blob>>();
+  private activeLoad?: Subscription;
+  private prefetch?: Subscription;
+  private cacheComicId?: string;
+  private displayedKey = '';
+  private loadingKey = '';
+  protected spread: ReaderImage[] = [];
+  protected spreadRatio = 1;
+  protected spreadHeight = 1;
+  protected loadError = false;
+  private finishing = false;
+  private lastQueryPage?: string;
 
   constructor() {
-    this.route.url.subscribe((segments) => {
-      const last = segments[segments.length - 1]?.path;
-      this.incognito = last === 'incognito';
+    this.route.url.pipe(untilDestroyed(this)).subscribe((segments) => {
+      this.incognito = segments[segments.length - 1]?.path === 'incognito';
     });
     this.comic$ = this.route.params.pipe(
-      map((params) => params['id']),
-      switchMap((id) => {
-        this.comicId = id;
-        return this.comicsService.getComic(this.comicId);
-      }),
-    );
-
-    combineLatest([this.comic$, this.route.queryParams])
-      .pipe(untilDestroyed(this))
-      .subscribe(([comic, queryParams]) => {
-        this.comic = comic;
-        if (queryParams['page']) {
-          this.page = Number(queryParams['page']);
-        } else {
-          this.page = comic.pageStatus;
-        }
-        this.loadPage();
-      });
-
-    this.debouncer
-      .pipe(debounceTime(300))
-      .pipe(untilDestroyed(this))
-      .subscribe((page) => {
-        this.page = page;
-        this.loadPage();
-      });
-
-    this.orientationService.orientationChange$
-      .pipe(
-        filter(() => this.readerSettingsService.getValue('resetZoom')),
-        untilDestroyed(this),
-      )
-      .subscribe(() => {
-        //On pwa only reloading the page works
-        //this.routerService.reloadCurrentRouteForce();
-        this.resetZoomWithReload();
-        //this.zoomService.resetZoom()
-      });
-
-    this.doublePage$ = combineLatest(
-      this.readerSettingsService.doublePageConfiguration$,
-      this.orientationService.orientationChange$.pipe(
-        startWith(this.orientationService.getOrientation()),
-      ),
-    ).pipe(
-      map(([doublePageConfiguration, orientation]) =>
-        doublePageConfiguration === 'double' ||
-        (orientation === 'landscape' && doublePageConfiguration === 'auto')
-          ? 'double'
-          : 'single',
-      ),
-      tap((value) => (this.activatedDoublePage = value === 'double')),
+      map((params) => params['id'] as string),
       distinctUntilChanged(),
+      switchMap((id) => this.comicsService.getComic(id)),
+      shareReplay({ bufferSize: 1, refCount: true }),
     );
 
-    combineLatest([this.comic$, this.doublePage$])
+    const orientation$ = this.orientationService.orientationChange$.pipe(
+      startWith(this.orientationService.getOrientation()),
+      distinctUntilChanged(),
+      shareReplay({ bufferSize: 1, refCount: true }),
+    );
+    this.doublePage$ = combineLatest([
+      this.readerSettingsService.doublePageConfiguration$,
+      orientation$,
+    ]).pipe(
+      map(([configuration, orientation]): 'single' | 'double' =>
+        configuration === 'double' || (configuration === 'auto' && orientation === 'landscape')
+          ? 'double' : 'single',
+      ),
+      distinctUntilChanged(),
+      shareReplay({ bufferSize: 1, refCount: true }),
+    );
+
+    combineLatest([this.comic$, this.route.queryParams, this.doublePage$])
       .pipe(untilDestroyed(this))
-      .subscribe(([comic, doublePages]) => {
-        this.rangePages = computeDoublePages(comic, doublePages === 'double');
+      .subscribe(([comic, queryParams, mode]) => {
+        const changedComic = this.comicId !== comic.id;
+        this.comic = comic;
+        this.comicId = comic.id;
+        if (changedComic || this.page == null || this.lastQueryPage !== queryParams['page']) {
+          const requested = Number(queryParams['page'] ?? comic.pageStatus ?? 0);
+          this.page = Number.isFinite(requested) ? Math.trunc(requested) : 0;
+        }
+        this.lastQueryPage = queryParams['page'];
+        this.rangePages = computeDoublePages(comic, mode === 'double');
         this.loadPage();
       });
+
+    this.debouncer.pipe(debounceTime(300), untilDestroyed(this)).subscribe((page) => {
+      this.page = page;
+      this.loadPage();
+    });
+
+    orientation$.pipe(
+      distinctUntilChanged(),
+      // Do not reload on initial subscription or ordinary resize events.
+      skip(1),
+      filter(() => this.readerSettingsService.getValue('resetZoom')),
+      untilDestroyed(this),
+    ).subscribe(() => this.resetZoomWithReload());
 
     this.zoomService.setZoomEnabled(true);
   }
 
   ngOnDestroy(): void {
-    if (this.imageUrl) {
-      URL.revokeObjectURL(this.imageUrl);
-    }
+    this.activeLoad?.unsubscribe();
+    this.prefetch?.unsubscribe();
+    this.releaseImages(this.spread);
+    this.pageCache.clear();
     this.zoomService.setZoomEnabled(false);
   }
 
-  setPageImage() {
-    this._isPageLoading$.next(true);
+  private releaseImages(images: ReaderImage[]): void {
+    images.forEach(({ url }) => URL.revokeObjectURL(url));
+  }
 
-    if (!this.currentPageBlob) {
-      return;
+  private getPageBlob(page: number): Observable<Blob> {
+    let cached = this.pageCache.get(page);
+    if (!cached) {
+      cached = this.downloadService.getComicPage(this.comicId, page).pipe(
+        shareReplay({ bufferSize: 1, refCount: true }),
+      );
+      this.pageCache.set(page, cached);
     }
-
-    if (!this.currentPageBlob[1]) {
-      this.setImageSource(this.currentPageBlob[0]);
-      return;
-    }
-
-    // Double page
-    forkJoin([
-      this.blobToImage$(this.currentPageBlob[0]),
-      this.blobToImage$(this.currentPageBlob[1]),
-    ])
-      .pipe(
-        switchMap(([leftImg, rightImg]) => {
-          const width = leftImg.width + rightImg.width;
-          const height = Math.max(leftImg.height, rightImg.height);
-
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d')!;
-
-          ctx.drawImage(leftImg, 0, 0);
-          ctx.drawImage(rightImg, leftImg.width, 0);
-
-          return new Observable<Blob>((observer) => {
-            canvas.toBlob((blob) => {
-              if (blob) {
-                observer.next(blob);
-                observer.complete();
-              } else {
-                observer.error('Canvas toBlob failed');
-              }
-            }, 'image/png');
-          });
-        }),
-        untilDestroyed(this),
-      )
-      .subscribe((blob) => this.setImageSource(blob));
+    return cached;
   }
 
-  private setImageSource(blob: Blob) {
-    const imageUrl = URL.createObjectURL(blob);
-    const imgElement = document.getElementById('comicImage') as HTMLImageElement;
-    const finishLoading = () => {
-      if (imgElement.src !== imageUrl) {
-        URL.revokeObjectURL(imageUrl);
-        return;
-      }
-
-      if (this.imageUrl) {
-        URL.revokeObjectURL(this.imageUrl);
-      }
-      this.imageUrl = imageUrl;
-      this._isPageLoading$.next(false);
-    };
-
-    imgElement.onload = finishLoading;
-    imgElement.onerror = finishLoading;
-    imgElement.src = imageUrl;
-  }
-
-  private blobToImage$(blob: Blob): Observable<HTMLImageElement> {
-    return new Observable((observer) => {
-      const url = URL.createObjectURL(blob);
-      const img = new Image();
-      img.onload = () => {
-        URL.revokeObjectURL(url);
-        observer.next(img);
-        observer.complete();
-      };
-      img.onerror = (err) => observer.error(err);
-      img.src = url;
-    });
-  }
-
-  getComicPage(page: number): Observable<DoublePageBlob> {
-    this.lockNextPrevious = true;
-    const pageCouple = this.rangePages.find((pair) => pair.includes(page));
-    if (pageCouple) {
-      const page0$ = this.downloadService.getComicPage(this.comicId, pageCouple[0]);
-      const page1$ =
-        pageCouple.length > 1
-          ? this.downloadService.getComicPage(this.comicId, pageCouple[1])
-          : of(undefined);
-      return forkJoin([page0$, page1$]).pipe(tap(() => (this.lockNextPrevious = false)));
-    }
-    //SHOULD NEVER HAPPEN
-    return EMPTY;
-  }
-
-  loadPage() {
-    if (this.comicId && this.page != null) {
-      this.previousPageBlob = undefined;
-      this.nextPageBlob = undefined;
-      this.setComicPage();
-      this.getComicPage(this.page)
-        .pipe(
-          tap(() => this._isPageLoading$.next(true)),
-          untilDestroyed(this),
-        )
-        .subscribe({
-          next: (response) => {
-            this.currentPageBlob = response;
-            this.setPageImage();
-          },
-          error: (err) => {
-            this._isPageLoading$.next(false);
-          },
+  // Decode the original files without re-encoding them. The URLs are retained
+  // only for the displayed spread; cancelled or failed loads release their URLs.
+  private prepareSpread(pages: number[]): Observable<ReaderImage[]> {
+    return forkJoin(pages.map((page) => this.getPageBlob(page))).pipe(
+      switchMap((blobs) => new Observable<ReaderImage[]>((observer) => {
+        const images = blobs.map((blob) => {
+          const url = URL.createObjectURL(blob);
+          const image = new Image();
+          image.src = url;
+          return { url, image };
         });
-      this.storeNextPage();
-      this.storePreviousPage();
-    }
+        let transferred = false;
+        Promise.all(images.map(({ image }) => image.decode())).then(() => {
+          if (observer.closed) return;
+          transferred = true;
+          observer.next(images.map(({ url, image }) => ({
+            url, width: image.naturalWidth, height: image.naturalHeight,
+          })));
+          observer.complete();
+        }).catch((error) => {
+          if (!observer.closed) observer.error(error);
+        });
+        return () => {
+          if (!transferred) images.forEach(({ url }) => URL.revokeObjectURL(url));
+        };
+      })),
+    );
   }
 
-  storePreviousPage() {
-    const decreasePage = this.decreasePage(this.page);
-    if (decreasePage >= 0) {
-      this.getComicPage(decreasePage)
-        .pipe(untilDestroyed(this))
-        .subscribe((response) => (this.previousPageBlob = response));
+  loadPage(): void {
+    if (!this.comic || !this.rangePages.length || this.page == null) return;
+    if (this.cacheComicId !== this.comicId) {
+      this.activeLoad?.unsubscribe();
+      this.prefetch?.unsubscribe();
+      this.pageCache.clear();
+      this.cacheComicId = this.comicId;
+      this.displayedKey = '';
+      this.loadingKey = '';
+      this.releaseImages(this.spread);
+      this.spread = [];
+      this.finishing = false;
     }
-  }
+    this.page = Math.max(0, Math.min(this.comic.pages - 1, this.page));
+    const index = this.rangePages.findIndex((pair) => pair.includes(this.page));
+    if (index < 0) return;
+    const pages = this.rangePages[index];
+    this.page = pages[0];
+    const key = `${this.comicId}:${pages.join(',')}`;
+    if (key === this.loadingKey || (key === this.displayedKey && !this.loadingKey && !this.loadError)) return;
 
-  storeNextPage() {
-    const nextPage = this.increasePage(this.page);
-    if (this.comic && nextPage < this.comic.pages) {
-      this.getComicPage(nextPage)
-        .pipe(untilDestroyed(this))
-        .subscribe((response) => (this.nextPageBlob = response));
+    // Subscribe to the new foreground load before releasing old prefetches,
+    // so an in-flight HTTP request for the selected page can be reused.
+    const previousLoad = this.activeLoad;
+    const previousPrefetch = this.prefetch;
+    this.loadingKey = key;
+    this.loadError = false;
+    this._isPageLoading$.next(true);
+    this.activeLoad = this.prepareSpread(pages).pipe(untilDestroyed(this)).subscribe({
+      next: (images) => {
+        const old = this.spread;
+        const width = images.reduce((sum, image) => sum + image.width, 0);
+        const height = Math.max(...images.map((image) => image.height));
+        this.spreadHeight = height;
+        this.spreadRatio = width / height;
+        this.spread = images;
+        this.displayedKey = key;
+        this.loadingKey = '';
+        this.releaseImages(old);
+        this._isPageLoading$.next(false);
+        this.setComicPage();
+      },
+      error: () => {
+        this.loadingKey = '';
+        this.loadError = true;
+        this._isPageLoading$.next(false);
+      },
+    });
+    previousLoad?.unsubscribe();
+
+    const neighbors = [this.rangePages[index + 1], this.rangePages[index - 1]]
+      .filter((pair): pair is number[] => !!pair).flat();
+    const retained = new Set([...pages, ...neighbors]);
+    this.prefetch = forkJoin(neighbors.map((page) =>
+      this.getPageBlob(page).pipe(catchError(() => of(undefined))),
+    )).pipe(untilDestroyed(this)).subscribe();
+    previousPrefetch?.unsubscribe();
+    for (const page of this.pageCache.keys()) {
+      if (!retained.has(page)) this.pageCache.delete(page);
     }
   }
 
@@ -323,87 +282,37 @@ export class ReaderPageComponent implements OnDestroy {
     this.location.replaceState(window.location.pathname, newParams.toString());
   }
 
-  loadNextPage() {
-    if (this.comicId && this.page != null) {
-      this.setComicPage();
-      this.previousPageBlob = this.currentPageBlob;
-      this.currentPageBlob = this.nextPageBlob;
-      this.setPageImage();
-      this.storeNextPage();
-    }
-  }
-
-  loadPreviousPage() {
-    if (this.comicId && this.page != null) {
-      this.setComicPage();
-      this.nextPageBlob = this.currentPageBlob;
-      this.currentPageBlob = this.previousPageBlob;
-      this.setPageImage();
-      this.storePreviousPage();
-    }
-  }
-
-  increasePage(page: number): number {
-    if (this.activatedDoublePage && this.comic) {
-      if (this.comic.doublePages.includes(page + 1) || this.comic.doublePages.includes(page)) {
-        return page + 1;
-      } else if (page + 2 >= this.comic.pages) {
-        return page + 1;
+  nextPage(force: boolean): void {
+    if (!this.comic || this.finishing || (!force && (this.windowService.isZoomed() || this.navigationDisplay))) return;
+    const index = this.rangePages.findIndex((pair) => pair.includes(this.page));
+    if (index < 0) return;
+    if (index === this.rangePages.length - 1) {
+      if (this.loadingKey || this.loadError) return;
+      this.finishing = true;
+      if (!this.incognito) {
+        this.comicsService.setComicListReadStatus([this.comic.id], true)
+          .pipe(untilDestroyed(this)).subscribe({
+            next: () => this.backToDetails(),
+            error: () => { this.finishing = false; },
+          });
       } else {
-        return page + 2;
+        this.backToDetails();
       }
+    } else {
+      this.page = this.rangePages[index + 1][0];
+      this.loadPage();
     }
-    return page + 1;
+    resetRouteCache();
   }
 
-  nextPage(force: Boolean) {
-    //if (!this.lockNextPrevious) {
-    if (force || (!this.windowService.isZoomed() && !this.navigationDisplay)) {
-      if (this.comic?.pages === this.page + 1) {
-        if (this.comic) {
-          this.comic.readStatus = true;
-        }
-        this.comic.readStatus = true;
-        if (!this.incognito) {
-          this.comicsService
-            .setComicListReadStatus([this.comic.id], true)
-            .pipe(untilDestroyed(this))
-            .subscribe(() => this.backToDetails());
-        } else {
-          this.backToDetails();
-        }
-      } else {
-        this.page = this.increasePage(this.page);
-        this.loadNextPage();
-      }
-      resetRouteCache();
+  previousPage(force: boolean): void {
+    if (this.finishing || (!force && (this.windowService.isZoomed() || this.navigationDisplay))) return;
+    const index = this.rangePages.findIndex((pair) => pair.includes(this.page));
+    if (index > 0) {
+      this.page = this.rangePages[index - 1][0];
+      this.loadPage();
     }
-    //}
-  }
-
-  decreasePage(page: number): number {
-    if (this.activatedDoublePage && this.comic) {
-      if (this.comic.doublePages.includes(page - 1) || this.comic.doublePages.includes(page)) {
-        return page - 1;
-      } else if (page - 2 < 0) {
-        return page - 1;
-      } else {
-        return page - 2;
-      }
-    }
-    return page - 1;
-  }
-
-  previousPage(force: Boolean) {
-    //if (!this.lockNextPrevious) {
-    if (force || (!this.windowService.isZoomed() && !this.navigationDisplay)) {
-      if (this.page >= 1) {
-        this.page = this.decreasePage(this.page);
-        this.loadPreviousPage();
-      }
-      resetRouteCache();
-    }
-    //}
+    resetRouteCache();
   }
 
   toggleNavigation() {
@@ -453,4 +362,4 @@ export class ReaderPageComponent implements OnDestroy {
   }
 }
 
-type DoublePageBlob = [Blob, Blob | undefined] | undefined;
+type ReaderImage = { url: string; width: number; height: number };

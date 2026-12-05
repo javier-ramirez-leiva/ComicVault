@@ -4,7 +4,23 @@
       @if (navigationDisplay) {
         <div class="navigation-scrim"></div>
       }
-      <img (click)="toggleNavigation()" id="comicImage" class="page-image" />
+      <div class="spread-stage" (click)="toggleNavigation()">
+        @if (spread.length) {
+          <div class="page-spread" [style.--spread-ratio]="spreadRatio">
+            @for (image of spread; track image.url) {
+              <img class="page-image" [src]="image.url" alt="Comic page"
+                [style.width.%]="100 * image.width / (spreadRatio * spreadHeight)"
+                [style.height.%]="100 * image.height / spreadHeight" draggable="false" />
+            }
+          </div>
+        }
+      </div>
+      @if (loadError) {
+        <div class="reader-error" role="alert">
+          <span>Could not load this page.</span>
+          <button type="button" class="cv-action-button" (click)="loadPage()">Retry</button>
+        </div>
+      }
       @if (displayLoader$ | async; as isLoading) {
         <app-loading-spinner-page></app-loading-spinner-page>
       }
