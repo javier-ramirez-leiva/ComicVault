@@ -1,5 +1,5 @@
 import { Component, inject, input, signal } from '@angular/core';
-import { ComicRequest } from 'interfaces';
+import { ComicRequest, Role } from 'interfaces';
 import {
   catchError,
   defer,
@@ -12,10 +12,12 @@ import {
   switchMap,
   take,
   tap,
+  withLatestFrom,
 } from 'rxjs';
-import { ComicRequestsService, ModalService, NotifierService } from 'services';
+import { ComicRequestsService, ModalService, NotifierService, UsersService } from 'services';
 import { ModalMessageComponent } from '../modal-message/modal-message.component';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @UntilDestroy()
 @Component({
@@ -29,9 +31,16 @@ export class DeleteRequestButtonComponent {
   private readonly modalService = inject(ModalService);
   private readonly notifierService = inject(NotifierService);
   private readonly requestsService = inject(ComicRequestsService);
+  private readonly userService = inject(UsersService);
 
   readonly comic = input.required<ComicRequest>();
   protected readonly deleting = signal(false);
+
+  protected displayButton = toSignal(
+    this.userService
+      .getMeUser()
+      .pipe(map((user) => user.role !== Role.Requester || user.username === this.comic().username)),
+  );
 
   constructor() {
     this.triggerDialog$
@@ -55,9 +64,14 @@ export class DeleteRequestButtonComponent {
             }),
           );
         }),
-        exhaustMap((comic) => {
+        withLatestFrom(this.userService.getMeUser()),
+        exhaustMap(([comic, user]) => {
           this.deleting.set(true);
-          return this.requestsService.deleteRequest(comic.idGc).pipe(
+          const delete$ =
+            user.role === Role.Requester
+              ? this.requestsService.deleteMeRequest(comic.idGc)
+              : this.requestsService.deleteRequest(comic.idGc);
+          return delete$.pipe(
             tap(() => {
               this.notifierService.appendNotification({
                 id: 0,

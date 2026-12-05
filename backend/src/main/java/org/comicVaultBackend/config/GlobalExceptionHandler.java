@@ -280,4 +280,12 @@ public class GlobalExceptionHandler {
         ResponseErrorDTO error = new ResponseErrorDTO(ex.getMessage(), "INTERNAL_ERROR", status.value());
         return ResponseEntity.status(status).body(error);
     }
+
+    @ExceptionHandler(NoPermissionException.class)
+    public ResponseEntity<ResponseErrorDTO> handleNoPermissionExceptionException(NoPermissionException ex) {
+        printAndStoreException(ex);
+        HttpStatus status = HttpStatus.FORBIDDEN;
+        ResponseErrorDTO error = new ResponseErrorDTO(ex.getMessage(), "NO_PERMISSIONS_FOR_ACTION", status.value());
+        return ResponseEntity.status(status).body(error);
+    }
 }

@@ -6,6 +6,7 @@ import org.comicVaultBackend.domain.regular.ComicRequestAndComic;
 import org.comicVaultBackend.domain.regular.ComicRequestQuery;
 import org.comicVaultBackend.exceptions.EntityAlreadyExistringException;
 import org.comicVaultBackend.exceptions.EntityNotFoundException;
+import org.comicVaultBackend.exceptions.NoPermissionException;
 import org.comicVaultBackend.exceptions.SlackNotifyException;
 import org.comicVaultBackend.mappers.Mapper;
 import org.comicVaultBackend.services.ComicRequestService;
@@ -86,6 +87,21 @@ public class ComicRequestController {
         Optional<ComicRequestEntity> requestEntity = comicRequestService.getRequestByIdGc(idGc);
         if (requestEntity.isEmpty()) {
             throw new EntityNotFoundException(idGc, EntityNotFoundException.Entity.REQUEST);
+        }
+        comicRequestService.delete(requestEntity.get());
+    }
+
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR',  'REQUESTER')")
+    @DeleteMapping(path = "/requests/me/delete")
+    public void deleteMeRequest(@RequestParam(name = "idGc", required = true) String idGc)
+            throws EntityNotFoundException, NoPermissionException {
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        Optional<ComicRequestEntity> requestEntity = comicRequestService.getRequestByIdGc(idGc);
+        if (requestEntity.isEmpty()) {
+            throw new EntityNotFoundException(idGc, EntityNotFoundException.Entity.REQUEST);
+        }
+        if (!requestEntity.get().getUsername().equals(username)) {
+            throw new NoPermissionException(idGc, EntityNotFoundException.Entity.REQUEST, NoPermissionException.Action.DELETE);
         }
         comicRequestService.delete(requestEntity.get());
     }

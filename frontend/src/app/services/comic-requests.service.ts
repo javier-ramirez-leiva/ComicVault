@@ -71,13 +71,15 @@ export class ComicRequestsService {
     return this.httpService.request<ComicRequestAndComic>('GET', `/requests/get?idGc=${idGc}`);
   }
 
+  deleteMeRequest(idGc: string): Observable<void> {
+    return this.httpService
+      .request<void>('DELETE', `/requests/me/delete?idGc=${encodeURIComponent(idGc)}`)
+      .pipe(tap(() => this.refreshRequests()));
+  }
+
   deleteRequest(idGc: string): Observable<void> {
     return this.httpService
       .request<void>('DELETE', `/requests/delete?idGc=${encodeURIComponent(idGc)}`)
-      .pipe(
-        // The API identifies requests by idGc, not by requester. Reload the
-        // authoritative lists rather than guessing which rows were removed.
-        tap(() => this.refreshRequests()),
-      );
+      .pipe(tap(() => this.refreshRequests()));
   }
 }
