@@ -105,6 +105,7 @@ html[data-palette='sunset'],
 html.dark {
   --ui-success-action: #166534;
   --ui-danger-action: #b42332;
+  --ui-info-action: #1b3784;
   --ui-warning-action: #92400e;
   --ui-success-hover: #14532d;
   --ui-danger-hover: #941b29;
