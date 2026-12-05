@@ -36,7 +36,7 @@ public class ComicRequestController {
     @Autowired
     private ConfigurationService configurationService;
 
-    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
     @PostMapping(path = "/requests/all")
     public List<ComicRequestAndComic> listRequestsAllRequests() {
         List<ComicRequestEntity> comicRequestEntities = comicRequestService.listAll();
@@ -62,13 +62,13 @@ public class ComicRequestController {
                 username);
     }
 
-    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
     @PostMapping(path = "/requests/clean")
     public void cleanRequests() {
         comicRequestService.cleanInLibraryRequests();
     }
 
-    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER')")
     @GetMapping(path = "/requests/get")
     public ComicRequestEntity getRequest(@RequestParam(name = "idGc", required = true) String idGc)
             throws EntityNotFoundException {
@@ -79,7 +79,7 @@ public class ComicRequestController {
         return requestEntity.get();
     }
 
-    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR')")
     @DeleteMapping(path = "/requests/delete")
     public void deleteRequest(@RequestParam(name = "idGc", required = true) String idGc)
             throws EntityNotFoundException {
