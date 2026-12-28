@@ -22,6 +22,7 @@
   /* Tinted neutrals follow the palette; set tint to 0 for grayscale surfaces. */
   --surface-tint: 1;
   --surface-hue: var(--accent-hue);
+  --reader-background: #ffffff;
   --ui-canvas: oklch(96.92% calc(0.0034 * var(--surface-tint)) var(--surface-hue));
   --ui-surface: #ffffff;
   --ui-raised: oklch(98.42% calc(0.0034 * var(--surface-tint)) var(--surface-hue));
@@ -54,6 +55,7 @@ html.dark {
   color-scheme: dark;
   --ui-search-card-art-opacity: 0.32;
   --ui-canvas: oklch(19.5% calc(0.0199 * var(--surface-tint)) var(--surface-hue));
+  --reader-background: #000000;
   --ui-surface: oklch(23.34% calc(0.0237 * var(--surface-tint)) var(--surface-hue));
   --ui-raised: oklch(27.84% calc(0.0273 * var(--surface-tint)) var(--surface-hue));
   --ui-hover: oklch(32.52% calc(0.0329 * var(--surface-tint)) var(--surface-hue));
