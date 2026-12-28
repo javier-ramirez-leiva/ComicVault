@@ -190,7 +190,7 @@
       @if (seriesContent === false) {
         <div class="container" formArrayName="usersReadStatus">
           <h6 class="heading">Read Status</h6>
-          @for (userGroup of usersReadStatusArray.controls; track $index) {
+          @for (userGroup of usersReadStatusArray.controls; track userGroup) {
             <div
               class="container-4"
               [formGroupName]="$index"
