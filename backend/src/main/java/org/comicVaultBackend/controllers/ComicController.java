@@ -19,13 +19,10 @@ import org.comicVaultBackend.services.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.core.io.Resource;
-import org.springframework.core.io.UrlResource;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.lang.Nullable;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -34,6 +31,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.method.annotation.StreamingResponseBody;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -923,43 +921,47 @@ public class ComicController {
         }
     }
 
-    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER', 'VIEWER')")
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'OWNER', 'CONTRIBUTOR', 'REQUESTER', 'VIEWER')")
     @GetMapping(path = "/comics/{comicID}/download")
-    public ResponseEntity<Resource> downloadComic(@PathVariable String comicID) throws EntityNotFoundException, DownloadToDeviceException {
-
-        Optional<ComicEntity> comicEntityOptional = comicService.getComicByID(comicID);
-
-        if (comicEntityOptional.isEmpty()) {
-            throw new EntityNotFoundException(comicID, EntityNotFoundException.Entity.COMIC);
-        }
-
-        Path comicPath = Paths.get(comicEntityOptional.get().getPath());
+    public ResponseEntity<Resource> downloadComic(@PathVariable String comicID)
+            throws EntityNotFoundException, DownloadToDeviceException {
+        ComicEntity comic = comicService.getComicByID(comicID)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        comicID,
+                        EntityNotFoundException.Entity.COMIC
+                ));
+        Path comicPath = Paths.get(comic.getPath());
         try {
-            Resource resource = new UrlResource(comicPath.toUri());
-
+            if (!Files.isRegularFile(comicPath) || !Files.isReadable(comicPath)) {
+                throw new IOException("Comic file is not readable");
+            }
+            Resource resource = new FileSystemResource(comicPath);
             String filename = comicPath.getFileName().toString();
 
-            // Set content type based on file extension
-            String contentType = "application/octet-stream";  // Default type
+            String contentType = "application/octet-stream";
+            String lowerFilename = filename.toLowerCase(Locale.ROOT);
 
-            if (filename.endsWith(".cbr")) {
-                contentType = "application/x-rar-compressed";  // CBR file type
-            } else if (filename.endsWith(".cbz")) {
-                contentType = "application/zip";  // CBZ file type
+            if (lowerFilename.endsWith(".cbr")) {
+                contentType = "application/vnd.comicbook-rar";
+            } else if (lowerFilename.endsWith(".cbz")) {
+                contentType = "application/vnd.comicbook+zip";
             }
-
-            // Set the Content-Disposition header for file download
-            HttpHeaders headers = new HttpHeaders();
-            headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"");
-            headers.add(HttpHeaders.CONTENT_TYPE, contentType);  // Set the correct content type
-
-            return ResponseEntity.status(HttpStatus.OK)
-                    .headers(headers)
+            return ResponseEntity.ok()
+                    .contentType(MediaType.parseMediaType(contentType))
+                    .contentLength(resource.contentLength())
+                    .header(
+                            HttpHeaders.CONTENT_DISPOSITION,
+                            ContentDisposition.attachment()
+                                    .filename(filename, StandardCharsets.UTF_8)
+                                    .build()
+                                    .toString()
+                    )
                     .body(resource);
-        } catch (Exception e) {
-            throw new DownloadToDeviceException("Could not download on device: " + comicPath.toString());
+        } catch (IOException e) {
+            throw new DownloadToDeviceException(
+                    "Could not download on device: " + comicPath
+            );
         }
-
     }
 
     // Post method as the list of urls could overflow the url max length
