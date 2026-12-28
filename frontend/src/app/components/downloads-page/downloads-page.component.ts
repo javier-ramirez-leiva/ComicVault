@@ -27,21 +27,13 @@ export class DownloadsPageComponent {
   private readonly downloadsService = inject(DownloadService);
   protected readonly gridService = inject(GridService);
   protected emptyResult$: Observable<boolean>;
-  protected localDownloads$: Observable<ComicsDatabaseWithDownload[]>;
 
   constructor() {
     this.comics$ = this.comicsService.downloadingList$.pipe(
       //
       shareReplay({ bufferSize: 1, refCount: true }),
     );
-    this.localDownloads$ = interval(500).pipe(
-      //
-      switchMap(() => this.downloadsService.getLocalDownload()),
-      shareReplay({ bufferSize: 1, refCount: true }),
-    );
 
-    this.emptyResult$ = combineLatest([this.comics$, this.localDownloads$]).pipe(
-      map(([comics, localDownloads]) => comics.length === 0 && localDownloads.length === 0),
-    );
+    this.emptyResult$ = this.comics$.pipe(map((comics) => comics.length === 0));
   }
 }

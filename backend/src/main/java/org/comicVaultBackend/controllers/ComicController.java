@@ -923,8 +923,7 @@ public class ComicController {
 
     @PreAuthorize("hasAnyAuthority('ADMIN', 'OWNER', 'CONTRIBUTOR', 'REQUESTER', 'VIEWER')")
     @GetMapping(path = "/comics/{comicID}/download")
-    public ResponseEntity<Resource> downloadComic(@PathVariable String comicID)
-            throws EntityNotFoundException, DownloadToDeviceException {
+    public ResponseEntity<Resource> downloadComic(@PathVariable String comicID) throws EntityNotFoundException, DownloadToDeviceException {
         ComicEntity comic = comicService.getComicByID(comicID)
                 .orElseThrow(() -> new EntityNotFoundException(
                         comicID,
@@ -965,30 +964,25 @@ public class ComicController {
     }
 
     // Post method as the list of urls could overflow the url max length
-    @PreAuthorize("hasAnyAuthority('ADMIN','OWNER', 'CONTRIBUTOR', 'REQUESTER', 'VIEWER')")
-    @PostMapping(path = "/comicList/download")
-    public ResponseEntity<StreamingResponseBody> downloadListComics(@RequestBody List<String> comicIDs) throws EntityNotFoundException, FileManagerException, DownloadToDeviceException {
-        List<ComicEntity> listComics = new ArrayList<>();
+    @PreAuthorize("hasAnyAuthority('ADMIN', 'OWNER', 'CONTRIBUTOR', 'REQUESTER', 'VIEWER')")
+    @GetMapping(path = "/comicList/download")
+    public ResponseEntity<StreamingResponseBody> downloadListComics(@RequestParam("comicIDs") List<String> comicIDs) throws EntityNotFoundException {
+        List<String> pathFiles = new ArrayList<>(comicIDs.size());
         for (String comicID : comicIDs) {
-            Optional<ComicEntity> comicEntityOptional = comicService.getComicByID(comicID);
-            if (comicEntityOptional.isEmpty()) {
-                throw new EntityNotFoundException(comicID, EntityNotFoundException.Entity.COMIC);
-            } else {
-                listComics.add(comicEntityOptional.get());
-            }
+            ComicEntity comic = comicService.getComicByID(comicID).orElseThrow(() -> new EntityNotFoundException(comicID, EntityNotFoundException.Entity.COMIC));
+
+            pathFiles.add(comic.getPath());
         }
-
-        List<String> pathFiles = listComics.stream()
-                .map(ComicEntity::getPath)
-                .collect(Collectors.toList());
         StreamingResponseBody zipStream = outputStream -> fileManagerService.writeZip(pathFiles, outputStream);
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=comics.zip");
-        headers.add(HttpHeaders.CONTENT_TYPE, "application/zip");
-
         return ResponseEntity.ok()
-                .headers(headers)
+                .contentType(MediaType.parseMediaType("application/zip"))
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        ContentDisposition.attachment()
+                                .filename("comics.zip")
+                                .build()
+                                .toString()
+                )
                 .body(zipStream);
     }
 
