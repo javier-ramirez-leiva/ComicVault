@@ -67,6 +67,15 @@
   background-color: var(--reader-background);
 }
 
+/* Reader background overrides selected through the `readerBackground` attribute. */
+.reader-viewport[readerBackground='light'] {
+  background-color: white;
+}
+
+.reader-viewport[readerBackground='dark'] {
+  background-color: black;
+}
+
 .navigation-scrim {
   pointer-events: none;
   position: absolute;

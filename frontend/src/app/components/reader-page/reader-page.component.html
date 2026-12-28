@@ -1,5 +1,11 @@
 @if (comic) {
-  <div class="reader-viewport" swipe (next)="swipeNext()" (previous)="swipePrevious()">
+  <div
+    class="reader-viewport"
+    swipe
+    (next)="swipeNext()"
+    (previous)="swipePrevious()"
+    [attr.readerBackground]="readerSettingsService.backgroundColorConfiguration$ | async"
+  >
     <div class="reading-area">
       @if (navigationDisplay) {
         <div class="navigation-scrim"></div>
@@ -8,9 +14,14 @@
         @if (spread.length) {
           <div class="page-spread" [style.--spread-ratio]="spreadRatio">
             @for (image of spread; track image.url) {
-              <img class="page-image" [src]="image.url" alt="Comic page"
-                [style.width.%]="100 * image.width / (spreadRatio * spreadHeight)"
-                [style.height.%]="100 * image.height / spreadHeight" draggable="false" />
+              <img
+                class="page-image"
+                [src]="image.url"
+                alt="Comic page"
+                [style.width.%]="(100 * image.width) / (spreadRatio * spreadHeight)"
+                [style.height.%]="(100 * image.height) / spreadHeight"
+                draggable="false"
+              />
             }
           </div>
         }

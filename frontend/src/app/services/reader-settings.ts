@@ -13,6 +13,9 @@ export class ReaderSettingsService {
   doublePageConfiguration$ = new BehaviorSubject<DoublePageConfiguration>('auto');
   private doublePageConfiguration: DoublePageConfiguration = 'auto';
 
+  backgroundColorConfiguration$ = new BehaviorSubject<BackgroundColorConfiguration>('ui');
+  private backgroundColorConfiguration: BackgroundColorConfiguration = 'ui';
+
   constructor() {
     this.readerSettingsBooleanMap = Object.fromEntries(
       READER_SETTINGS_BOOLEANS.map((k) => [k, this.localStorageService.getItem(k) ?? true]),
@@ -51,6 +54,16 @@ export class ReaderSettingsService {
     this.localStorageService.setItem('doublePageConfiguration', value);
     this.doublePageConfiguration$.next(this.doublePageConfiguration);
   }
+
+  getBackgroundColorConfiguration() {
+    return this.backgroundColorConfiguration;
+  }
+
+  setBackgroundColorConfiguration(value: BackgroundColorConfiguration) {
+    this.backgroundColorConfiguration = value;
+    this.localStorageService.setItem('backgroundColorConfiguration', value);
+    this.backgroundColorConfiguration$.next(this.backgroundColorConfiguration);
+  }
 }
 
 export const READER_SETTINGS_BOOLEANS = [
@@ -67,3 +80,4 @@ export type ReaderSettingsBooleanMap = {
 };
 
 export type DoublePageConfiguration = 'single' | 'double' | 'auto';
+export type BackgroundColorConfiguration = 'ui' | 'light' | 'dark';

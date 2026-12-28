@@ -55,11 +55,15 @@ export class ModalReaderSettings
         },
       ),
       doublePageConfiguration: new FormControl(''),
+      backgroundColorConfiguration: new FormControl(''),
     });
 
     this.form.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
       this.readerSettingsService.set(value.readerSettingsService);
       this.readerSettingsService.setDoublePageConfiguration(value.doublePageConfiguration);
+      this.readerSettingsService.setBackgroundColorConfiguration(
+        value.backgroundColorConfiguration,
+      );
     });
   }
 
@@ -67,6 +71,7 @@ export class ModalReaderSettings
     const modal = {
       readerSettingsService: this.readerSettingsService.get(),
       doublePageConfiguration: this.readerSettingsService.getDoublePageConfiguration(),
+      backgroundColorConfiguration: this.readerSettingsService.getBackgroundColorConfiguration(),
     };
     this.form.patchValue(modal);
   }
