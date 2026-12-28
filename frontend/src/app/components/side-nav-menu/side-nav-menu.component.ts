@@ -6,7 +6,6 @@ import { ProcessingNotificationGridComponent } from '../processing-notification-
 import { CommonModule } from '@angular/common';
 import { TopBarComponent } from '../top-bar/top-bar.component';
 import { ModalContainerComponent } from '../modal-container/modal-container.component';
-import { MultiSelectComponent } from '../multi-select/multi-select.component';
 import { BottomNavMenuComponent } from '../bottom-nav-menu/bottom-nav-menu.component';
 import { LeftNavMenuComponent } from '../left-nav-menu/left-nav-menu.component';
 import { OutsideMenuClickDirective } from 'directives';
@@ -23,7 +22,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
     CommonModule,
     TopBarComponent,
     ModalContainerComponent,
-    MultiSelectComponent,
     BottomNavMenuComponent,
     LeftNavMenuComponent,
     OutsideMenuClickDirective,

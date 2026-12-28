@@ -58,6 +58,13 @@ export class CoverCardComponent implements ComicCard {
 
   private readonly elementRef: ElementRef<HTMLElement> = inject(ElementRef);
 
+  protected get isMultiSelected(): boolean {
+    return !!this.comicsDatabase &&
+      !this.draggableStatus &&
+      this.coverCardClickCollectorService.getMultiSelect() &&
+      this.coverCardClickCollectorService.isCardActiveHover(this.comicsDatabase.id);
+  }
+
   getComic(): ComicsDatabase {
     if (!this.comicsDatabase) {
       throw new Error('Should not happen');
@@ -86,7 +93,12 @@ export class CoverCardComponent implements ComicCard {
     this.coverCardClickCollectorService.selectAll$.pipe(untilDestroyed(this)).subscribe((value) => {
       const element = this.elementRef.nativeElement;
       // False if the element or one of its parents has display: none
-      if (element.offsetParent === null) {
+      if (
+        !this.comicsDatabase ||
+        this.draggableStatus ||
+        !element.isConnected ||
+        element.offsetParent === null
+      ) {
         return;
       }
       if (value) {

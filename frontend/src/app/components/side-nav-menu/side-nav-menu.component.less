@@ -12,12 +12,6 @@
   border-width: 0;
 }
 
-.floating-actions-layout {
-  position: fixed;
-  right: 0.5rem;
-  z-index: 40;
-}
-
 .close-sidebar {
   position: fixed;
   inset: 0;
@@ -129,10 +123,6 @@
   background: var(--ui-overlay);
 }
 
-.cv-floating-actions {
-  bottom: calc(var(--cv-dock-height) + 1rem);
-}
-
 @media (min-width: 768px) and (max-width: 1023.98px) {
   .cv-sidebar-shell.cv-sidebar-closed {
     visibility: hidden;
@@ -143,16 +133,8 @@
     box-shadow: var(--cv-menu-shadow);
   }
 }
-@media (min-width: 768px) {
-  .cv-floating-actions {
-    bottom: 2rem;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .cv-sidebar-shell {
     transition: none;
   }
-}
-:host:has(.cv-tablet-backdrop) .cv-floating-actions {
-  visibility: hidden;
 }

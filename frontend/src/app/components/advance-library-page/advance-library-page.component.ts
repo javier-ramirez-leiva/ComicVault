@@ -1,3 +1,4 @@
+import { MultiSelectComponent } from '../multi-select/multi-select.component';
 import { Component, inject } from '@angular/core';
 import { NoResultsComponent } from '../no-results/no-results.component';
 import { ComicsDatabaseGridComponent } from '../comics-database-grid/comics-database-grid.component';
@@ -16,6 +17,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
 @Component({
   selector: 'app-advance-library-page',
   imports: [
+    MultiSelectComponent,
     NoResultsComponent,
     ComicsDatabaseGridComponent,
     ComicDatabaseTableCardComponent,

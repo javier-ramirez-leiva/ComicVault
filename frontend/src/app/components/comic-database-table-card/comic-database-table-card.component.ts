@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
+import { Component, ElementRef, EventEmitter, inject, Input, OnInit, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ComicCard, ComicsDatabase } from 'interfaces';
 import { ConfigURLService, CoverCardClickCollectorService } from 'services';
@@ -38,6 +38,7 @@ export class ComicDatabaseTableCardComponent implements OnInit {
 
   protected readonly configURLService = inject(ConfigURLService);
   protected readonly coverCardClickCollector = inject(CoverCardClickCollectorService);
+  private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private listIssues: number[] = [];
   protected rowComics: RowComic[] = [];
 
@@ -58,6 +59,8 @@ export class ComicDatabaseTableCardComponent implements OnInit {
 
   ngOnInit(): void {
     this.coverCardClickCollector.selectAll$.pipe(untilDestroyed(this)).subscribe((value) => {
+      const element = this.elementRef.nativeElement;
+      if (!element.isConnected || element.offsetParent === null || this.editStatus) return;
       this.rowComics.forEach((rowComic) => {
         rowComic.setHovered(value);
         if (value) {

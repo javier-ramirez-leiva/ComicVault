@@ -127,9 +127,6 @@
     transition: none;
   }
 }
-app-side-nav-menu:has(.cv-mobile-sheet) .cv-floating-actions {
-  visibility: hidden;
-}
 
 .cv-dock-item[aria-current='page']:hover,
 .cv-dock-item[aria-expanded='true']:hover {

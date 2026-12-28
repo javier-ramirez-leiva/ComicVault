@@ -1,18 +1,27 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  inject,
+  Input,
+  OnChanges,
+  OnDestroy,
+  OnInit,
+  SimpleChanges,
+} from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { CoverCardClickCollectorService, ModalService, TopBarService } from 'services';
-import { MultiSelectService } from 'services';
-import { ComicsService } from 'services';
-import { NotifierService } from 'services';
+import {
+  ComicsService,
+  CoverCardClickCollectorService,
+  DownloadService,
+  ModalService,
+  MultiSelectService,
+  NotifierService,
+} from 'services';
 import { HideRolesDirective } from 'directives';
-import { Role } from 'interfaces';
-import { DownloadService } from 'services';
-import { notNullOrUndefined } from 'src/app/utils/rsjx-operators';
+import { ComicsDatabase, Role } from 'interfaces';
 import { resetRouteCache } from 'src/app/strategy_providers/custom-reuse-strategy';
-import { NavigationEnd, Router } from '@angular/router';
-import { ModalMessageComponent } from '../modal-message/modal-message.component';
-import { combineLatest, filter, map, Observable, switchMap, tap, withLatestFrom } from 'rxjs';
+import { NavigationStart, Router } from '@angular/router';
+import { filter, switchMap } from 'rxjs';
 import { ModalMessageListComponent } from '../modal-message-list/modal-message-list.component';
 
 @Component({
@@ -22,7 +31,7 @@ import { ModalMessageListComponent } from '../modal-message-list/modal-message-l
   styleUrl: './multi-select.component.less',
 })
 @UntilDestroy()
-export class MultiSelectComponent implements OnInit {
+export class MultiSelectComponent implements OnInit, OnChanges, OnDestroy {
   protected readonly coverCardClickCollectorService = inject(CoverCardClickCollectorService);
   protected readonly multiSelectService = inject(MultiSelectService);
   private readonly comicService = inject(ComicsService);
@@ -30,68 +39,73 @@ export class MultiSelectComponent implements OnInit {
   private readonly notifier = inject(NotifierService);
   private readonly router = inject(Router);
   private readonly modalService = inject(ModalService);
-  private readonly topBarService = inject(TopBarService);
+  @Input({ required: true }) comics: ComicsDatabase[] = [];
+  @Input() gridView = false;
 
-  protected activated: boolean = false;
-  protected displayDropdown = signal<boolean>(false);
+  private collectionIds = new Set<string>();
 
-  protected displayed$: Observable<boolean>;
+  protected activated = false;
+  protected readonly Role = Role;
 
-  Role = Role;
-
-  constructor() {
-    this.displayed$ = combineLatest([
-      this.router.events.pipe(filter((event) => event instanceof NavigationEnd)),
-      this.topBarService.drawerOpen$,
-    ]).pipe(
-      map(([event, isDrawerOpen]) => {
-        if (!isDrawerOpen && event instanceof NavigationEnd) {
-          const routeString = event.urlAfterRedirects;
-          return (
-            routeString.startsWith('/series') ||
-            routeString.startsWith('/library/issues') ||
-            routeString.startsWith('/advanceLibrary/issues')
-          );
-        }
-        return false;
-      }),
-    );
+  protected get selectedCount(): number {
+    return this.getSelectedComics().length;
   }
 
   ngOnInit(): void {
-    this.displayed$.pipe(untilDestroyed(this)).subscribe((displayed) => {
-      if (!displayed) {
-        this.displayDropdown.set(false);
-        this.coverCardClickCollectorService.clearActiveHovers();
-        this.activated = false;
-        this.coverCardClickCollectorService.setMultiSelect(false);
-      }
-    });
+    // Library routes can be detached rather than destroyed by CustomReuseStrategy.
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationStart),
+        untilDestroyed(this),
+      )
+      .subscribe(() => this.deactivate());
   }
 
-  protected toggleActivation(): void {
-    if (!this.activated) {
-      this.activated = true;
-      this.displayDropdown.set(true);
-      this.coverCardClickCollectorService.setMultiSelect(true);
-    } else {
-      this.activated = false;
-      this.displayDropdown.set(false);
-      this.coverCardClickCollectorService.setMultiSelect(false);
+  ngOnChanges(changes: SimpleChanges): void {
+    // Do not keep selections from a previous filter, result set or view.
+    if (changes['comics']) {
+      this.collectionIds = new Set(this.comics.map((comic) => comic.id));
+    }
+    if (changes['comics'] || changes['gridView']) {
+      this.deactivate();
     }
   }
 
+  ngOnDestroy(): void {
+    this.deactivate();
+  }
+
+  protected toggleActivation(): void {
+    if (this.activated) {
+      this.deactivate();
+    } else if (this.comics.length > 0) {
+      this.coverCardClickCollectorService.setMultiSelect(true);
+      this.activated = true;
+    }
+  }
+
+  private getSelectedComics(): ComicsDatabase[] {
+    // Limit bulk operations to the currently displayed collection.
+    return this.coverCardClickCollectorService
+      .getActiveCards()
+      .map((card) => card.getComic())
+      .filter((comic) => this.collectionIds.has(comic.id));
+  }
+
+  private deactivate(): void {
+    if (!this.activated) return;
+    this.activated = false;
+    this.coverCardClickCollectorService.setMultiSelect(false);
+  }
+
   selectAll(value: boolean): void {
-    this.coverCardClickCollectorService.selectAll(value);
+    if (this.activated) this.coverCardClickCollectorService.selectAll(value);
   }
 
   markAsRead(value: boolean): void {
-    const comicIDs = this.coverCardClickCollectorService
-      .getActiveCards()
-      .map((card) => card.getComic().id);
-    const listTitles = this.coverCardClickCollectorService
-      .getActiveCards()
-      .map((card) => card.getComic().title);
+    const comics = this.getSelectedComics();
+    const comicIDs = comics.map((comic) => comic.id);
+    const listTitles = comics.map((comic) => comic.title);
     if (comicIDs.length === 0) {
       this.notifier.appendNotification({
         id: 0,
@@ -101,15 +115,15 @@ export class MultiSelectComponent implements OnInit {
       });
     } else {
       const message = `Are you sure you want to mark ${comicIDs.length} comics as ${value ? 'read' : 'not read'}?`;
-      this.toggleActivation();
+      this.deactivate();
       this.modalService
         .open<boolean, { message: string; list: string[] }>(ModalMessageListComponent, {
-          message: message,
+          message,
           list: listTitles,
         })
         .pipe(
           filter((response) => response === true),
-          switchMap((_) => this.comicService.setComicListReadStatus(comicIDs, value)),
+          switchMap(() => this.comicService.setComicListReadStatus(comicIDs, value)),
         )
         .pipe(untilDestroyed(this))
         .subscribe(() => {
@@ -121,18 +135,14 @@ export class MultiSelectComponent implements OnInit {
           });
           this.multiSelectService.refresh();
         });
-      this.coverCardClickCollectorService.setMultiSelect(false);
       resetRouteCache();
     }
   }
 
   delete(): void {
-    const comicIDs = this.coverCardClickCollectorService
-      .getActiveCards()
-      .map((card) => card.getComic().id);
-    const listTitles = this.coverCardClickCollectorService
-      .getActiveCards()
-      .map((card) => card.getComic().title);
+    const comics = this.getSelectedComics();
+    const comicIDs = comics.map((comic) => comic.id);
+    const listTitles = comics.map((comic) => comic.title);
     if (comicIDs.length === 0) {
       this.notifier.appendNotification({
         id: 0,
@@ -142,16 +152,15 @@ export class MultiSelectComponent implements OnInit {
       });
     } else {
       const message = `Are you sure you want to delete ${comicIDs.length} comics?`;
-      this.toggleActivation();
+      this.deactivate();
       this.modalService
         .open<boolean, { message: string; list: string[] }>(ModalMessageListComponent, {
-          message: message,
+          message,
           list: listTitles,
         })
         .pipe(
           filter((response) => response === true),
-          switchMap((_) => this.comicService.deleteComicList(comicIDs)),
-          untilDestroyed(this),
+          switchMap(() => this.comicService.deleteComicList(comicIDs)),
         )
         .pipe(untilDestroyed(this))
         .subscribe(() => {
@@ -168,10 +177,7 @@ export class MultiSelectComponent implements OnInit {
   }
 
   download(): void {
-    const comics = this.coverCardClickCollectorService
-      .getActiveCards()
-      .map((card) => card.getComic())
-      .filter(notNullOrUndefined());
+    const comics = this.getSelectedComics();
     if (comics.length === 0) {
       this.notifier.appendNotification({
         id: 0,
@@ -187,9 +193,8 @@ export class MultiSelectComponent implements OnInit {
         type: 'info',
       });
       this.downloadService.downloadComicList(comics);
-      this.coverCardClickCollectorService.setMultiSelect(false);
+      this.deactivate();
       this.multiSelectService.refresh();
-      this.toggleActivation();
     }
   }
 }

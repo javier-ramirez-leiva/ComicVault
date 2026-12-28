@@ -1,3 +1,4 @@
+import { MultiSelectComponent } from '../multi-select/multi-select.component';
 import { Component, inject, OnInit } from '@angular/core';
 import { ComicsDatabaseGridComponent } from '../comics-database-grid/comics-database-grid.component';
 import { CommonModule } from '@angular/common';
@@ -18,6 +19,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
 @Component({
   selector: 'app-library-page',
   imports: [
+    MultiSelectComponent,
     ComicsDatabaseGridComponent,
     CommonModule,
     SeriesGridComponent,

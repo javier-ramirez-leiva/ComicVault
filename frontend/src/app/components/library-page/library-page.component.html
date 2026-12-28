@@ -5,7 +5,9 @@
       @if (filteredComics.length === 0) {
         <app-no-results></app-no-results>
       } @else {
-        @if (gridService.gridOptionActivePage$ | async) {
+        @let gridView = (gridService.gridOptionActivePage$ | async) ?? false;
+        <app-multi-select [comics]="filteredComics" [gridView]="gridView"></app-multi-select>
+        @if (gridView) {
           <app-comics-database-grid [comics]="filteredComics"></app-comics-database-grid>
         } @else {
           <app-comic-database-table-card [comics]="filteredComics"></app-comic-database-table-card>
