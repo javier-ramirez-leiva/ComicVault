@@ -54,9 +54,14 @@ export class DownloadService {
   }
 
   private startNativeDownload(url: string): void {
+    const downloadUrl = new URL(url, window.location.origin);
+    downloadUrl.searchParams.set('ngsw-bypass', 'true');
+
     const link = document.createElement('a');
 
-    link.href = url;
+    link.href = downloadUrl.toString();
+    link.download = '';
+    link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.referrerPolicy = 'no-referrer';
     link.style.display = 'none';
