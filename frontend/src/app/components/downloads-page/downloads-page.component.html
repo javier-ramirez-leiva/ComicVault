@@ -3,6 +3,7 @@
     [title]="'Downloads'"
     [subtitle]="'Track your comic download progress'"
   ></app-page-title>
+    <div class="cv-view-toolbar"><app-grid-button></app-grid-button></div>
   @if (comics$ | async; as comics) {
     @if (comics.length) {
       @if (gridService.gridOptionActivePage$ | async) {

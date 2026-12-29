@@ -1,5 +1,12 @@
 <div class="whole-page-container cv-collection-page">
   <app-page-title [title]="'Library'" [subtitle]="'Manage your comic library'"></app-page-title>
+  <div class="cv-view-toolbar">
+    <div class="cv-view-switch" role="group" aria-label="Library content">
+      <button type="button" [attr.aria-pressed]="!contentSeries" (click)="setContentSeries(false)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.75C9 4.5 5.5 4.5 3 6v13c3-1.5 6-1.5 9 .75 3-2.25 6-2.25 9-.75V6c-2.5-1.5-6-1.5-9 .75Zm0 0v13" /></svg><span>Issues</span></button>
+      <button type="button" [attr.aria-pressed]="contentSeries" (click)="setContentSeries(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.75 4.5h4.5v15h-4.5zM10.5 4.5H15v15h-4.5zM16 5.5l3.5-1 4 14-3.5 1z" /></svg><span>Series</span></button>
+    </div>
+    <app-grid-button></app-grid-button>
+  </div>
   @if (!contentSeries) {
     @if (filteredComics$ | async; as filteredComics) {
       @if (filteredComics.length === 0) {

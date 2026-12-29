@@ -2,12 +2,10 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, EventEmitter, Output, inject, HostListener } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { BehaviorSubject } from 'rxjs';
-import { LocalStorageService } from 'services';
 import { TopBarService } from 'services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BooleanSliderFormComponent } from '../boolean-slider-form/boolean-slider-form.component';
 import { DigitInputFormComponent } from '../digit-input-form/digit-input-form.component';
-import { TwoChoicesChipComponent } from '../two-choices-chip/two-choices-chip.component';
 import { RightPanelTitleComponent } from '../right-panel-title/right-panel-title.component';
 import { RightPanelFunnelButtonComponent } from '../right-panel-funnel-button/right-panel-funnel-button.component';
 import { NavigationEnd, Router } from '@angular/router';
@@ -22,7 +20,6 @@ import { DateTextFormComponent } from '../date-text-form/date-text-form.componen
     ReactiveFormsModule,
     BooleanSliderFormComponent,
     DigitInputFormComponent,
-    TwoChoicesChipComponent,
     RightPanelTitleComponent,
     RightPanelFunnelButtonComponent,
     DateTextFormComponent,
@@ -38,7 +35,6 @@ export class FunnelButtonComponent {
   @Output() contentChange = new EventEmitter<boolean>();
 
   private readonly formBuilder = inject(FormBuilder);
-  private readonly localStorageService = inject(LocalStorageService);
   private readonly topBarService = inject(TopBarService);
   private readonly router = inject(Router);
 
@@ -173,14 +169,6 @@ export class FunnelButtonComponent {
     this.topBarService.setDrawerOpenState(false);
   }
 
-  OnContentTypeSeries(value: boolean) {
-    this.topBarService.setSearchBarTextLib('');
-    this.contentChange.emit(value);
-    this.seriesContent = value;
-    this.localStorageService.setItem('contentSeries', value);
-    const route = ['library', value ? 'series' : 'issues'];
-    this.router.navigate(route);
-  }
 }
 
 export type ComicSortAttributeFront = ComicSortAttribute | 'READ STATUS';

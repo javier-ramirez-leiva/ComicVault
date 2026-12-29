@@ -11,7 +11,7 @@ import { GridService } from 'services';
 export class GridButtonComponent {
   protected readonly gridService = inject(GridService);
 
-  toggleGrid() {
-    this.gridService.toggleGrid();
+  setGrid(value: boolean) {
+    this.gridService.setGrid(value);
   }
 }

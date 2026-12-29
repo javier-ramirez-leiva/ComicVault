@@ -1,3 +1,4 @@
+import { GridButtonComponent } from '../grid-button/grid-button.component';
 import { Component, inject } from '@angular/core';
 import { ComicsSearch } from 'interfaces';
 import { Observable, combineLatest, interval, map, of, shareReplay, switchMap } from 'rxjs';
@@ -12,6 +13,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
 @Component({
   selector: 'app-downloads-page',
   imports: [
+    GridButtonComponent,
     ComicsDownloadGridComponent,
     CommonModule,
     NoResultsComponent,

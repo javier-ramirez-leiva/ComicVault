@@ -1,3 +1,4 @@
+import { GridButtonComponent } from '../grid-button/grid-button.component';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import {
   ComicsService,
@@ -35,6 +36,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
 @Component({
   selector: 'app-search-page',
   imports: [
+    GridButtonComponent,
     ComicsSearchGridComponent,
     CommonModule,
     NoResultsComponent,

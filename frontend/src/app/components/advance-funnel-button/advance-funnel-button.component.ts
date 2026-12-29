@@ -8,12 +8,10 @@ import {
   FormGroup,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { LocalStorageService } from 'src/app/services/local-storage.service';
 import { TopBarService } from 'src/app/services/top-bar.service';
 import { NavigationEnd, Router } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { RightPanelTitleComponent } from '../right-panel-title/right-panel-title.component';
-import { TwoChoicesChipComponent } from '../two-choices-chip/two-choices-chip.component';
 import { BooleanSliderFormComponent } from '../boolean-slider-form/boolean-slider-form.component';
 import { DigitInputFormComponent } from '../digit-input-form/digit-input-form.component';
 import { CommonModule } from '@angular/common';
@@ -29,7 +27,6 @@ import { DateTextFormComponent } from '../date-text-form/date-text-form.componen
     ReactiveFormsModule,
     BooleanSliderFormComponent,
     DigitInputFormComponent,
-    TwoChoicesChipComponent,
     RightPanelTitleComponent,
     RightPanelFunnelButtonComponent,
     DateTextFormComponent,
@@ -45,7 +42,6 @@ export class AdvanceFunnelButtonComponent {
   @Output() contentChange = new EventEmitter<boolean>();
 
   private readonly formBuilder = inject(FormBuilder);
-  private readonly localStorageService = inject(LocalStorageService);
   private readonly topBarService = inject(TopBarService);
   private readonly router = inject(Router);
   private readonly usersService = inject(UsersService);
@@ -180,14 +176,6 @@ export class AdvanceFunnelButtonComponent {
     this.topBarService.setDrawerOpenState(false);
   }
 
-  OnContentTypeSeries(value: boolean) {
-    this.topBarService.setSearchBarTextLib('');
-    this.contentChange.emit(value);
-    this.seriesContent = value;
-    this.localStorageService.setItem('advanceContentSeries', value);
-    const route = ['advanceLibrary', value ? 'series' : 'issues'];
-    this.router.navigate(route);
-  }
 
   get usersReadStatusArray(): FormArray {
     return this.form.get('usersReadStatus') as FormArray;

@@ -1,3 +1,4 @@
+import { GridButtonComponent } from '../grid-button/grid-button.component';
 import { MultiSelectComponent } from '../multi-select/multi-select.component';
 import { Component, OnInit, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
@@ -50,6 +51,7 @@ import { PageTitleComponent } from '../page-title/page-title.component';
 @Component({
   selector: 'app-series-details',
   imports: [
+    GridButtonComponent,
     MultiSelectComponent,
     ComicsDatabaseGridComponent,
     RouterModule,

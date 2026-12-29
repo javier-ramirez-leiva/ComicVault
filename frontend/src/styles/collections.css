@@ -95,3 +95,37 @@
   outline: 2px solid var(--ui-focus);
   outline-offset: 2px;
 }
+
+/* Shared segmented view controls. */
+.cv-view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--cv-radius-xl);
+  background: var(--ui-surface);
+}
+.cv-view-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: var(--cv-control-size);
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: var(--cv-radius-lg);
+  background: transparent;
+  color: var(--ui-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cv-view-switch button[aria-pressed="true"] {
+  background: var(--ui-selected);
+  color: var(--ui-accent);
+}
+.cv-view-switch button:hover { background: var(--ui-hover); }
+.cv-view-switch button:focus-visible { outline: 2px solid var(--ui-focus); outline-offset: -2px; }
+.cv-view-switch svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.cv-view-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; min-width: 0; }
+.cv-view-toolbar > app-grid-button { margin-inline-start: auto; }

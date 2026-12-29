@@ -27,7 +27,7 @@ type Pages = (typeof pages)[number];
 @UntilDestroy()
 export class ActivePageService {
   activePage$: BehaviorSubject<Pages> = new BehaviorSubject<Pages>('home');
-  activeRoot$: BehaviorSubject<Pages> = new BehaviorSubject<Pages>('home');
+  activeRoot$: BehaviorSubject<string> = new BehaviorSubject<string>('home');
   isDetailsPage$: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false);
   private readonly router: Router = inject(Router);
 

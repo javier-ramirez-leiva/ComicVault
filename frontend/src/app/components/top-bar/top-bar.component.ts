@@ -8,7 +8,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { BackButtonComponent } from '../back-button/back-button.component';
 import { AvatarDropdownComponent } from '../avatar-dropdown/avatar-dropdown.component';
 import { SearchAndCategoryComponent } from '../search-and-category/search-and-category.component';
-import { GridButtonComponent } from '../grid-button/grid-button.component';
 import {
   AdvanceFilterFunnel,
   AdvanceFunnelButtonComponent,
@@ -29,7 +28,6 @@ import { LogFunnelButtonComponent } from '../log-funnel-button/log-funnel-button
     BackButtonComponent,
     AvatarDropdownComponent,
     SearchAndCategoryComponent,
-    GridButtonComponent,
     AdvanceFunnelButtonComponent,
     CommonModule,
     JobFunnelButtonComponent,
@@ -48,7 +46,6 @@ export class TopBarComponent implements OnInit {
     displayJobsFunnel: false,
     displayLogsFunnel: false,
     displayTrending: false,
-    displayGridButton: false,
   };
 
   private readonly router: Router = inject(Router);
@@ -106,7 +103,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: false,
           displayTrending: false,
-          displayGridButton: false,
         };
         break;
 
@@ -120,7 +116,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: false,
           displayTrending: false,
-          displayGridButton: true,
         };
         break;
 
@@ -134,7 +129,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: false,
           displayTrending: false,
-          displayGridButton: true,
         };
         break;
 
@@ -148,7 +142,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: false,
           displayTrending: true,
-          displayGridButton: true,
         };
         break;
 
@@ -163,7 +156,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: false,
           displayTrending: true,
-          displayGridButton: false,
         };
         break;
 
@@ -177,7 +169,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: false,
           displayTrending: true,
-          displayGridButton: true,
         };
         break;
 
@@ -191,7 +182,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: false,
           displayTrending: false,
-          displayGridButton: true,
         };
         break;
 
@@ -207,7 +197,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: false,
           displayTrending: false,
-          displayGridButton: false,
         };
         break;
 
@@ -221,7 +210,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: true,
           displayLogsFunnel: false,
           displayTrending: true,
-          displayGridButton: false,
         };
         break;
 
@@ -235,7 +223,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: true,
           displayTrending: true,
-          displayGridButton: false,
         };
         break;
 
@@ -249,7 +236,6 @@ export class TopBarComponent implements OnInit {
           displayJobsFunnel: false,
           displayLogsFunnel: false,
           displayTrending: false,
-          displayGridButton: false,
         };
         break;
     }
@@ -265,5 +251,4 @@ type DisplaySettings = {
   displayJobsFunnel: boolean;
   displayLogsFunnel: boolean;
   displayTrending: boolean;
-  displayGridButton: boolean;
 };

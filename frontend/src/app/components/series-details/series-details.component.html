@@ -75,7 +75,10 @@
     </div>
     @if (comics$ | async; as comics) {
       <div class="cv-detail-related">
-        <h2 class="cv-detail-section-title">Issues</h2>
+        <div class="cv-view-toolbar">
+          <h2 class="cv-detail-section-title">Issues</h2>
+          <app-grid-button></app-grid-button>
+        </div>
         @let gridView = (gridService.gridOptionActivePage$ | async) ?? false;
         @if (!editStatus && comics.length > 0) {
           <app-multi-select [comics]="comics" [gridView]="gridView"></app-multi-select>

@@ -1,3 +1,5 @@
+import { LocalStorageService } from 'services';
+import { GridButtonComponent } from '../grid-button/grid-button.component';
 import { MultiSelectComponent } from '../multi-select/multi-select.component';
 import { Component, inject, OnInit } from '@angular/core';
 import { ComicsDatabaseGridComponent } from '../comics-database-grid/comics-database-grid.component';
@@ -13,12 +15,13 @@ import { NoResultsComponent } from '../no-results/no-results.component';
 import { LoadingSpinnerPageComponent } from '../loading-spinner-page/loading-spinner-page.component';
 import { ComicDatabaseTableCardComponent } from '../comic-database-table-card/comic-database-table-card.component';
 import { SeriesTableCardComponent } from '../series-table-card/series-table-card.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-library-page',
   imports: [
+    GridButtonComponent,
     MultiSelectComponent,
     ComicsDatabaseGridComponent,
     CommonModule,
@@ -42,6 +45,16 @@ export class LibraryPageComponent implements OnInit {
   private readonly multiSelectService = inject(MultiSelectService);
   protected readonly gridService = inject(GridService);
   private readonly route = inject(ActivatedRoute);
+
+  private readonly contentRouter = inject(Router);
+  private readonly contentStorage = inject(LocalStorageService);
+
+  protected setContentSeries(value: boolean): void {
+    if (value === this.contentSeries) return;
+    this.topBarService.setSearchBarTextLib('');
+    this.contentStorage.setItem('contentSeries', value);
+    void this.contentRouter.navigate(['/library', value ? 'series' : 'issues']);
+  }
 
   constructor() {
     this.filteredSeries$ = combineLatest([

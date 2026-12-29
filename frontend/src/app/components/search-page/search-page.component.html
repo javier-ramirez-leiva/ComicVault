@@ -3,6 +3,7 @@
 } @else {
   <div class="whole-page-container cv-collection-page">
     <app-page-title [title]="'Search'" [subtitle]="'Search and download comics'"></app-page-title>
+    <div class="cv-view-toolbar"><app-grid-button></app-grid-button></div>
     @if (comics$ | async; as comics) {
       @if (comics.length) {
         @if (gridService.gridOptionActivePage$ | async) {

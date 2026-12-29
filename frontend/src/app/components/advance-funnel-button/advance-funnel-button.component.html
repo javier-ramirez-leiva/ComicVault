@@ -17,15 +17,6 @@
 
   <form [formGroup]="form" class="cv-filter-form">
     <div class="cv-filter-fields filter-fields-layout">
-      <div class="container">
-        <h6 class="heading">Content</h6>
-        <app-two-choices-chip
-          trueChipLabel="Series"
-          falseChipLabel="Issues"
-          (valueChange)="OnContentTypeSeries($event)"
-          [value]="seriesContent"
-        ></app-two-choices-chip>
-      </div>
 
       <!-- Sort -->
       @if (seriesContent === false) {

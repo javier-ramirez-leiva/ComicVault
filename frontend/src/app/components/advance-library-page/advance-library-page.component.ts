@@ -1,3 +1,5 @@
+import { LocalStorageService } from 'services';
+import { GridButtonComponent } from '../grid-button/grid-button.component';
 import { MultiSelectComponent } from '../multi-select/multi-select.component';
 import { Component, inject } from '@angular/core';
 import { NoResultsComponent } from '../no-results/no-results.component';
@@ -11,12 +13,13 @@ import { combineLatest, filter, map, Observable, startWith, switchMap } from 'rx
 import { ComicsDatabase, FilterComics, Series, FilterSeries } from 'interfaces';
 import { ComicsService, GridService, MultiSelectService, TopBarService } from 'services';
 import { AdvanceFilterFunnel } from '../advance-funnel-button/advance-funnel-button.component';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { PageTitleComponent } from '../page-title/page-title.component';
 
 @Component({
   selector: 'app-advance-library-page',
   imports: [
+    GridButtonComponent,
     MultiSelectComponent,
     NoResultsComponent,
     ComicsDatabaseGridComponent,
@@ -41,6 +44,16 @@ export class AdvanceLibraryPageComponent {
   protected readonly gridService = inject(GridService);
 
   contentSeries = false;
+
+  private readonly contentRouter = inject(Router);
+  private readonly contentStorage = inject(LocalStorageService);
+
+  protected setContentSeries(value: boolean): void {
+    if (value === this.contentSeries) return;
+    this.topBarService.setSearchBarTextLib('');
+    this.contentStorage.setItem('advanceContentSeries', value);
+    void this.contentRouter.navigate(['/advanceLibrary', value ? 'series' : 'issues']);
+  }
 
   constructor() {
     this.filteredSeries$ = combineLatest([

@@ -44,23 +44,28 @@ export class GridService {
           return gridOptions.downloads;
         }
       }),
+      map((grid) => grid ?? false),
       shareReplay({ bufferSize: 1, refCount: true }),
     );
   }
 
   toggleGrid() {
-    const value = this.gridOptions$.value;
+    this.setGrid();
+  }
+
+  setGrid(grid?: boolean) {
+    const value = { ...this.gridOptions$.value };
     const activeRoot = this.activePageService.activeRoot$.value;
     if (activeRoot === 'library') {
-      value.library = !value.library;
+      value.library = grid ?? !value.library;
     } else if (activeRoot === 'advanceLibrary') {
-      value.advanceLibrary = !value.advanceLibrary;
+      value.advanceLibrary = grid ?? !value.advanceLibrary;
     } else if (activeRoot === 'search') {
-      value.search = !value.search;
+      value.search = grid ?? !value.search;
     } else if (activeRoot === 'series') {
-      value.seriesDetails = !value.seriesDetails;
+      value.seriesDetails = grid ?? !value.seriesDetails;
     } else if (activeRoot === 'downloads') {
-      value.downloads = !value.downloads;
+      value.downloads = grid ?? !value.downloads;
     }
     this.localStorageService.setItem('gridOptions', value);
     this.gridOptions$.next(value);
