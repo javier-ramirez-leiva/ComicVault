@@ -23,6 +23,9 @@ export class ReaderSettingsService {
     this.doublePageConfiguration =
       this.localStorageService.getItem('doublePageConfiguration') ?? 'auto';
     this.doublePageConfiguration$.next(this.doublePageConfiguration);
+    this.backgroundColorConfiguration =
+      this.localStorageService.getItem('backgroundColorConfiguration') ?? 'ui';
+    this.backgroundColorConfiguration$.next(this.backgroundColorConfiguration);
   }
 
   get(): ReaderSettingsBooleanMap {
