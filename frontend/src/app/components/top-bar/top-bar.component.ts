@@ -60,6 +60,11 @@ export class TopBarComponent implements OnInit {
   protected readonly Role = Role;
 
   ngOnInit(): void {
+    // NavigationEnd may already have fired before this component subscribes
+    // (notably on initial navigation, depending on browser and router timing).
+    // Seed the view from the router's current URL, then keep it synced.
+    this.updateDisplaySettings(this.router.url);
+
     this.router.events.pipe(untilDestroyed(this)).subscribe((event) => {
       if (event instanceof NavigationEnd) {
         this.updateDisplaySettings(event.urlAfterRedirects);
