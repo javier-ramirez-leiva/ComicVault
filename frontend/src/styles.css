@@ -115,7 +115,6 @@ html.dark {
   --ui-info-soft: color-mix(in srgb, var(--ui-info) 13%, var(--ui-surface));
   --ui-danger-soft: color-mix(in srgb, var(--ui-danger) 13%, var(--ui-surface));
   --ui-warning-soft: color-mix(in srgb, var(--ui-warning) 13%, var(--ui-surface));
-  --ui-action-soft: color-mix(in srgb, var(--ui-action) 13%, var(--ui-surface));
 }
 
 :root {

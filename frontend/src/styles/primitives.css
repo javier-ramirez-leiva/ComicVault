@@ -91,8 +91,8 @@
 .chip-contributor,
 .chip-requester,
 .chip-viewer {
-  background-color: var(--ui-action-soft);
-  color: var(--ui-action);
+  background-color: var(--ui-selected);
+  color: var(--ui-accent);
 }
 
 .button-text,
