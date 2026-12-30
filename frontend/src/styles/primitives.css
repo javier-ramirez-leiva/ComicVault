@@ -69,34 +69,29 @@
 }
 
 .chip-success,
-.chip-yes,
-.chip-admin {
+.chip-yes {
   background-color: var(--ui-success-soft);
   color: var(--ui-success);
 }
 
 .chip-error,
-.chip-owner,
 .chip-no {
   background-color: var(--ui-danger-soft);
   color: var(--ui-danger);
 }
 
-.chip-warning,
-.chip-contributor {
+.chip-warning {
   background-color: var(--ui-warning-soft);
   color: var(--ui-warning);
 }
 
-.chip-info,
-.chip-requester {
-  background-color: var(--ui-info-soft);
-  color: var(--ui-info);
-}
-
+.chip-admin,
+.chip-owner,
+.chip-contributor,
+.chip-requester,
 .chip-viewer {
-  background-color: var(--ui-raised);
-  color: var(--ui-muted);
+  background-color: var(--ui-action-soft);
+  color: var(--ui-action);
 }
 
 .button-text,

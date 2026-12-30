@@ -1,18 +1,10 @@
 @if (rows.length > 0) {
-  <div
-    [class.has-rounded-corners]="!modalMode"
-    class="scroll-area"
-  >
+  <div [class.has-rounded-corners]="!modalMode" class="scroll-area">
     @if (formTable) {
-      <table
-        [formGroup]="formTable"
-        class="table-layout"
-      >
+      <table [formGroup]="formTable" class="table-layout">
         <tbody>
           @for (row of rows; track $index) {
-            <tr
-              class="table-line"
-            >
+            <tr class="table-line">
               <th scope="row" class="table-heading">
                 {{ row.title }}
               </th>
@@ -52,10 +44,7 @@
               @if (row.type === 'routerLink') {
                 <td class="table-cell">
                   @if (row.text.length > 0) {
-                    <a
-                      [routerLink]="row.routerLink"
-                      class="link"
-                    >
+                    <a [routerLink]="row.routerLink" class="link">
                       {{ row.text }}
                     </a>
                   } @else {
@@ -102,16 +91,12 @@
               }
 
               @if (row.type === 'chip') {
-                <td
-                  scope="row"
-                  class="table-cell-2"
-                >
+                <td scope="row" class="table-cell-2">
                   <span
                     class="chip"
-                    [class.chip-success]="row.severity === 'Success'"
+                    [class.chip-success]="row.severity === 'Success' || row.severity === 'Info'"
                     [class.chip-error]="row.severity === 'Error'"
                     [class.chip-warning]="row.severity === 'Warning'"
-                    [class.chip-info]="row.severity === 'Info'"
                   >
                     {{ row.text }}
                   </span>
@@ -125,9 +110,7 @@
       <table class="table-layout">
         <tbody>
           @for (row of rows; track $index) {
-            <tr
-              class="table-line"
-            >
+            <tr class="table-line">
               <th scope="row" class="table-heading">
                 {{ row.title }}
               </th>
@@ -141,10 +124,7 @@
               @if (row.type === 'routerLink') {
                 <td class="table-cell">
                   @if (row.text.length > 0) {
-                    <a
-                      [routerLink]="row.routerLink"
-                      class="link"
-                    >
+                    <a [routerLink]="row.routerLink" class="link">
                       {{ row.text }}
                     </a>
                   } @else {
@@ -172,16 +152,12 @@
               }
 
               @if (row.type === 'chip') {
-                <td
-                  scope="row"
-                  class="table-cell-2"
-                >
+                <td scope="row" class="table-cell-2">
                   <span
                     class="chip"
-                    [class.chip-success]="row.severity === 'Success'"
+                    [class.chip-success]="row.severity === 'Success' || row.severity === 'Info'"
                     [class.chip-error]="row.severity === 'Error'"
                     [class.chip-warning]="row.severity === 'Warning'"
-                    [class.chip-info]="row.severity === 'Info'"
                   >
                     {{ row.text }}
                   </span>

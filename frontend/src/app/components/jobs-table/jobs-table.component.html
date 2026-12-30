@@ -1,5 +1,10 @@
 <div class="container">
-  <div class="cv-collection-table-scroll jobs-table" tabindex="0" role="region" aria-label="Jobs table">
+  <div
+    class="cv-collection-table-scroll jobs-table"
+    tabindex="0"
+    role="region"
+    aria-label="Jobs table"
+  >
     <table class="table-large cv-collection-table cv-diagnostic-table">
       <thead class="table-head">
         <tr>
@@ -20,9 +25,8 @@
               <span
                 class="chip"
                 [class.chip-success]="job.status == 'COMPLETED'"
-                [class.chip-error]="job.status == 'ERROR'"
+                [class.chip-error]="job.status == 'ERROR' || job.status == 'INTERRUPTED'"
                 [class.chip-warning]="job.status == 'ON_GOING'"
-                [class.chip-info]="job.status == 'INTERRUPTED'"
               >
                 {{ statusLabels[job.status] }}
               </span>
@@ -30,10 +34,13 @@
             <td class="table-heading">
               <span
                 class="chip"
-                [class.chip-success]="job.type == 'SCAN_LIB'"
-                [class.chip-info]="job.type == 'DOWNLOAD' || job.type == 'DOWNLOAD_LIST'"
-                [class.chip-error]="job.type == 'DELETE_LIB' || job.type == 'DELETE'"
-                [class.chip-warning]="job.type == 'CLEAN_LIB'"
+                [class.chip-success]="
+                  job.type == 'DOWNLOAD' ||
+                  job.type == 'DOWNLOAD_LIST' ||
+                  job.type == 'SCAN_LIB' ||
+                  job.type == 'CLEAN_LIB'
+                "
+                [class.chip-warning]="job.type == 'DELETE_LIB' || job.type == 'DELETE'"
               >
                 {{ typeLabels[job.type] }}
               </span>
@@ -60,7 +67,8 @@
                 <button
                   type="button"
                   (click)="gotToJobPage(job)"
-                  class="cv-account-action cv-diagnostic-action" aria-label="View details"
+                  class="cv-account-action cv-diagnostic-action"
+                  aria-label="View details"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -68,7 +76,8 @@
                     viewBox="0 0 24 24"
                     stroke-width="1.5"
                     stroke="currentColor"
-                    class="icon" aria-hidden="true"
+                    class="icon"
+                    aria-hidden="true"
                   >
                     <path
                       stroke-linecap="round"
@@ -82,7 +91,11 @@
             }
           </tr>
         } @empty {
-          <tr><td [attr.colspan]="displayDetails ? 6 : 5" class="cv-diagnostic-empty">No jobs found.</td></tr>
+          <tr>
+            <td [attr.colspan]="displayDetails ? 6 : 5" class="cv-diagnostic-empty">
+              No jobs found.
+            </td>
+          </tr>
         }
       </tbody>
     </table>

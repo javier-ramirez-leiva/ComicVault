@@ -1,5 +1,10 @@
 <div class="container">
-  <div class="cv-collection-table-scroll logs-table" tabindex="0" role="region" aria-label="Logs table">
+  <div
+    class="cv-collection-table-scroll logs-table"
+    tabindex="0"
+    role="region"
+    aria-label="Logs table"
+  >
     <table class="table-large cv-collection-table cv-diagnostic-table">
       <thead class="table-head">
         <tr>
@@ -20,7 +25,7 @@
               <span
                 class="chip"
                 [class.chip-error]="log.severity == 'Error'"
-                [class.chip-info]="log.severity == 'Info'"
+                [class.chip-success]="log.severity == 'Info'"
                 [class.chip-warning]="log.severity == 'Warning'"
               >
                 {{ log.severityMessage }}
@@ -38,18 +43,12 @@
                 }
               }
               @if (log.comicId) {
-                <a
-                  [routerLink]="`/comics/${log.comicId}/details`"
-                  class="link"
-                >
+                <a [routerLink]="`/comics/${log.comicId}/details`" class="link">
                   {{ log.message }}
                 </a>
               }
               @if (log.seriesId) {
-                <a
-                  [routerLink]="`/series/${log.seriesId}/details`"
-                  class="link"
-                >
+                <a [routerLink]="`/series/${log.seriesId}/details`" class="link">
                   {{ log.message }}
                 </a>
               }
@@ -78,7 +77,8 @@
                 <button
                   type="button"
                   (click)="displayDetails(log)"
-                  class="cv-account-action cv-diagnostic-action" aria-label="View details"
+                  class="cv-account-action cv-diagnostic-action"
+                  aria-label="View details"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +86,8 @@
                     viewBox="0 0 24 24"
                     stroke-width="1.5"
                     stroke="currentColor"
-                    class="icon" aria-hidden="true"
+                    class="icon"
+                    aria-hidden="true"
                   >
                     <path
                       stroke-linecap="round"
@@ -100,7 +101,11 @@
             </td>
           </tr>
         } @empty {
-          <tr><td [attr.colspan]="displayJobId ? 6 : 5" class="cv-diagnostic-empty">No logs found.</td></tr>
+          <tr>
+            <td [attr.colspan]="displayJobId ? 6 : 5" class="cv-diagnostic-empty">
+              No logs found.
+            </td>
+          </tr>
         }
       </tbody>
     </table>
