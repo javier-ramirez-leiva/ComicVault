@@ -24,7 +24,7 @@
             <th scope="row" class="table-heading">
               <span
                 class="chip"
-                [class.chip-success]="job.status == 'COMPLETED'"
+                [class.chip-info]="job.status == 'COMPLETED'"
                 [class.chip-error]="job.status == 'ERROR' || job.status == 'INTERRUPTED'"
                 [class.chip-warning]="job.status == 'ON_GOING'"
               >
@@ -34,7 +34,7 @@
             <td class="table-heading">
               <span
                 class="chip"
-                [class.chip-success]="
+                [class.chip-info]="
                   job.type == 'DOWNLOAD' ||
                   job.type == 'DOWNLOAD_LIST' ||
                   job.type == 'SCAN_LIB' ||
