@@ -56,7 +56,7 @@
         "type": "section",
         "text": {
           "type": "mrkdwn",
-          "text": "$comic.description \n *Added by: $username* \n *Year: $comic.year* \n *Size: $comic.size*"
+          "text": "$comic.description \n\n *Link: <$comic.internalLink|$comic.title>* \n *Added by: $username* \n *Year: $comic.year* \n *Size: $comic.size*"
         },
         "accessory": {
           "type": "image",

@@ -52,7 +52,6 @@ public class SlackNotifyServiceImpl implements SlackNotifyService {
             payloadStr = payloadStr.replace("$comic.idGc", comicSearchDetailsDto.getIdGc());
             payloadStr = payloadStr.replace("$comic.description", comicSearchDetailsDto.getDescription());
             payloadStr = payloadStr.replace("$comic.url", comicSearchDetailsDto.getLink());
-            payloadStr = payloadStr.replace("$comic.internalLink", comicSearchDetailsDto.getLink());
             payloadStr = payloadStr.replace("$comic.internalLink", comicVaultBaseUrl + "/comics-search/" + comicSearchDetailsDto.getIdGc() + "/details");
         }
         if (comicEntity != null) {
