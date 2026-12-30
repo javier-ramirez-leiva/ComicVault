@@ -295,7 +295,7 @@ export class ComicDatabaseDetailsComponent implements OnInit, CanComponentDeacti
             id: 0,
             title: 'Updated metadata: ',
             message: this.comic?.title ?? '',
-            type: 'success',
+            type: 'info',
           });
         });
     }

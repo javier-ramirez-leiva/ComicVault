@@ -44,7 +44,7 @@ export class DeleteButtonComponent {
           id: 0,
           title: 'Comic deleted',
           message: this.comic!.title,
-          type: 'success',
+          type: 'info',
         });
         resetRouteCache();
         if (response.hasOwnProperty('nextComicID') && response['nextComicID'] !== '') {

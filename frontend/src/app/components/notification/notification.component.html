@@ -1,26 +1,53 @@
 <div
   class="notification"
-  [class.notification-success]="notification.type === 'success'"
   [class.notification-error]="notification.type === 'error'"
   [class.notification-warning]="notification.type === 'warning'"
   [class.notification-info]="notification.type === 'info'"
   [class.notification-debug]="notification.type === 'debug'"
   role="alert"
 >
-  <svg
-    class="icon"
-    aria-hidden="true"
-    xmlns="http://www.w3.org/2000/svg"
-    fill="currentColor"
-    viewBox="0 0 20 20"
-  >
-    <path
-      d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
-    ></path>
-  </svg>
-  <span class="accessible-label">Info</span>
+  @if (notification.type === 'info') {
+    <svg
+      class="icon"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
+      viewBox="0 0 20 20"
+    >
+      <path
+        d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+      ></path>
+    </svg>
+    <span class="accessible-label">Info</span>
+  } @else if (notification.type === 'warning') {
+    <svg
+      class="icon"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
+      viewBox="0 0 20 20"
+    >
+      <path
+        d="M9.1 2.2a1 1 0 0 1 1.8 0l8 14A1 1 0 0 1 18 17.7H2a1 1 0 0 1-.9-1.5l8-14ZM10 7a1 1 0 0 0-1 1v3a1 1 0 1 0 2 0V8a1 1 0 0 0-1-1Zm0 8a1.25 1.25 0 1 0 0-2.5A1.25 1.25 0 0 0 10 15Z"
+      ></path>
+    </svg>
+    <span class="accessible-label">Warning</span>
+  } @else if (notification.type === 'error') {
+    <svg
+      class="icon"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
+      viewBox="0 0 20 20"
+    >
+      <path
+        d="M10 .5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19ZM6.8 6.8a1 1 0 0 1 1.4 0L10 8.6l1.8-1.8a1 1 0 1 1 1.4 1.4L11.4 10l1.8 1.8a1 1 0 0 1-1.4 1.4L10 11.4l-1.8 1.8a1 1 0 0 1-1.4-1.4L8.6 10 6.8 8.2a1 1 0 0 1 0-1.4Z"
+      ></path>
+    </svg>
+    <span class="accessible-label">Error</span>
+  }
   <div>
     <span class="label">{{ notification.title }}</span>
-    {{ notification.message }}.
+    {{ notification.message }}
   </div>
 </div>

@@ -240,7 +240,7 @@ export class SeriesDetailsComponent implements OnInit, CanComponentDeactivate {
             id: 0,
             title: 'Updated metadata: ',
             message: this.series?.title ?? '',
-            type: 'success',
+            type: 'info',
           });
           resetRouteCache();
         });
@@ -267,7 +267,7 @@ export class SeriesDetailsComponent implements OnInit, CanComponentDeactivate {
             id: 0,
             title: `Series marked as ${this.series?.readStatus ? 'read' : 'not read'} `,
             message: this.series!.title,
-            type: 'success',
+            type: 'info',
           });
           resetRouteCache();
           this.reloadTrigger$.next();

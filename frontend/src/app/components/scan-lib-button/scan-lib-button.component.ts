@@ -28,7 +28,7 @@ export class ScanLibButtonComponent {
           id: 0,
           title: 'Success',
           message: 'Comics refreshed!',
-          type: 'success',
+          type: 'info',
         });
         this.routerService.reloadCurrentRoute();
       } else {

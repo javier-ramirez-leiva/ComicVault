@@ -43,7 +43,7 @@ export class CleanLibButtonComponent {
             id: 0,
             title: 'Cleaned',
             message: 'Library cleaned!',
-            type: 'success',
+            type: 'info',
           });
           this.routerService.reloadCurrentRoute();
         } else {

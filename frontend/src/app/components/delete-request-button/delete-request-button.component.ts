@@ -77,7 +77,7 @@ export class DeleteRequestButtonComponent {
                 id: 0,
                 title: 'Request removed',
                 message: comic.title,
-                type: 'success',
+                type: 'info',
               });
             }),
             catchError(() => {

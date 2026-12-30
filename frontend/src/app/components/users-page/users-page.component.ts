@@ -92,7 +92,7 @@ export class UsersPageComponent {
                 id: 0,
                 title: 'Success',
                 message: 'User created!',
-                type: 'success',
+                type: 'info',
               });
               this.users$ = this.usersService.allUsers();
             });
@@ -105,7 +105,7 @@ export class UsersPageComponent {
                 id: 0,
                 title: 'Success',
                 message: 'User updated!',
-                type: 'success',
+                type: 'info',
               });
               this.users$ = this.usersService.allUsers();
             });
@@ -130,7 +130,7 @@ export class UsersPageComponent {
               id: 0,
               title: 'Success',
               message: 'User deleted!',
-              type: 'success',
+              type: 'info',
             });
             this.users$ = this.usersService.allUsers();
           });

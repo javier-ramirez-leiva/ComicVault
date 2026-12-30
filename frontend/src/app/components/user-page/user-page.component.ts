@@ -217,7 +217,7 @@ export class UserPageComponent implements OnInit {
               id: 0,
               title: 'Success',
               message: 'User updated!',
-              type: 'success',
+              type: 'info',
             });
           });
       });

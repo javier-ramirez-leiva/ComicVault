@@ -83,7 +83,7 @@ export class RequestsPageComponent {
             id: 0,
             title: 'Requests cleaned',
             message: 'Request cleanup completed.',
-            type: 'success',
+            type: 'info',
           }),
         ),
         catchError(() => {

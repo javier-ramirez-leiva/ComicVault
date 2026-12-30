@@ -45,7 +45,7 @@ export class DeleteLibButtonComponent {
             id: 0,
             title: 'Deleted',
             message: 'Comics read deleted!',
-            type: 'success',
+            type: 'info',
           });
           this.routerService.reloadCurrentRoute();
         } else {

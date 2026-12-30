@@ -2,7 +2,7 @@ export interface Notifications {
   id: number;
   title: string;
   message: string;
-  type: 'error' | 'success' | 'info' | 'warning' | 'debug';
+  type: 'error' | 'info' | 'warning' | 'debug';
 }
 
 export interface ProcessingNotifications {

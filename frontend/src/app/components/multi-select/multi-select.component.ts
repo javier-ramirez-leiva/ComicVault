@@ -131,7 +131,7 @@ export class MultiSelectComponent implements OnInit, OnChanges, OnDestroy {
             id: 0,
             title: 'Comics updated',
             message: `${comicIDs.length} comics marked as ${value ? 'read' : 'not read'}`,
-            type: 'success',
+            type: 'info',
           });
           this.multiSelectService.refresh();
         });
@@ -168,7 +168,7 @@ export class MultiSelectComponent implements OnInit, OnChanges, OnDestroy {
             id: 0,
             title: 'Comics deleted',
             message: `${comicIDs.length} comics deleted`,
-            type: 'warning',
+            type: 'info',
           });
           this.multiSelectService.refresh();
           resetRouteCache();

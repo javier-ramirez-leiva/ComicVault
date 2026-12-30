@@ -86,7 +86,7 @@ export class ModalReaderSettings
             id: 0,
             title: 'Cover update:',
             message: `${this.data?.comic.title}`,
-            type: 'success',
+            type: 'info',
           });
         });
     }
